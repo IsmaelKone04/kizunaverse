@@ -7,6 +7,7 @@ import type {
   GameConfig,
   GamePhase,
   LeaderboardEntry,
+  PowerupKind,
   PublicPlayer,
   PublicQuestion,
   ServerMessage,
@@ -20,6 +21,16 @@ export interface RevealData {
   explanation?: string;
   results: AnswerResult[];
 }
+
+export interface LiveReaction {
+  id: string;
+  name: string;
+  emoji: string;
+  ts: number;
+}
+
+export type PowerupUsage = Record<PowerupKind, boolean>;
+const NO_POWERUPS: PowerupUsage = { fifty: false, double: false, freeze: false };
 
 interface JoinParams {
   ip: string;
@@ -54,14 +65,24 @@ interface ClientState {
 
   reveal: RevealData | null;
   countdown: { seconds: number; startsAt: number } | null;
+  vs: [string, string] | null;
+  suddenDeath: boolean;
   gage: { text: string; targetPlayerId: string } | null;
   gameOver: { leaderboard: LeaderboardEntry[]; mvpPlayerId: string | null } | null;
   chat: ChatMessage[];
+  reactions: LiveReaction[];
+
+  // Power-ups (spec §16 bonus).
+  powerupsUsed: PowerupUsage;
+  fiftyKeep: number[] | null;
+  doubleActive: boolean;
 
   join: (params: JoinParams) => Promise<void>;
   answer: (index: number) => void;
   setReady: (ready: boolean) => void;
   sendChat: (text: string) => void;
+  sendReaction: (emoji: string) => void;
+  usePowerup: (kind: PowerupKind) => void;
   leave: () => void;
   remainingMs: () => number;
 }
@@ -91,9 +112,15 @@ export const useClient = create<ClientState>()((set, get) => ({
 
   reveal: null,
   countdown: null,
+  vs: null,
+  suddenDeath: false,
   gage: null,
   gameOver: null,
   chat: [],
+  reactions: [],
+  powerupsUsed: { ...NO_POWERUPS },
+  fiftyKeep: null,
+  doubleActive: false,
 
   join: async (params) => {
     get().client?.disconnect();
@@ -128,6 +155,20 @@ export const useClient = create<ClientState>()((set, get) => ({
   setReady: (ready) => get().client?.setReady(ready),
   sendChat: (text) => get().client?.chat(text),
 
+  sendReaction: (emoji) => {
+    get().client?.reaction(emoji);
+    haptics.light();
+  },
+
+  usePowerup: (kind) => {
+    const { client, question, phase, answered, powerupsUsed } = get();
+    if (!client || !question || phase !== 'question' || answered) return;
+    if (powerupsUsed[kind]) return;
+    set({ powerupsUsed: { ...powerupsUsed, [kind]: true } });
+    haptics.medium();
+    client.powerup(kind, question.id);
+  },
+
   leave: () => {
     get().client?.disconnect();
     set({
@@ -138,11 +179,17 @@ export const useClient = create<ClientState>()((set, get) => ({
       question: null,
       reveal: null,
       countdown: null,
+      vs: null,
+      suddenDeath: false,
       gage: null,
       gameOver: null,
       players: [],
       leaderboard: [],
       chat: [],
+      reactions: [],
+      powerupsUsed: { ...NO_POWERUPS },
+      fiftyKeep: null,
+      doubleActive: false,
     });
   },
 
@@ -152,7 +199,9 @@ export const useClient = create<ClientState>()((set, get) => ({
   },
 }));
 
-type SetFn = (partial: Partial<ClientState>) => void;
+type SetFn = (
+  partial: Partial<ClientState> | ((s: ClientState) => Partial<ClientState>),
+) => void;
 type GetFn = () => ClientState;
 
 function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
@@ -171,6 +220,7 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
         questionIndex: s.questionIndex,
         questionTotal: s.questionTotal,
         deadline: s.deadline,
+        suddenDeath: s.suddenDeath,
         // Resync answered flag conservatively on (re)connect.
         answered: false,
         myAnswerIndex: null,
@@ -190,6 +240,7 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
         questionIndex: s.questionIndex,
         questionTotal: s.questionTotal,
         deadline: s.deadline,
+        suddenDeath: s.suddenDeath,
       });
       break;
     }
@@ -202,6 +253,7 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
         // Use local receipt time so the visual countdown is robust to device
         // clock differences (a 3s countdown can't rely on the server clock).
         countdown: { seconds: msg.seconds, startsAt: Date.now() },
+        vs: msg.vs ?? null,
         reveal: null,
         gage: null,
         gameOver: null,
@@ -210,19 +262,24 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
       });
       break;
     case 'question':
-      set({
+      set((s) => ({
         phase: 'question',
         question: msg.question,
         questionIndex: msg.index,
         questionTotal: msg.total,
         durationMs: msg.durationMs,
         deadline: msg.deadline,
+        suddenDeath: msg.suddenDeath ?? false,
         answered: false,
         myAnswerIndex: null,
         reveal: null,
         gage: null,
         countdown: null,
-      });
+        // Per-question power-up resets; the used set resets at match start (index 0).
+        fiftyKeep: null,
+        doubleActive: false,
+        powerupsUsed: msg.index === 0 ? { ...NO_POWERUPS } : s.powerupsUsed,
+      }));
       void audioManager.play('question');
       break;
     case 'answerAck':
@@ -231,6 +288,7 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
     case 'reveal': {
       set({
         phase: 'reveal',
+        suddenDeath: msg.suddenDeath ?? false,
         reveal: {
           questionId: msg.questionId,
           correctIndex: msg.correctIndex,
@@ -286,6 +344,21 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
           { id: uid('c'), from: msg.from, name: msg.name, text: msg.text, ts: msg.ts },
         ].slice(-100),
       });
+      break;
+    case 'reaction':
+      set((s) => ({
+        reactions: [
+          ...s.reactions,
+          { id: uid('r'), name: msg.name, emoji: msg.emoji, ts: msg.ts },
+        ].slice(-30),
+      }));
+      break;
+    case 'powerupAck':
+      if (msg.powerup === 'fifty') {
+        set({ fiftyKeep: msg.keepOptions ?? null });
+      } else if (msg.powerup === 'double') {
+        set({ doubleActive: true });
+      }
       break;
     case 'kick':
       set({ kicked: msg.reason });

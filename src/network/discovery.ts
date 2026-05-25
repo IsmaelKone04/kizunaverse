@@ -42,6 +42,72 @@ export async function findFreePort(): Promise<number> {
   return PORT_CANDIDATES[0]!;
 }
 
+/**
+ * Probe a single host:port with a short-lived TCP connection.
+ * Resolves true if something accepts the connection (likely a host).
+ */
+function tcpProbe(host: string, port: number, timeoutMs: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (result: boolean, sock?: { destroy: () => void }) => {
+      if (done) return;
+      done = true;
+      try {
+        sock?.destroy();
+      } catch {
+        // ignore
+      }
+      resolve(result);
+    };
+    try {
+      const TcpSocket = getTcp();
+      const sock = TcpSocket.createConnection({ host, port }, () => finish(true, sock));
+      sock.on('error', () => finish(false, sock));
+      setTimeout(() => finish(false, sock), timeoutMs);
+    } catch {
+      resolve(false);
+    }
+  });
+}
+
+/**
+ * Scan the local /24 subnet for a KizunaVerse host (spec §16 — découverte LAN
+ * auto). On a phone hotspot the host is usually the gateway (x.x.x.1), which
+ * we probe first, then sweep a limited range with bounded concurrency.
+ * Returns the first reachable host:port, or null.
+ */
+export async function scanForHost(
+  onProgress?: (percent: number) => void,
+): Promise<{ ip: string; port: number } | null> {
+  const ip = await getLocalIp();
+  const prefix = subnetPrefix(ip);
+  if (!prefix) return null;
+  const ownLast = Number(ip.split('.')[3]);
+  const ports = PORT_CANDIDATES.slice(0, 2); // 8080, 8081
+
+  // 1) Gateway-likely address first (fast path for hotspots).
+  for (const port of ports) {
+    if (await tcpProbe(`${prefix}1`, port, 600)) return { ip: `${prefix}1`, port };
+  }
+
+  // 2) Sweep a limited range with bounded concurrency.
+  const lastOctets = Array.from({ length: 40 }, (_, i) => i + 2).filter((n) => n !== ownLast);
+  const targets: { host: string; port: number }[] = [];
+  for (const n of lastOctets) for (const port of ports) targets.push({ host: `${prefix}${n}`, port });
+
+  const batchSize = 24;
+  for (let i = 0; i < targets.length; i += batchSize) {
+    const batch = targets.slice(i, i + batchSize);
+    const results = await Promise.all(
+      batch.map(async (t) => ((await tcpProbe(t.host, t.port, 450)) ? t : null)),
+    );
+    const hit = results.find((r): r is { host: string; port: number } => r !== null);
+    if (hit) return { ip: hit.host, port: hit.port };
+    onProgress?.(Math.min(99, Math.round(((i + batchSize) / targets.length) * 100)));
+  }
+  return null;
+}
+
 function canBind(port: number): Promise<boolean> {
   return new Promise((resolve) => {
     let done = false;

@@ -6,16 +6,22 @@ import {
   Button,
   Card,
   ChatPanel,
+  Confetti,
   GageBanner,
   IconButton,
   Leaderboard,
   PlayerList,
   QuestionView,
+  ReactionsOverlay,
   Screen,
   SessionShare,
+  SuddenDeathBanner,
+  TeamStandings,
   TimerBar,
   Txt,
+  VsOverlay,
 } from '@/components';
+import { computeTeamStandings } from '@/utils';
 import { useApplyTheme, useNow, useTheme } from '@/hooks';
 import { MIN_PLAYERS_TO_START } from '@/constants';
 import { themeForQuestion } from '@/themes';
@@ -81,7 +87,7 @@ export function HostRoomScreen() {
           onSend={sendChat}
         />
       ) : phase === 'countdown' ? (
-        <CenterMessage icon="flash" title="Préparez-vous !" subtitle="La manche commence…" />
+        <HostCountdownView />
       ) : phase === 'finished' ? (
         <FinishedView onReplay={startMatch} onQuit={quit} />
       ) : (
@@ -176,19 +182,22 @@ function McGameView({
   onPause: () => void;
 }) {
   const theme = useTheme();
-  const { snapshot } = useHost();
+  const { snapshot, reactions } = useHost();
   const now = useNow(150);
   if (!snapshot || !fullQuestion) return null;
 
   const isReveal = snapshot.phase === 'reveal' || snapshot.phase === 'scoreboard';
   const isGage = snapshot.phase === 'gage';
+  const sudden = snapshot.suddenDeath;
   const totalMs = DIFFICULTY_CONFIG[fullQuestion.difficulty].durationSec * 1000;
   const remaining = snapshot.deadline ? Math.max(0, snapshot.deadline - now) : 0;
   const targetName =
     snapshot.players.find((p) => p.id === gage?.targetPlayerId)?.name ?? 'Joueur';
 
   return (
+    <View style={{ flex: 1 }}>
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {sudden ? <SuddenDeathBanner /> : null}
       {snapshot.phase === 'question' ? (
         <TimerBar remainingMs={remaining} totalMs={totalMs} />
       ) : null}
@@ -236,50 +245,88 @@ function McGameView({
         <Leaderboard entries={snapshot.leaderboard} />
       </Card>
 
-      <View style={styles.controls}>
-        {snapshot.phase === 'question' ? (
-          <>
-            <Button label="Pause" icon="pause" variant="secondary" onPress={onPause} />
-            <Button label="Révéler" icon="eye" onPress={onReveal} style={styles.flex} />
-            <Button label="Gage" icon="flame" variant="danger" onPress={onGage} />
-          </>
-        ) : (
-          <>
-            <Button label="Gage" icon="flame" variant="danger" onPress={onGage} />
-            <Button label="Question suivante" icon="arrow-forward" onPress={onNext} style={styles.flex} />
-          </>
-        )}
-      </View>
+      {sudden ? (
+        <Txt variant="caption" tone="muted" center>
+          Mort subite — manche automatique, le premier qui trouve gagne.
+        </Txt>
+      ) : (
+        <View style={styles.controls}>
+          {snapshot.phase === 'question' ? (
+            <>
+              <Button label="Pause" icon="pause" variant="secondary" onPress={onPause} />
+              <Button label="Révéler" icon="eye" onPress={onReveal} style={styles.flex} />
+              <Button label="Gage" icon="flame" variant="danger" onPress={onGage} />
+            </>
+          ) : (
+            <>
+              <Button label="Gage" icon="flame" variant="danger" onPress={onGage} />
+              <Button label="Question suivante" icon="arrow-forward" onPress={onNext} style={styles.flex} />
+            </>
+          )}
+        </View>
+      )}
     </ScrollView>
+    <ReactionsOverlay reactions={reactions} />
+    </View>
   );
+}
+
+function HostCountdownView() {
+  const { snapshot } = useHost();
+  const top = snapshot?.leaderboard ?? [];
+  if (top.length >= 2) {
+    return (
+      <View style={styles.center}>
+        <VsOverlay left={top[0]!.name} right={top[1]!.name} />
+      </View>
+    );
+  }
+  return <CenterMessage icon="flash" title="Préparez-vous !" subtitle="La manche commence…" />;
 }
 
 function FinishedView({ onReplay, onQuit }: { onReplay: () => void; onQuit: () => void }) {
   const { snapshot } = useHost();
   if (!snapshot) return null;
   const mvp = snapshot.leaderboard.find((e) => e.playerId === snapshot.mvpPlayerId);
+  const teamStandings = snapshot.config.teamMode
+    ? computeTeamStandings(snapshot.leaderboard)
+    : [];
 
   return (
-    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <Card glow style={{ alignItems: 'center', gap: SPACING.sm }}>
-        <Txt variant="display" style={{ fontSize: 40 }}>
-          🏆
-        </Txt>
-        <Txt variant="title">Partie terminée</Txt>
-        {mvp ? (
-          <Txt variant="subtitle" tone="primary">
-            MVP : {mvp.name}
+    <View style={{ flex: 1 }}>
+      <Confetti />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <Card glow style={{ alignItems: 'center', gap: SPACING.sm }}>
+          <Txt variant="display" style={{ fontSize: 40 }}>
+            🏆
           </Txt>
+          <Txt variant="title">Partie terminée</Txt>
+          {teamStandings.length > 0 ? (
+            <Txt variant="subtitle" tone="primary">
+              Équipe gagnante : {teamStandings[0]!.name}
+            </Txt>
+          ) : mvp ? (
+            <Txt variant="subtitle" tone="primary">
+              MVP : {mvp.name}
+            </Txt>
+          ) : null}
+        </Card>
+
+        {teamStandings.length > 0 ? (
+          <>
+            <Txt variant="subtitle">Classement par équipe</Txt>
+            <TeamStandings standings={teamStandings} />
+          </>
         ) : null}
-      </Card>
 
-      <Leaderboard entries={snapshot.leaderboard} detailed />
+        <Leaderboard entries={snapshot.leaderboard} detailed />
 
-      <View style={styles.controls}>
-        <Button label="Rejouer" icon="refresh" onPress={onReplay} style={styles.flex} />
-        <Button label="Quitter" icon="home" variant="secondary" onPress={onQuit} />
-      </View>
-    </ScrollView>
+        <View style={styles.controls}>
+          <Button label="Rejouer" icon="refresh" onPress={onReplay} style={styles.flex} />
+          <Button label="Quitter" icon="home" variant="secondary" onPress={onQuit} />
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 

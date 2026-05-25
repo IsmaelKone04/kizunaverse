@@ -15,6 +15,7 @@ import { useApplyTheme, useTheme } from '@/hooks';
 import { AVATARS } from '@/constants';
 import { useClient, useSettings } from '@/store';
 import { DEFAULT_PORT } from '@/constants';
+import { scanForHost } from '@/network';
 import { parseSessionUri } from '@/utils';
 import { SPACING, RADIUS } from '@/themes';
 import { Pressable } from 'react-native';
@@ -30,6 +31,7 @@ export function JoinScreen() {
   const [port, setPort] = useState(String(DEFAULT_PORT));
   const [scanning, setScanning] = useState(false);
   const [connecting, setConnecting] = useState(false);
+  const [lanScanning, setLanScanning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [permission, requestPermission] = useCameraPermissions();
 
@@ -65,6 +67,23 @@ export function JoinScreen() {
     setIp(parsed.ip);
     setPort(String(parsed.port));
     void connect(parsed.ip, parsed.port);
+  };
+
+  const autoFind = async () => {
+    setLanScanning(true);
+    setError(null);
+    try {
+      const found = await scanForHost();
+      if (found) {
+        await connect(found.ip, found.port);
+      } else {
+        setError('Aucun hôte trouvé sur le réseau. Vérifiez le hotspot ou saisissez l’IP.');
+      }
+    } catch {
+      setError('Échec de la recherche réseau.');
+    } finally {
+      setLanScanning(false);
+    }
   };
 
   const openScanner = async () => {
@@ -124,6 +143,14 @@ export function JoinScreen() {
         </Card>
 
         <Button label="Scanner le QR Code" icon="qr-code" size="lg" full onPress={openScanner} />
+        <Button
+          label={lanScanning ? 'Recherche du salon…' : 'Recherche automatique (LAN)'}
+          icon="search"
+          variant="secondary"
+          full
+          loading={lanScanning}
+          onPress={autoFind}
+        />
 
         <Card style={styles.section}>
           <Txt variant="label" tone="muted">

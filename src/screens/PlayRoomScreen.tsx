@@ -5,24 +5,33 @@ import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
 import {
   AnswerOption,
+  AwardsRow,
   Avatar,
   Button,
   Card,
   ChatPanel,
+  Confetti,
   ConnectionPill,
   CountdownOverlay,
   GageBanner,
   Leaderboard,
   PlayerList,
+  PowerupBar,
   QuestionView,
+  ReactionBar,
+  ReactionsOverlay,
   Screen,
+  SuddenDeathBanner,
+  TeamStandings,
   TimerBar,
   Txt,
+  VsOverlay,
 } from '@/components';
 import type { OptionState } from '@/components';
 import { useApplyTheme, useNow, useTheme } from '@/hooks';
 import { themeForQuestion } from '@/themes';
 import { useClient, useProfile } from '@/store';
+import { computeAwards, computeTeamStandings } from '@/utils';
 import { SPACING } from '@/themes';
 
 export function PlayRoomScreen() {
@@ -98,9 +107,13 @@ export function PlayRoomScreen() {
         <LobbyView meSpectator={me?.isSpectator} />
       ) : phase === 'countdown' ? (
         <View style={styles.center}>
-          <Txt variant="subtitle" tone="muted">
-            Préparez-vous…
-          </Txt>
+          {state.vs ? (
+            <VsOverlay left={state.vs[0]} right={state.vs[1]} />
+          ) : (
+            <Txt variant="subtitle" tone="muted">
+              Préparez-vous…
+            </Txt>
+          )}
         </View>
       ) : phase === 'question' || phase === 'reveal' ? (
         <QuestionFlow />
@@ -115,6 +128,8 @@ export function PlayRoomScreen() {
       {phase === 'countdown' && state.countdown ? (
         <CountdownOverlay startsAt={state.countdown.startsAt} seconds={state.countdown.seconds} />
       ) : null}
+
+      <ReactionsOverlay reactions={state.reactions} />
     </Screen>
   );
 }
@@ -170,6 +185,12 @@ function QuestionFlow() {
     remainingMs,
     playerId,
     players,
+    suddenDeath,
+    powerupsUsed,
+    fiftyKeep,
+    doubleActive,
+    usePowerup,
+    sendReaction,
   } = useClient();
   useNow(150); // tick for the timer
   const remaining = remainingMs();
@@ -180,6 +201,8 @@ function QuestionFlow() {
   const isReveal = !!reveal && reveal.questionId === question.id;
   const myResult = reveal?.results.find((r) => r.playerId === playerId);
   const spectator = me?.isSpectator;
+  const hidden = (i: number) =>
+    !isReveal && fiftyKeep != null && !fiftyKeep.includes(i);
 
   const optionState = (i: number): OptionState => {
     if (isReveal) {
@@ -187,15 +210,30 @@ function QuestionFlow() {
       if (i === myAnswerIndex) return 'wrong';
       return 'dimmed';
     }
+    if (hidden(i)) return 'dimmed';
     if (i === myAnswerIndex) return 'selected';
     return 'idle';
   };
 
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {suddenDeath ? <SuddenDeathBanner /> : null}
       {!isReveal ? <TimerBar remainingMs={remaining} totalMs={durationMs} /> : null}
 
       <QuestionView question={question} index={questionIndex} total={questionTotal} />
+
+      {!spectator && !suddenDeath ? (
+        <PowerupBar
+          used={powerupsUsed}
+          disabled={answered || isReveal}
+          onUse={usePowerup}
+        />
+      ) : null}
+      {doubleActive && !isReveal ? (
+        <Txt variant="caption" tone="accent" center>
+          ×2 activé — points doublés sur cette question !
+        </Txt>
+      ) : null}
 
       <View style={styles.options}>
         {question.options.map((opt, i) => (
@@ -204,11 +242,13 @@ function QuestionFlow() {
             index={i}
             text={opt}
             state={optionState(i)}
-            disabled={answered || isReveal || spectator}
+            disabled={answered || isReveal || spectator || hidden(i)}
             onPress={() => answer(i)}
           />
         ))}
       </View>
+
+      {!spectator ? <ReactionBar onReact={sendReaction} /> : null}
 
       {spectator ? (
         <Txt tone="muted" center>
@@ -302,6 +342,8 @@ function FinishedView({ onQuit }: { onQuit: () => void }) {
 
   const me = leaderboard.find((e) => e.playerId === playerId);
   const mvp = leaderboard.find((e) => e.playerId === mvpPlayerId);
+  const awards = me ? computeAwards(me, questionTotal) : [];
+  const teamStandings = config?.teamMode ? computeTeamStandings(leaderboard) : [];
 
   useEffect(() => {
     if (recorded.current || !me || !config) return;
@@ -322,29 +364,41 @@ function FinishedView({ onQuit }: { onQuit: () => void }) {
   }, [me, config, leaderboard.length, questionTotal, recordGame]);
 
   return (
-    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      <Card glow style={{ alignItems: 'center', gap: SPACING.sm }}>
-        <Txt style={{ fontSize: 44 }}>{me?.rank === 1 ? '👑' : '🎉'}</Txt>
-        <Txt variant="title">{me?.rank === 1 ? 'Victoire !' : 'Partie terminée'}</Txt>
-        {me ? (
-          <Txt variant="subtitle" tone="primary">
-            {me.rank}{me.rank === 1 ? 'er' : 'e'} place · {me.score} pts
-          </Txt>
-        ) : null}
-        {mvp ? (
-          <Txt variant="caption" tone="muted">
-            MVP : {mvp.name}
-          </Txt>
-        ) : null}
-      </Card>
+    <View style={{ flex: 1 }}>
+      {me?.rank === 1 ? <Confetti /> : null}
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <Card glow style={{ alignItems: 'center', gap: SPACING.sm }}>
+          <Txt style={{ fontSize: 44 }}>{me?.rank === 1 ? '👑' : '🎉'}</Txt>
+          <Txt variant="title">{me?.rank === 1 ? 'Victoire !' : 'Partie terminée'}</Txt>
+          {me ? (
+            <Txt variant="subtitle" tone="primary">
+              {me.rank}{me.rank === 1 ? 'er' : 'e'} place · {me.score} pts
+            </Txt>
+          ) : null}
+          {mvp ? (
+            <Txt variant="caption" tone="muted">
+              MVP : {mvp.name}
+            </Txt>
+          ) : null}
+        </Card>
 
-      <Leaderboard entries={leaderboard} currentPlayerId={playerId} detailed />
+        <AwardsRow awards={awards} />
 
-      <Txt variant="caption" tone="muted" center>
-        En attente de l’hôte pour rejouer…
-      </Txt>
-      <Button label="Quitter la partie" icon="home" variant="secondary" full onPress={onQuit} />
-    </ScrollView>
+        {teamStandings.length > 0 ? (
+          <>
+            <Txt variant="subtitle">Classement par équipe</Txt>
+            <TeamStandings standings={teamStandings} />
+          </>
+        ) : null}
+
+        <Leaderboard entries={leaderboard} currentPlayerId={playerId} detailed />
+
+        <Txt variant="caption" tone="muted" center>
+          En attente de l’hôte pour rejouer…
+        </Txt>
+        <Button label="Quitter la partie" icon="home" variant="secondary" full onPress={onQuit} />
+      </ScrollView>
+    </View>
   );
 }
 

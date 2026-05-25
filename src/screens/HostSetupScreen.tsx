@@ -124,6 +124,24 @@ export function HostSetupScreen() {
             onChange={(suddenDeathEnabled) => setConfig({ suddenDeathEnabled })}
             color={theme.colors.danger}
           />
+          <ToggleRow
+            label="Mode équipes"
+            hint="Joueurs répartis en équipes, score cumulé"
+            value={config.teamMode}
+            onChange={(teamMode) => setConfig({ teamMode })}
+            color={theme.colors.primary}
+          />
+          {config.teamMode ? (
+            <Segmented
+              options={[
+                { value: '2', label: '2 équipes' },
+                { value: '3', label: '3 équipes' },
+                { value: '4', label: '4 équipes' },
+              ]}
+              value={String(config.teamCount)}
+              onChange={(v) => setConfig({ teamCount: Number(v) })}
+            />
+          ) : null}
         </Card>
 
         {error ? (

@@ -4,6 +4,7 @@ import { audioManager, haptics } from '@/services';
 import { DEFAULT_GAME_CONFIG } from '@/types';
 import type { GameConfig, GamePhase, GameSnapshot, Question, SessionInfo } from '@/types';
 import { uid } from '@/utils';
+import type { LiveReaction } from './clientStore';
 
 export interface ChatMessage {
   id: string;
@@ -22,6 +23,7 @@ interface HostState {
   /** The MC sees the full question including the correct answer. */
   fullQuestion: Question | null;
   chat: ChatMessage[];
+  reactions: LiveReaction[];
   gage: { text: string; targetPlayerId: string } | null;
   config: GameConfig;
 
@@ -49,6 +51,7 @@ export const useHost = create<HostState>()((set, get) => ({
   snapshot: null,
   fullQuestion: null,
   chat: [],
+  reactions: [],
   gage: null,
   config: { ...DEFAULT_GAME_CONFIG },
 
@@ -58,7 +61,7 @@ export const useHost = create<HostState>()((set, get) => ({
     // Tear down any previous host.
     get().host?.stop();
     lastPhase = null;
-    set({ status: 'starting', errorDetail: null, chat: [], gage: null });
+    set({ status: 'starting', errorDetail: null, chat: [], reactions: [], gage: null });
 
     const host = new GameHost({
       onSnapshot: (snapshot) => {
@@ -72,6 +75,8 @@ export const useHost = create<HostState>()((set, get) => ({
       },
       onChat: (msg) =>
         set((s) => ({ chat: [...s.chat, { id: uid('c'), ...msg }].slice(-100) })),
+      onReaction: (msg) =>
+        set((s) => ({ reactions: [...s.reactions, { id: uid('r'), ...msg }].slice(-30) })),
       onGage: (text, targetPlayerId) => set({ gage: { text, targetPlayerId } }),
       onStatus: (status, detail) =>
         set({ status, errorDetail: detail ?? null }),
@@ -127,6 +132,7 @@ export const useHost = create<HostState>()((set, get) => ({
       snapshot: null,
       fullQuestion: null,
       chat: [],
+      reactions: [],
       gage: null,
     });
   },

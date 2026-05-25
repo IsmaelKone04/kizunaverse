@@ -1,11 +1,29 @@
 import type { Difficulty, Question, QuestionCategory } from '@/types';
 import raw from './questions.json';
 
-/** All offline questions, typed. Source of truth is `questions.json`. */
-export const ALL_QUESTIONS: Question[] = raw as Question[];
+/** Built-in offline questions, typed. Source of truth is `questions.json`. */
+export const BUILTIN_QUESTIONS: Question[] = raw as Question[];
+
+/** User-created questions injected at runtime (spec §16 — éditeur). */
+let CUSTOM_QUESTIONS: Question[] = [];
+
+/** Replace the custom question set (called by the custom-questions store). */
+export function setCustomQuestions(questions: Question[]): void {
+  CUSTOM_QUESTIONS = questions;
+}
+
+/** The effective question pool = built-in + custom. */
+export function allQuestions(): Question[] {
+  return CUSTOM_QUESTIONS.length > 0
+    ? [...BUILTIN_QUESTIONS, ...CUSTOM_QUESTIONS]
+    : BUILTIN_QUESTIONS;
+}
+
+/** Backwards-compatible alias used across the app. */
+export const ALL_QUESTIONS = BUILTIN_QUESTIONS;
 
 export function questionCount(): number {
-  return ALL_QUESTIONS.length;
+  return allQuestions().length;
 }
 
 /** Fisher–Yates shuffle (pure, returns a new array). */
@@ -43,7 +61,7 @@ export function selectQuestions(params: SelectionParams): Question[] {
     return selectMix(count, rng);
   }
 
-  const inCategory = ALL_QUESTIONS.filter((q) => q.category === category);
+  const inCategory = allQuestions().filter((q) => q.category === category);
   return pickWithDifficulty(inCategory, difficulty, count, rng);
 }
 
@@ -79,7 +97,7 @@ function pickWithDifficulty(
 /** Mix mode: spread questions across categories and difficulties. */
 function selectMix(count: number, rng: () => number): Question[] {
   const buckets = new Map<QuestionCategory, Question[]>();
-  for (const q of ALL_QUESTIONS) {
+  for (const q of allQuestions()) {
     const arr = buckets.get(q.category) ?? [];
     arr.push(q);
     buckets.set(q.category, arr);
@@ -107,13 +125,14 @@ function selectMix(count: number, rng: () => number): Question[] {
 
 /** Count of available questions per category (for UI hints). */
 export function categoryCounts(): Record<QuestionCategory, number> {
+  const pool = allQuestions();
   const counts: Record<QuestionCategory, number> = {
     manga: 0,
     childhood: 0,
     movies: 0,
     openings: 0,
-    mix: ALL_QUESTIONS.length,
+    mix: pool.length,
   };
-  for (const q of ALL_QUESTIONS) counts[q.category]++;
+  for (const q of pool) counts[q.category]++;
   return counts;
 }

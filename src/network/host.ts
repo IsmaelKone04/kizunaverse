@@ -1,6 +1,6 @@
 import { CONNECTION_TIMEOUT_MS, HEARTBEAT_INTERVAL_MS, MAX_PLAYERS } from '@/constants';
 import { randomGage } from '@/constants/gages';
-import { selectQuestions } from '@/data/questions';
+import { allQuestions, selectQuestions, shuffle } from '@/data/questions';
 import type {
   AnswerResult,
   ClientMessage,
@@ -23,6 +23,7 @@ export interface HostListeners {
   /** Fired whenever the public game state changes. */
   onSnapshot: (snapshot: GameSnapshot) => void;
   onChat: (msg: { from: string; name: string; text: string; ts: number }) => void;
+  onReaction: (msg: { from: string; name: string; emoji: string; ts: number }) => void;
   onGage: (text: string, targetPlayerId: string) => void;
   onStatus: (status: 'idle' | 'starting' | 'connected' | 'error', detail?: string) => void;
 }
@@ -57,6 +58,15 @@ export class GameHost {
   private deadline: number | null = null;
   private revealedCorrectIndex: number | null = null;
   private mvpPlayerId: string | null = null;
+
+  // Sudden death (tie-break) state.
+  private suddenDeath = false;
+  private suddenDeathIds: string[] = [];
+  private usedQuestionIds = new Set<string>();
+  // Power-ups spent this match: playerId -> set of used powerups.
+  private powerupsUsed = new Map<string, Set<string>>();
+  // Double-points armed for the current question: set of playerIds.
+  private doubleArmed = new Set<string>();
 
   /** answers for the current question: playerId -> { optionIndex, at } */
   private answers = new Map<string, { optionIndex: number; at: number }>();
@@ -181,6 +191,18 @@ export class GameHost {
           if (clean) this.relayChat(p.id, p.name, clean);
         });
         return;
+      case 'reaction':
+        this.withPlayer(hostConn, (p) => {
+          const emoji = msg.emoji.slice(0, 8);
+          if (!emoji) return;
+          const ts = Date.now();
+          this.broadcast({ type: 'reaction', from: p.id, name: p.name, emoji, ts });
+          this.listeners.onReaction({ from: p.id, name: p.name, emoji, ts });
+        });
+        return;
+      case 'powerup':
+        this.handlePowerup(hostConn, msg);
+        return;
       case 'pong': {
         const player = hostConn.playerId ? this.players.get(hostConn.playerId) : null;
         if (player) {
@@ -257,6 +279,7 @@ export class GameHost {
         isHost: false,
         isReady: false,
         isSpectator: spectator,
+        team: 0,
         score: 0,
         streak: 0,
         bestStreak: 0,
@@ -317,16 +340,36 @@ export class GameHost {
       count: this.config.questionCount,
     });
     if (this.match.length === 0) return;
-    // Reset scores.
+    // Reset scores & per-match state.
     for (const p of this.players.values()) {
       p.score = 0;
       p.streak = 0;
       p.bestStreak = 0;
       p.correct = 0;
     }
+    // Team assignment (round-robin balance) when team mode is on.
+    if (this.config.teamMode) {
+      const n = clamp(this.config.teamCount, 2, 4);
+      let t = 0;
+      for (const p of this.players.values()) {
+        if (p.isSpectator) {
+          p.team = 0;
+          continue;
+        }
+        p.team = (t % n) + 1;
+        t++;
+      }
+    } else {
+      for (const p of this.players.values()) p.team = 0;
+    }
     this.questionIndex = -1;
     this.mvpPlayerId = null;
-    this.goCountdown(() => this.nextQuestion());
+    this.suddenDeath = false;
+    this.suddenDeathIds = [];
+    this.usedQuestionIds = new Set(this.match.map((q) => q.id));
+    this.powerupsUsed.clear();
+    this.doubleArmed.clear();
+    this.goCountdown(() => this.nextQuestion(), this.topTwoNames());
   }
 
   nextQuestion(): void {
@@ -339,6 +382,7 @@ export class GameHost {
     }
     const q = this.match[this.questionIndex]!;
     this.answers.clear();
+    this.doubleArmed.clear();
     this.revealedCorrectIndex = null;
     this.phase = 'question';
     this.paused = false;
@@ -363,6 +407,10 @@ export class GameHost {
 
   revealAnswer(): void {
     if (this.phase !== 'question') return;
+    if (this.suddenDeath) {
+      this.resolveSuddenDeath();
+      return;
+    }
     this.clearQuestionTimer();
     const q = this.match[this.questionIndex];
     if (!q) return;
@@ -383,6 +431,8 @@ export class GameHost {
         const speedBonus = Math.round(cfg.baseScore * 0.5 * remainingFrac);
         const streakBonus = Math.min(p.streak, 5) * 25;
         awarded = cfg.baseScore + speedBonus + streakBonus;
+        // Double-points power-up.
+        if (this.doubleArmed.has(p.id)) awarded *= 2;
         p.score += awarded;
         p.streak += 1;
         p.bestStreak = Math.max(p.bestStreak, p.streak);
@@ -398,6 +448,7 @@ export class GameHost {
         timeMs: ans ? ans.at - this.questionStart : null,
       });
     }
+    this.doubleArmed.clear();
 
     this.broadcast({
       type: 'reveal',
@@ -408,6 +459,46 @@ export class GameHost {
       leaderboard: this.buildLeaderboard(),
     });
     this.emitSnapshot();
+  }
+
+  /** Handle a power-up spend request (50/50, double points, time extension). */
+  private handlePowerup(
+    hostConn: HostConn,
+    msg: Extract<ClientMessage, { type: 'powerup' }>,
+  ): void {
+    if (this.phase !== 'question') return;
+    const player = hostConn.playerId ? this.players.get(hostConn.playerId) : null;
+    if (!player || player.isSpectator) return;
+    const q = this.match[this.questionIndex];
+    if (!q || q.id !== msg.questionId) return;
+
+    const used = this.powerupsUsed.get(player.id) ?? new Set<string>();
+    if (used.has(msg.powerup)) return; // one use per type per match
+    used.add(msg.powerup);
+    this.powerupsUsed.set(player.id, used);
+
+    if (msg.powerup === 'fifty') {
+      // Keep the correct answer + one random wrong option.
+      const wrong = q.options
+        .map((_, i) => i)
+        .filter((i) => i !== q.correctIndex);
+      const keepWrong = shuffle(wrong)[0] ?? q.correctIndex;
+      const keep = [q.correctIndex, keepWrong].sort((a, b) => a - b);
+      this.sendTo(hostConn, { type: 'powerupAck', powerup: 'fifty', keepOptions: keep });
+    } else if (msg.powerup === 'double') {
+      this.doubleArmed.add(player.id);
+      this.sendTo(hostConn, { type: 'powerupAck', powerup: 'double' });
+    } else if (msg.powerup === 'freeze') {
+      // Time extension: grant +5s to the current question for everyone.
+      if (this.deadline) {
+        this.deadline += 5000;
+        this.clearQuestionTimer();
+        const remaining = Math.max(0, this.deadline - Date.now());
+        this.questionTimer = setTimeout(() => this.revealAnswer(), remaining + 200);
+        this.broadcast({ type: 'snapshot', snapshot: this.buildSnapshot() });
+      }
+      this.sendTo(hostConn, { type: 'powerupAck', powerup: 'freeze' });
+    }
   }
 
   showScoreboard(): void {
@@ -480,17 +571,44 @@ export class GameHost {
   // State machine helpers
   // ---------------------------------------------------------------------------
 
-  private goCountdown(then: () => void): void {
+  private goCountdown(then: () => void, vs?: [string, string]): void {
     this.phase = 'countdown';
     this.emitSnapshot();
     const seconds = 3;
-    this.broadcast({ type: 'countdown', seconds, startsAt: Date.now() });
+    this.broadcast({ type: 'countdown', seconds, startsAt: Date.now(), vs });
     this.clearCountdown();
     this.countdownTimer = setTimeout(then, seconds * 1000);
   }
 
+  /**
+   * Called when the question set is exhausted. If sudden death is enabled and
+   * there is a tie for first place, run extra tie-break questions; otherwise
+   * finalize the game.
+   */
   private goFinished(): void {
+    this.clearQuestionTimer();
+    const lb = this.buildLeaderboard();
+    const topScore = lb[0]?.score ?? 0;
+    const tied = lb.filter((e) => e.score === topScore);
+
+    if (
+      this.config?.suddenDeathEnabled &&
+      topScore > 0 &&
+      tied.length >= 2 &&
+      this.hasUnusedQuestion()
+    ) {
+      this.suddenDeath = true;
+      this.suddenDeathIds = tied.map((e) => e.playerId);
+      this.goCountdown(() => this.suddenDeathQuestion(), this.tiedNames());
+      return;
+    }
+    this.finalizeGame();
+  }
+
+  private finalizeGame(): void {
     this.clearTimers();
+    this.startHeartbeat(); // keep the connection alive after the match
+    this.suddenDeath = false;
     this.phase = 'finished';
     this.mvpPlayerId = this.topPlayerId();
     this.revealedCorrectIndex = null;
@@ -501,6 +619,128 @@ export class GameHost {
       mvpPlayerId: this.mvpPlayerId,
     });
     this.emitSnapshot();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Sudden death (tie-break)
+  // ---------------------------------------------------------------------------
+
+  private suddenDeathQuestion(): void {
+    const q = this.pickUnusedQuestion();
+    if (!q) {
+      this.finalizeGame();
+      return;
+    }
+    this.usedQuestionIds.add(q.id);
+    this.match.push(q);
+    this.questionIndex = this.match.length - 1;
+    this.answers.clear();
+    this.doubleArmed.clear();
+    this.revealedCorrectIndex = null;
+    this.phase = 'question';
+    this.paused = false;
+
+    const durationMs = DIFFICULTY_CONFIG[q.difficulty].durationSec * 1000;
+    this.questionStart = Date.now();
+    this.deadline = this.questionStart + durationMs;
+
+    this.broadcast({
+      type: 'question',
+      question: toPublicQuestion(q),
+      index: this.questionIndex,
+      total: this.match.length,
+      durationMs,
+      deadline: this.deadline,
+      serverNow: Date.now(),
+      suddenDeath: true,
+    });
+    this.emitSnapshot();
+    this.questionTimer = setTimeout(() => this.revealAnswer(), durationMs + 200);
+  }
+
+  private resolveSuddenDeath(): void {
+    this.clearQuestionTimer();
+    const q = this.match[this.questionIndex];
+    if (!q) return;
+    this.phase = 'reveal';
+    this.revealedCorrectIndex = q.correctIndex;
+
+    const results: AnswerResult[] = [];
+    const correctTied: { id: string; at: number }[] = [];
+    for (const p of this.players.values()) {
+      if (p.isSpectator) continue;
+      const ans = this.answers.get(p.id);
+      const isTied = this.suddenDeathIds.includes(p.id);
+      const correct = !!ans && ans.optionIndex === q.correctIndex && isTied;
+      if (correct && ans) correctTied.push({ id: p.id, at: ans.at });
+      results.push({
+        playerId: p.id,
+        optionIndex: ans ? ans.optionIndex : null,
+        correct,
+        awarded: 0,
+        timeMs: ans ? ans.at - this.questionStart : null,
+      });
+    }
+
+    let decided = false;
+    if (correctTied.length > 0) {
+      // Fastest correct tied player wins the tie-break.
+      correctTied.sort((a, b) => a.at - b.at);
+      const winner = this.players.get(correctTied[0]!.id);
+      if (winner) {
+        winner.score += 1;
+        winner.correct += 1;
+      }
+      decided = true;
+    }
+
+    this.broadcast({
+      type: 'reveal',
+      questionId: q.id,
+      correctIndex: q.correctIndex,
+      explanation: q.explanation,
+      results,
+      leaderboard: this.buildLeaderboard(),
+      suddenDeath: true,
+    });
+    this.emitSnapshot();
+
+    if (decided || !this.hasUnusedQuestion()) {
+      this.suddenDeath = false;
+      this.countdownTimer = setTimeout(() => this.finalizeGame(), 3500);
+    } else {
+      // Still tied — another sudden-death question.
+      this.countdownTimer = setTimeout(
+        () => this.goCountdown(() => this.suddenDeathQuestion(), this.tiedNames()),
+        3500,
+      );
+    }
+  }
+
+  private hasUnusedQuestion(): boolean {
+    return allQuestions().some((q) => !this.usedQuestionIds.has(q.id));
+  }
+
+  private pickUnusedQuestion(): Question | null {
+    const pool = allQuestions().filter((q) => !this.usedQuestionIds.has(q.id));
+    if (pool.length === 0) return null;
+    // Prefer harder questions for a decisive tie-break.
+    const hard = pool.filter((q) => q.difficulty === 'hard' || q.difficulty === 'extreme');
+    return shuffle(hard.length > 0 ? hard : pool)[0] ?? null;
+  }
+
+  private topTwoNames(): [string, string] | undefined {
+    const lb = this.buildLeaderboard();
+    if (lb.length >= 2) return [lb[0]!.name, lb[1]!.name];
+    return undefined;
+  }
+
+  private tiedNames(): [string, string] | undefined {
+    const names = this.suddenDeathIds
+      .map((id) => this.players.get(id)?.name)
+      .filter((n): n is string => !!n);
+    if (names.length >= 2) return [names[0]!, names[1]!];
+    return undefined;
   }
 
   // ---------------------------------------------------------------------------
@@ -582,6 +822,7 @@ export class GameHost {
         playerId: p.id,
         name: p.name,
         avatar: p.avatar,
+        team: p.team,
         score: p.score,
         rank: i + 1,
         correct: p.correct,
@@ -616,6 +857,7 @@ export class GameHost {
       leaderboard: this.buildLeaderboard(),
       revealedCorrectIndex: this.revealedCorrectIndex,
       mvpPlayerId: this.mvpPlayerId,
+      suddenDeath: this.suddenDeath,
     };
   }
 
@@ -656,5 +898,7 @@ function defaultConfigSnapshot(): GameConfig {
     allowSpectators: true,
     gagesEnabled: true,
     suddenDeathEnabled: true,
+    teamMode: false,
+    teamCount: 2,
   };
 }

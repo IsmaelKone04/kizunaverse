@@ -11,9 +11,14 @@ export type ClientMessage =
   | { type: 'answer'; questionId: string; optionIndex: number }
   | { type: 'ready'; ready: boolean }
   | { type: 'chat'; text: string }
+  | { type: 'reaction'; emoji: string }
+  | { type: 'powerup'; powerup: PowerupKind; questionId: string }
   | { type: 'pong'; ts: number }
   | { type: 'requestState' }
   | { type: 'leave' };
+
+/** Power-ups a player can spend once per match (spec §16 bonus). */
+export type PowerupKind = 'fifty' | 'double' | 'freeze';
 
 /** Messages sent by the host (server) to players (clients). */
 export type ServerMessage =
@@ -29,6 +34,7 @@ export type ServerMessage =
       durationMs: number;
       deadline: number;
       serverNow: number;
+      suddenDeath?: boolean;
     }
   | { type: 'answerAck'; questionId: string }
   | {
@@ -38,6 +44,14 @@ export type ServerMessage =
       explanation?: string;
       results: AnswerResult[];
       leaderboard: LeaderboardEntry[];
+      suddenDeath?: boolean;
+    }
+  | { type: 'reaction'; from: string; name: string; emoji: string; ts: number }
+  | {
+      type: 'powerupAck';
+      powerup: PowerupKind;
+      /** For 'fifty': the two option indices to keep. */
+      keepOptions?: number[];
     }
   | { type: 'scoreboard'; leaderboard: LeaderboardEntry[]; mvpPlayerId: string | null }
   | { type: 'gage'; text: string; targetPlayerId: string }

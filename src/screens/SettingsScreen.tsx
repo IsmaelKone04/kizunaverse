@@ -1,13 +1,16 @@
 import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
-import { Avatar, Card, Field, Header, Screen, Txt } from '@/components';
+import { useRouter } from 'expo-router';
+import { Avatar, Button, Card, Field, Header, Screen, Txt } from '@/components';
 import { useApplyTheme, useTheme } from '@/hooks';
 import { AVATARS, APP_NAME, APP_VERSION } from '@/constants';
-import { useSettings } from '@/store';
+import { useCustomQuestions, useSettings } from '@/store';
 import { SPACING } from '@/themes';
 
 export function SettingsScreen() {
   useApplyTheme('default');
   const theme = useTheme();
+  const router = useRouter();
+  const customCount = useCustomQuestions((s) => s.questions.length);
   const {
     playerName,
     avatar,
@@ -58,6 +61,22 @@ export function SettingsScreen() {
               trackColor={{ true: theme.colors.primary }}
             />
           </Row>
+        </Card>
+
+        <Card style={styles.section}>
+          <Txt variant="label" tone="muted">
+            CONTENU
+          </Txt>
+          <Button
+            label={`Éditeur de questions (${customCount})`}
+            icon="create"
+            variant="secondary"
+            full
+            onPress={() => router.push('/editor')}
+          />
+          <Txt variant="caption" tone="muted">
+            Créez vos propres questions — elles s’ajoutent au pool de jeu (côté hôte).
+          </Txt>
         </Card>
 
         <Card alt style={{ gap: SPACING.xs }}>

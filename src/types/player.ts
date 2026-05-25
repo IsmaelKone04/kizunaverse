@@ -10,6 +10,8 @@ export interface Player {
   isReady: boolean;
   /** Spectators watch without answering (mode spectateur). */
   isSpectator: boolean;
+  /** Team id in team mode (1..N); 0 means no team (free-for-all). */
+  team: number;
   score: number;
   /** Current consecutive-correct streak (combos / séries de victoires). */
   streak: number;
@@ -32,6 +34,7 @@ export interface PublicPlayer {
   isHost: boolean;
   isReady: boolean;
   isSpectator: boolean;
+  team: number;
   score: number;
   streak: number;
   ping: number;
@@ -42,6 +45,7 @@ export interface LeaderboardEntry {
   playerId: string;
   name: string;
   avatar: string;
+  team: number;
   score: number;
   rank: number;
   correct: number;
@@ -67,6 +71,7 @@ export function toPublicPlayer(p: Player): PublicPlayer {
     isHost: p.isHost,
     isReady: p.isReady,
     isSpectator: p.isSpectator,
+    team: p.team,
     score: p.score,
     streak: p.streak,
     ping: p.ping,

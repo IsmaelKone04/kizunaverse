@@ -5,7 +5,7 @@ import {
   RECONNECT_MAX_ATTEMPTS,
   RECONNECT_MAX_DELAY_MS,
 } from '@/constants';
-import type { ClientMessage, ConnectionStatus, ServerMessage } from '@/types';
+import type { ClientMessage, ConnectionStatus, PowerupKind, ServerMessage } from '@/types';
 import { PROTOCOL_VERSION } from '@/types';
 import { clamp } from '@/utils';
 import { DedupTracker, decodeMessage, encodeMessage } from './protocol';
@@ -88,6 +88,12 @@ export class GameClient {
   }
   chat(text: string): void {
     this.send({ type: 'chat', text });
+  }
+  reaction(emoji: string): void {
+    this.send({ type: 'reaction', emoji });
+  }
+  powerup(kind: PowerupKind, questionId: string): void {
+    this.send({ type: 'powerup', powerup: kind, questionId });
   }
   requestState(): void {
     this.send({ type: 'requestState' });

@@ -13,15 +13,21 @@
       "resizeMode": "cover",
       "backgroundColor": "#0B0B14"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.kizunaverse.app",
       "infoPlist": {
         "NSLocalNetworkUsageDescription": "KizunaVerse utilise le réseau Wi-Fi local pour héberger et rejoindre des parties multijoueur hors ligne.",
         "NSCameraUsageDescription": "La caméra sert à scanner le QR Code d'une partie pour la rejoindre.",
-        "NSBonjourServices": ["_kizunaverse._tcp"],
-        "UIBackgroundModes": ["audio"]
+        "NSBonjourServices": [
+          "_kizunaverse._tcp"
+        ],
+        "UIBackgroundModes": [
+          "audio"
+        ]
       }
     },
     "android": {
@@ -55,6 +61,14 @@
           "backgroundColor": "#0B0B14",
           "image": "./src/assets/images/splash.png",
           "imageWidth": 220
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "kotlinVersion": "1.9.25"
+          }
         }
       ]
     ],

@@ -35,4 +35,5 @@ export const STORAGE_KEYS = {
   settings: 'settings',
   profile: 'profile',
   history: 'history',
+  customQuestions: 'customQuestions',
 } as const;

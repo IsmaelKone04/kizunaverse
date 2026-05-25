@@ -26,6 +26,10 @@ export interface GameConfig {
   gagesEnabled: boolean;
   /** Enable sudden death on a final tie. */
   suddenDeathEnabled: boolean;
+  /** Team mode: players are balanced into teams, scores summed per team. */
+  teamMode: boolean;
+  /** Number of teams when teamMode is on (2..4). */
+  teamCount: number;
 }
 
 export const DEFAULT_GAME_CONFIG: GameConfig = {
@@ -36,6 +40,8 @@ export const DEFAULT_GAME_CONFIG: GameConfig = {
   allowSpectators: true,
   gagesEnabled: true,
   suddenDeathEnabled: true,
+  teamMode: false,
+  teamCount: 2,
 };
 
 /**
@@ -59,4 +65,6 @@ export interface GameSnapshot {
   /** Revealed correct index, only set during 'reveal'/'scoreboard'. */
   revealedCorrectIndex: number | null;
   mvpPlayerId: string | null;
+  /** True while a sudden-death tie-break round is in progress. */
+  suddenDeath: boolean;
 }

@@ -3,6 +3,7 @@ import { MotiView } from 'moti';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/hooks';
 import { fadeInUp, staggerDelay } from '@/animations';
+import { teamDef } from '@/constants';
 import type { PublicPlayer } from '@/types';
 import { shortName } from '@/utils';
 import { SPACING } from '@/themes';
@@ -31,6 +32,14 @@ export function PlayerRow({ player, index, highlight, showScore, onKick }: Playe
         <Avatar id={player.avatar} size={42} ring={player.isHost} dimmed={!player.connected} />
         <View style={styles.info}>
           <View style={styles.nameRow}>
+            {player.team > 0 ? (
+              <View
+                style={[
+                  styles.teamDot,
+                  { backgroundColor: teamDef(player.team)?.color ?? theme.colors.primary },
+                ]}
+              />
+            ) : null}
             <Txt variant="subtitle" numberOfLines={1} style={{ fontSize: 16 }}>
               {shortName(player.name)}
             </Txt>
@@ -108,6 +117,7 @@ const styles = StyleSheet.create({
   },
   info: { flex: 1, gap: 2 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  teamDot: { width: 10, height: 10, borderRadius: 5 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
   kick: { paddingLeft: SPACING.sm },
 });

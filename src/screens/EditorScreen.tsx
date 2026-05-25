@@ -1,0 +1,203 @@
+import { useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import {
+  Button,
+  Card,
+  Chip,
+  Field,
+  Header,
+  Screen,
+  Segmented,
+  Txt,
+} from '@/components';
+import { useApplyTheme, useTheme } from '@/hooks';
+import { useCustomQuestions } from '@/store';
+import {
+  CATEGORY_LABELS,
+  DIFFICULTY_CONFIG,
+  DIFFICULTY_LABELS,
+  type Difficulty,
+  type QuestionCategory,
+} from '@/types';
+import { SPACING } from '@/themes';
+
+const CATEGORY_OPTIONS = (['manga', 'childhood', 'movies', 'openings'] as QuestionCategory[]).map(
+  (value) => ({ value, label: CATEGORY_LABELS[value] }),
+);
+const DIFFICULTY_OPTIONS = (Object.keys(DIFFICULTY_LABELS) as Difficulty[]).map((value) => ({
+  value,
+  label: DIFFICULTY_LABELS[value],
+  color: DIFFICULTY_CONFIG[value].color,
+}));
+const LETTERS = ['A', 'B', 'C', 'D'];
+const CORRECT_OPTIONS = LETTERS.map((l, i) => ({ value: String(i), label: l }));
+
+export function EditorScreen() {
+  useApplyTheme('default');
+  const theme = useTheme();
+  const { questions, add, update, remove } = useCustomQuestions();
+
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [prompt, setPrompt] = useState('');
+  const [category, setCategory] = useState<QuestionCategory>('manga');
+  const [difficulty, setDifficulty] = useState<Difficulty>('easy');
+  const [options, setOptions] = useState(['', '', '', '']);
+  const [correctIndex, setCorrectIndex] = useState(0);
+  const [explanation, setExplanation] = useState('');
+  const [error, setError] = useState<string | null>(null);
+
+  const resetForm = () => {
+    setEditingId(null);
+    setPrompt('');
+    setCategory('manga');
+    setDifficulty('easy');
+    setOptions(['', '', '', '']);
+    setCorrectIndex(0);
+    setExplanation('');
+    setError(null);
+  };
+
+  const setOption = (i: number, text: string) =>
+    setOptions((prev) => prev.map((o, idx) => (idx === i ? text : o)));
+
+  const onEdit = (id: string) => {
+    const q = questions.find((x) => x.id === id);
+    if (!q) return;
+    setEditingId(id);
+    setPrompt(q.prompt);
+    setCategory(q.category === 'mix' ? 'manga' : q.category);
+    setDifficulty(q.difficulty);
+    const padded = [...q.options, '', '', '', ''].slice(0, 4);
+    setOptions(padded);
+    setCorrectIndex(q.correctIndex);
+    setExplanation(q.explanation ?? '');
+    setError(null);
+  };
+
+  const onSave = () => {
+    const trimmed = options.map((o) => o.trim());
+    const correctText = trimmed[correctIndex] ?? '';
+    if (!prompt.trim()) return setError('La question est vide.');
+    const cleaned = trimmed.filter(Boolean);
+    if (cleaned.length < 2) return setError('Ajoutez au moins 2 réponses.');
+    if (!correctText) return setError('La bonne réponse sélectionnée est vide.');
+    const newCorrect = cleaned.indexOf(correctText);
+
+    const input = {
+      category,
+      difficulty,
+      prompt,
+      options: cleaned,
+      correctIndex: newCorrect,
+      explanation,
+    };
+    if (editingId) update(editingId, input);
+    else add(input);
+    resetForm();
+  };
+
+  return (
+    <Screen>
+      <Header title="Éditeur de questions" subtitle={`${questions.length} question(s) perso`} />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <Card style={styles.section}>
+          <Txt variant="label" tone="muted">
+            {editingId ? 'MODIFIER LA QUESTION' : 'NOUVELLE QUESTION'}
+          </Txt>
+          <Field label="QUESTION" value={prompt} onChangeText={setPrompt} placeholder="Votre question ?" maxLength={160} />
+
+          <Txt variant="label" tone="muted">
+            CATÉGORIE
+          </Txt>
+          <Segmented wrap options={CATEGORY_OPTIONS} value={category} onChange={setCategory} />
+
+          <Txt variant="label" tone="muted">
+            DIFFICULTÉ
+          </Txt>
+          <Segmented wrap options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
+
+          {options.map((opt, i) => (
+            <Field
+              key={i}
+              label={`RÉPONSE ${LETTERS[i]}${i >= 2 ? ' (optionnel)' : ''}`}
+              value={opt}
+              onChangeText={(t) => setOption(i, t)}
+              placeholder={`Réponse ${LETTERS[i]}`}
+              maxLength={80}
+            />
+          ))}
+
+          <Txt variant="label" tone="muted">
+            BONNE RÉPONSE
+          </Txt>
+          <Segmented
+            options={CORRECT_OPTIONS}
+            value={String(correctIndex)}
+            onChange={(v) => setCorrectIndex(Number(v))}
+          />
+
+          <Field
+            label="EXPLICATION (optionnel)"
+            value={explanation}
+            onChangeText={setExplanation}
+            placeholder="Affichée au moment de la révélation"
+            maxLength={160}
+          />
+
+          {error ? (
+            <Txt tone="danger" center>
+              {error}
+            </Txt>
+          ) : null}
+
+          <View style={styles.formButtons}>
+            {editingId ? (
+              <Button label="Annuler" variant="ghost" onPress={resetForm} />
+            ) : null}
+            <Button
+              label={editingId ? 'Mettre à jour' : 'Ajouter'}
+              icon="save"
+              onPress={onSave}
+              style={styles.flex}
+            />
+          </View>
+        </Card>
+
+        <Txt variant="subtitle">Mes questions</Txt>
+        {questions.length === 0 ? (
+          <Card alt>
+            <Txt tone="muted" center>
+              Aucune question personnalisée. Créez-en une ci-dessus — elle sera ajoutée au pool de jeu.
+            </Txt>
+          </Card>
+        ) : (
+          questions.map((q) => (
+            <Card key={q.id} alt style={styles.qRow}>
+              <View style={{ flex: 1, gap: 4 }}>
+                <Txt variant="body" weight="700" numberOfLines={2}>
+                  {q.prompt}
+                </Txt>
+                <View style={styles.qMeta}>
+                  <Chip label={CATEGORY_LABELS[q.category]} />
+                  <Chip label={DIFFICULTY_LABELS[q.difficulty]} active color={DIFFICULTY_CONFIG[q.difficulty].color} />
+                </View>
+              </View>
+              <Ionicons name="create-outline" size={22} color={theme.colors.primary} onPress={() => onEdit(q.id)} />
+              <Ionicons name="trash-outline" size={22} color={theme.colors.danger} onPress={() => remove(q.id)} />
+            </Card>
+          ))
+        )}
+      </ScrollView>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { paddingBottom: SPACING.xxl, gap: SPACING.md },
+  section: { gap: SPACING.md },
+  formButtons: { flexDirection: 'row', gap: SPACING.sm, alignItems: 'center' },
+  flex: { flex: 1 },
+  qRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
+  qMeta: { flexDirection: 'row', gap: SPACING.sm, flexWrap: 'wrap' },
+});
