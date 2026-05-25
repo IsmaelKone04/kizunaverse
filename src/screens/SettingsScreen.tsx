@@ -1,0 +1,90 @@
+import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Avatar, Card, Field, Header, Screen, Txt } from '@/components';
+import { useApplyTheme, useTheme } from '@/hooks';
+import { AVATARS, APP_NAME, APP_VERSION } from '@/constants';
+import { useSettings } from '@/store';
+import { SPACING } from '@/themes';
+
+export function SettingsScreen() {
+  useApplyTheme('default');
+  const theme = useTheme();
+  const {
+    playerName,
+    avatar,
+    soundEnabled,
+    hapticsEnabled,
+    setName,
+    setAvatar,
+    setSoundEnabled,
+    setHapticsEnabled,
+  } = useSettings();
+
+  return (
+    <Screen>
+      <Header title="Réglages" />
+      <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <Card style={styles.section}>
+          <Field
+            label="PSEUDO"
+            value={playerName}
+            onChangeText={setName}
+            placeholder="Votre pseudo"
+            maxLength={18}
+          />
+          <Txt variant="label" tone="muted">
+            AVATAR
+          </Txt>
+          <View style={styles.avatars}>
+            {AVATARS.map((a) => (
+              <Pressable key={a.id} onPress={() => setAvatar(a.id)}>
+                <Avatar id={a.id} size={50} ring={a.id === avatar} dimmed={a.id !== avatar} />
+              </Pressable>
+            ))}
+          </View>
+        </Card>
+
+        <Card style={styles.section}>
+          <Row label="Sons & musique">
+            <Switch
+              value={soundEnabled}
+              onValueChange={setSoundEnabled}
+              trackColor={{ true: theme.colors.primary }}
+            />
+          </Row>
+          <Row label="Vibrations (haptique)">
+            <Switch
+              value={hapticsEnabled}
+              onValueChange={setHapticsEnabled}
+              trackColor={{ true: theme.colors.primary }}
+            />
+          </Row>
+        </Card>
+
+        <Card alt style={{ gap: SPACING.xs }}>
+          <Txt variant="label">{APP_NAME}</Txt>
+          <Txt variant="caption" tone="muted">
+            Version {APP_VERSION} · Fonctionne entièrement hors ligne via réseau Wi-Fi local.
+          </Txt>
+        </Card>
+      </ScrollView>
+    </Screen>
+  );
+}
+
+function Row({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <View style={styles.row}>
+      <Txt variant="body" weight="700">
+        {label}
+      </Txt>
+      {children}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  content: { paddingBottom: SPACING.xxl, gap: SPACING.md },
+  section: { gap: SPACING.md },
+  avatars: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.sm },
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+});

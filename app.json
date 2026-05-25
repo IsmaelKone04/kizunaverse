@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "KizunaVerse",
+    "slug": "kizunaverse",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "kizunaverse",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "icon": "./src/assets/images/icon.png",
+    "splash": {
+      "image": "./src/assets/images/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#0B0B14"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.kizunaverse.app",
+      "infoPlist": {
+        "NSLocalNetworkUsageDescription": "KizunaVerse utilise le réseau Wi-Fi local pour héberger et rejoindre des parties multijoueur hors ligne.",
+        "NSCameraUsageDescription": "La caméra sert à scanner le QR Code d'une partie pour la rejoindre.",
+        "NSBonjourServices": ["_kizunaverse._tcp"],
+        "UIBackgroundModes": ["audio"]
+      }
+    },
+    "android": {
+      "package": "com.kizunaverse.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./src/assets/images/adaptive-icon.png",
+        "backgroundColor": "#0B0B14"
+      },
+      "permissions": [
+        "android.permission.INTERNET",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+        "android.permission.CAMERA",
+        "android.permission.VIBRATE",
+        "android.permission.WAKE_LOCK"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-av",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Autoriser KizunaVerse à utiliser la caméra pour scanner les QR Codes de partie."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0B14",
+          "image": "./src/assets/images/splash.png",
+          "imageWidth": 220
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

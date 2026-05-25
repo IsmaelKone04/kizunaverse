@@ -1,0 +1,113 @@
+import { Ionicons } from '@expo/vector-icons';
+import { MotiView } from 'moti';
+import { StyleSheet, View } from 'react-native';
+import { useTheme } from '@/hooks';
+import { fadeInUp, staggerDelay } from '@/animations';
+import type { PublicPlayer } from '@/types';
+import { shortName } from '@/utils';
+import { SPACING } from '@/themes';
+import { Avatar } from './Avatar';
+import { Card } from './Card';
+import { PingDot } from './Badges';
+import { Txt } from './Txt';
+
+interface PlayerRowProps {
+  player: PublicPlayer;
+  index: number;
+  highlight?: boolean;
+  showScore?: boolean;
+  onKick?: (playerId: string) => void;
+}
+
+export function PlayerRow({ player, index, highlight, showScore, onKick }: PlayerRowProps) {
+  const theme = useTheme();
+  return (
+    <MotiView {...fadeInUp} transition={{ ...fadeInUp.transition, ...staggerDelay(index) }}>
+      <Card
+        padded={false}
+        glow={highlight}
+        style={styles.row}
+      >
+        <Avatar id={player.avatar} size={42} ring={player.isHost} dimmed={!player.connected} />
+        <View style={styles.info}>
+          <View style={styles.nameRow}>
+            <Txt variant="subtitle" numberOfLines={1} style={{ fontSize: 16 }}>
+              {shortName(player.name)}
+            </Txt>
+            {player.isHost ? (
+              <Ionicons name="ribbon" size={14} color={theme.colors.primary} />
+            ) : null}
+            {player.isSpectator ? (
+              <Ionicons name="eye" size={14} color={theme.colors.textMuted} />
+            ) : null}
+          </View>
+          <View style={styles.meta}>
+            <PingDot ping={player.ping} />
+            {player.isReady && !player.isSpectator ? (
+              <Txt variant="caption" tone="success">
+                Prêt
+              </Txt>
+            ) : null}
+            {!player.connected ? (
+              <Txt variant="caption" tone="danger">
+                Hors-ligne
+              </Txt>
+            ) : null}
+          </View>
+        </View>
+        {showScore ? (
+          <Txt variant="subtitle" tone="primary">
+            {player.score}
+          </Txt>
+        ) : null}
+        {onKick && !player.isHost ? (
+          <Ionicons
+            name="close-circle-outline"
+            size={24}
+            color={theme.colors.danger}
+            onPress={() => onKick(player.id)}
+            style={styles.kick}
+          />
+        ) : null}
+      </Card>
+    </MotiView>
+  );
+}
+
+interface PlayerListProps {
+  players: PublicPlayer[];
+  currentPlayerId?: string | null;
+  showScore?: boolean;
+  onKick?: (playerId: string) => void;
+}
+
+export function PlayerList({ players, currentPlayerId, showScore, onKick }: PlayerListProps) {
+  return (
+    <View style={styles.list}>
+      {players.map((p, i) => (
+        <PlayerRow
+          key={p.id}
+          player={p}
+          index={i}
+          highlight={p.id === currentPlayerId}
+          showScore={showScore}
+          onKick={onKick}
+        />
+      ))}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  list: { gap: SPACING.sm },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.md,
+    padding: SPACING.md,
+  },
+  info: { flex: 1, gap: 2 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
+  kick: { paddingLeft: SPACING.sm },
+});

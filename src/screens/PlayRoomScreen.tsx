@@ -1,0 +1,387 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useRef } from 'react';
+import { useRouter } from 'expo-router';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { useKeepAwake } from 'expo-keep-awake';
+import {
+  AnswerOption,
+  Avatar,
+  Button,
+  Card,
+  ChatPanel,
+  ConnectionPill,
+  CountdownOverlay,
+  GageBanner,
+  Leaderboard,
+  PlayerList,
+  QuestionView,
+  Screen,
+  TimerBar,
+  Txt,
+} from '@/components';
+import type { OptionState } from '@/components';
+import { useApplyTheme, useNow, useTheme } from '@/hooks';
+import { themeForQuestion } from '@/themes';
+import { useClient, useProfile } from '@/store';
+import { SPACING } from '@/themes';
+
+export function PlayRoomScreen() {
+  useKeepAwake();
+  const router = useRouter();
+  const state = useClient();
+  const {
+    status,
+    phase,
+    players,
+    playerId,
+    question,
+    kicked,
+    sessionCode,
+    leave,
+  } = state;
+
+  useApplyTheme(themeForQuestion(question).key);
+
+  // Leaving / kick handling.
+  useEffect(() => {
+    if (kicked) {
+      const t = setTimeout(() => {
+        leave();
+        router.replace('/');
+      }, 2500);
+      return () => clearTimeout(t);
+    }
+    return undefined;
+  }, [kicked, leave, router]);
+
+  const me = players.find((p) => p.id === playerId);
+
+  if (kicked) {
+    return (
+      <Screen>
+        <CenterState icon="hand-left" title="Expulsé du salon" subtitle={kicked} />
+      </Screen>
+    );
+  }
+
+  if (status !== 'connected' && phase === 'lobby' && !sessionCode) {
+    return (
+      <Screen>
+        <View style={styles.center}>
+          <ActivityIndicator size="large" />
+          <Txt tone="muted">Connexion au salon…</Txt>
+          <ConnectionPill status={status} />
+          <Button label="Annuler" variant="ghost" onPress={() => { leave(); router.replace('/'); }} />
+        </View>
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen>
+      <View style={styles.topBar}>
+        <View style={styles.identity}>
+          {me ? <Avatar id={me.avatar} size={36} ring /> : null}
+          <View>
+            <Txt variant="caption" tone="muted">
+              {sessionCode}
+            </Txt>
+            <Txt variant="subtitle" style={{ fontSize: 15 }}>
+              {me?.score ?? 0} pts {me && me.streak > 1 ? `· série x${me.streak}` : ''}
+            </Txt>
+          </View>
+        </View>
+        <ConnectionPill status={status} />
+      </View>
+
+      {phase === 'lobby' ? (
+        <LobbyView meSpectator={me?.isSpectator} />
+      ) : phase === 'countdown' ? (
+        <View style={styles.center}>
+          <Txt variant="subtitle" tone="muted">
+            Préparez-vous…
+          </Txt>
+        </View>
+      ) : phase === 'question' || phase === 'reveal' ? (
+        <QuestionFlow />
+      ) : phase === 'scoreboard' ? (
+        <ScoreboardView />
+      ) : phase === 'gage' ? (
+        <GageView />
+      ) : phase === 'finished' ? (
+        <FinishedView onQuit={() => { leave(); router.replace('/'); }} />
+      ) : null}
+
+      {phase === 'countdown' && state.countdown ? (
+        <CountdownOverlay startsAt={state.countdown.startsAt} seconds={state.countdown.seconds} />
+      ) : null}
+    </Screen>
+  );
+}
+
+function LobbyView({ meSpectator }: { meSpectator?: boolean }) {
+  const { players, playerId, chat, sendChat, setReady } = useClient();
+  const me = players.find((p) => p.id === playerId);
+  return (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <Card glow style={{ alignItems: 'center', gap: SPACING.sm }}>
+        <Ionicons name="hourglass" size={36} color="#7C5CFF" />
+        <Txt variant="subtitle">En attente du lancement</Txt>
+        <Txt variant="caption" tone="muted" center>
+          {meSpectator
+            ? 'Vous observez cette partie en spectateur.'
+            : 'L’hôte (MC) démarrera bientôt la partie.'}
+        </Txt>
+      </Card>
+
+      {!meSpectator ? (
+        <Button
+          label={me?.isReady ? 'Prêt ✓' : 'Je suis prêt'}
+          icon="checkmark-circle"
+          variant={me?.isReady ? 'success' : 'primary'}
+          full
+          onPress={() => setReady(!me?.isReady)}
+        />
+      ) : null}
+
+      <Txt variant="subtitle">Joueurs ({players.length})</Txt>
+      <PlayerList players={players} currentPlayerId={playerId} />
+
+      <Card style={{ gap: SPACING.sm }}>
+        <Txt variant="label" tone="muted">
+          CHAT
+        </Txt>
+        <ChatPanel messages={chat} onSend={sendChat} meId={playerId} />
+      </Card>
+    </ScrollView>
+  );
+}
+
+function QuestionFlow() {
+  const {
+    question,
+    questionIndex,
+    questionTotal,
+    durationMs,
+    reveal,
+    myAnswerIndex,
+    answered,
+    answer,
+    remainingMs,
+    playerId,
+    players,
+  } = useClient();
+  useNow(150); // tick for the timer
+  const remaining = remainingMs();
+  const me = players.find((p) => p.id === playerId);
+
+  if (!question) return null;
+
+  const isReveal = !!reveal && reveal.questionId === question.id;
+  const myResult = reveal?.results.find((r) => r.playerId === playerId);
+  const spectator = me?.isSpectator;
+
+  const optionState = (i: number): OptionState => {
+    if (isReveal) {
+      if (i === reveal.correctIndex) return 'correct';
+      if (i === myAnswerIndex) return 'wrong';
+      return 'dimmed';
+    }
+    if (i === myAnswerIndex) return 'selected';
+    return 'idle';
+  };
+
+  return (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {!isReveal ? <TimerBar remainingMs={remaining} totalMs={durationMs} /> : null}
+
+      <QuestionView question={question} index={questionIndex} total={questionTotal} />
+
+      <View style={styles.options}>
+        {question.options.map((opt, i) => (
+          <AnswerOption
+            key={i}
+            index={i}
+            text={opt}
+            state={optionState(i)}
+            disabled={answered || isReveal || spectator}
+            onPress={() => answer(i)}
+          />
+        ))}
+      </View>
+
+      {spectator ? (
+        <Txt tone="muted" center>
+          Mode spectateur — vous ne pouvez pas répondre.
+        </Txt>
+      ) : answered && !isReveal ? (
+        <Card alt style={styles.statusCard}>
+          <Ionicons name="checkmark-done" size={20} color="#3DDC97" />
+          <Txt tone="success">Réponse envoyée ! En attente des autres…</Txt>
+        </Card>
+      ) : null}
+
+      {isReveal ? (
+        <ResultCard
+          correct={!!myResult?.correct}
+          awarded={myResult?.awarded ?? 0}
+          explanation={reveal?.explanation}
+        />
+      ) : null}
+    </ScrollView>
+  );
+}
+
+function ResultCard({
+  correct,
+  awarded,
+  explanation,
+}: {
+  correct: boolean;
+  awarded: number;
+  explanation?: string;
+}) {
+  const theme = useTheme();
+  return (
+    <Card glow alt style={{ gap: SPACING.sm }}>
+      <View style={styles.resultHead}>
+        <Ionicons
+          name={correct ? 'happy' : 'sad'}
+          size={26}
+          color={correct ? theme.colors.success : theme.colors.danger}
+        />
+        <Txt variant="subtitle" tone={correct ? 'success' : 'danger'}>
+          {correct ? `Correct ! +${awarded}` : 'Raté…'}
+        </Txt>
+      </View>
+      {explanation ? (
+        <Txt variant="body" tone="muted">
+          {explanation}
+        </Txt>
+      ) : null}
+    </Card>
+  );
+}
+
+function ScoreboardView() {
+  const { leaderboard, playerId } = useClient();
+  return (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <Txt variant="title" center>
+        Classement
+      </Txt>
+      <Leaderboard entries={leaderboard} currentPlayerId={playerId} />
+      <Txt variant="caption" tone="muted" center>
+        Manche suivante imminente…
+      </Txt>
+    </ScrollView>
+  );
+}
+
+function GageView() {
+  const { gage, players, playerId } = useClient();
+  if (!gage) return null;
+  const targetName = players.find((p) => p.id === gage.targetPlayerId)?.name ?? 'Joueur';
+  const isMe = gage.targetPlayerId === playerId;
+  return (
+    <View style={styles.center}>
+      <GageBanner text={gage.text} targetName={isMe ? 'À TOI !' : targetName} />
+      {isMe ? (
+        <Txt tone="accent" center style={{ marginTop: SPACING.lg }}>
+          C’est ton gage — fais le show ! 🎤
+        </Txt>
+      ) : null}
+    </View>
+  );
+}
+
+function FinishedView({ onQuit }: { onQuit: () => void }) {
+  const { leaderboard, playerId, mvpPlayerId, config, questionTotal } = useClient();
+  const recordGame = useProfile((s) => s.recordGame);
+  const recorded = useRef(false);
+
+  const me = leaderboard.find((e) => e.playerId === playerId);
+  const mvp = leaderboard.find((e) => e.playerId === mvpPlayerId);
+
+  useEffect(() => {
+    if (recorded.current || !me || !config) return;
+    recorded.current = true;
+    recordGame(
+      {
+        category: config.category,
+        difficulty: config.difficulty,
+        rank: me.rank,
+        players: leaderboard.length,
+        score: me.score,
+        won: me.rank === 1,
+      },
+      me.correct,
+      questionTotal,
+      me.bestStreak,
+    );
+  }, [me, config, leaderboard.length, questionTotal, recordGame]);
+
+  return (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <Card glow style={{ alignItems: 'center', gap: SPACING.sm }}>
+        <Txt style={{ fontSize: 44 }}>{me?.rank === 1 ? '👑' : '🎉'}</Txt>
+        <Txt variant="title">{me?.rank === 1 ? 'Victoire !' : 'Partie terminée'}</Txt>
+        {me ? (
+          <Txt variant="subtitle" tone="primary">
+            {me.rank}{me.rank === 1 ? 'er' : 'e'} place · {me.score} pts
+          </Txt>
+        ) : null}
+        {mvp ? (
+          <Txt variant="caption" tone="muted">
+            MVP : {mvp.name}
+          </Txt>
+        ) : null}
+      </Card>
+
+      <Leaderboard entries={leaderboard} currentPlayerId={playerId} detailed />
+
+      <Txt variant="caption" tone="muted" center>
+        En attente de l’hôte pour rejouer…
+      </Txt>
+      <Button label="Quitter la partie" icon="home" variant="secondary" full onPress={onQuit} />
+    </ScrollView>
+  );
+}
+
+function CenterState({
+  icon,
+  title,
+  subtitle,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+  subtitle?: string;
+}) {
+  const theme = useTheme();
+  return (
+    <View style={styles.center}>
+      <Ionicons name={icon} size={56} color={theme.colors.danger} />
+      <Txt variant="title">{title}</Txt>
+      {subtitle ? (
+        <Txt tone="muted" center>
+          {subtitle}
+        </Txt>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  topBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: SPACING.md,
+  },
+  identity: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  content: { paddingBottom: SPACING.xxl, gap: SPACING.md },
+  options: { gap: SPACING.sm },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: SPACING.md },
+  statusCard: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  resultHead: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+});

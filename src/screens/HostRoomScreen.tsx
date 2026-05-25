@@ -1,0 +1,323 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import {
+  AnswerOption,
+  Button,
+  Card,
+  ChatPanel,
+  GageBanner,
+  IconButton,
+  Leaderboard,
+  PlayerList,
+  QuestionView,
+  Screen,
+  SessionShare,
+  TimerBar,
+  Txt,
+} from '@/components';
+import { useApplyTheme, useNow, useTheme } from '@/hooks';
+import { MIN_PLAYERS_TO_START } from '@/constants';
+import { themeForQuestion } from '@/themes';
+import { useHost } from '@/store';
+import type { Question } from '@/types';
+import { DIFFICULTY_CONFIG } from '@/types';
+import { SPACING } from '@/themes';
+
+export function HostRoomScreen() {
+  const router = useRouter();
+  const {
+    snapshot,
+    fullQuestion,
+    session,
+    gage,
+    startMatch,
+    reveal,
+    next,
+    kick,
+    setLocked,
+    launchGage,
+    togglePause,
+    sendChat,
+    stopHosting,
+  } = useHost();
+
+  useApplyTheme(themeForQuestion(fullQuestion).key);
+
+  const phase = snapshot?.phase ?? 'lobby';
+
+  const quit = () => {
+    stopHosting();
+    router.replace('/');
+  };
+
+  if (!snapshot || !session) {
+    return (
+      <Screen>
+        <Txt center style={{ marginTop: 80 }}>
+          Démarrage du serveur…
+        </Txt>
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen>
+      <View style={styles.topBar}>
+        <View>
+          <Txt variant="caption" tone="muted">
+            SALON · MC
+          </Txt>
+          <Txt variant="subtitle">{session.code}</Txt>
+        </View>
+        <IconButton icon="exit-outline" onPress={quit} />
+      </View>
+
+      {phase === 'lobby' ? (
+        <LobbyView
+          onStart={startMatch}
+          onKick={kick}
+          onLock={setLocked}
+          onSend={sendChat}
+        />
+      ) : phase === 'countdown' ? (
+        <CenterMessage icon="flash" title="Préparez-vous !" subtitle="La manche commence…" />
+      ) : phase === 'finished' ? (
+        <FinishedView onReplay={startMatch} onQuit={quit} />
+      ) : (
+        <McGameView
+          fullQuestion={fullQuestion}
+          gage={gage}
+          onReveal={reveal}
+          onNext={next}
+          onGage={() => launchGage()}
+          onPause={togglePause}
+        />
+      )}
+    </Screen>
+  );
+}
+
+function LobbyView({
+  onStart,
+  onKick,
+  onLock,
+  onSend,
+}: {
+  onStart: () => void;
+  onKick: (id: string) => void;
+  onLock: (locked: boolean) => void;
+  onSend: (text: string) => void;
+}) {
+  const { snapshot, session, chat } = useHost();
+  if (!snapshot || !session) return null;
+  const players = snapshot.players;
+  const activeCount = players.filter((p) => !p.isSpectator && p.connected).length;
+  const canStart = activeCount >= MIN_PLAYERS_TO_START;
+  const locked = snapshot.config.locked;
+
+  return (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <SessionShare session={session} />
+
+      <View style={styles.sectionHead}>
+        <Txt variant="subtitle">Joueurs ({players.length})</Txt>
+        <Button
+          label={locked ? 'Verrouillé' : 'Ouvert'}
+          icon={locked ? 'lock-closed' : 'lock-open'}
+          variant="ghost"
+          size="sm"
+          onPress={() => onLock(!locked)}
+        />
+      </View>
+
+      {players.length === 0 ? (
+        <Card alt>
+          <Txt tone="muted" center>
+            En attente de joueurs… Partagez le QR code.
+          </Txt>
+        </Card>
+      ) : (
+        <PlayerList players={players} onKick={onKick} showScore={false} />
+      )}
+
+      <Button
+        label={canStart ? 'Lancer la partie' : `Min. ${MIN_PLAYERS_TO_START} joueur`}
+        icon="play"
+        size="lg"
+        full
+        disabled={!canStart}
+        onPress={onStart}
+      />
+
+      <Card style={{ gap: SPACING.sm }}>
+        <Txt variant="label" tone="muted">
+          CHAT DU SALON
+        </Txt>
+        <ChatPanel messages={chat} onSend={onSend} meId="host" />
+      </Card>
+    </ScrollView>
+  );
+}
+
+function McGameView({
+  fullQuestion,
+  gage,
+  onReveal,
+  onNext,
+  onGage,
+  onPause,
+}: {
+  fullQuestion: Question | null;
+  gage: { text: string; targetPlayerId: string } | null;
+  onReveal: () => void;
+  onNext: () => void;
+  onGage: () => void;
+  onPause: () => void;
+}) {
+  const theme = useTheme();
+  const { snapshot } = useHost();
+  const now = useNow(150);
+  if (!snapshot || !fullQuestion) return null;
+
+  const isReveal = snapshot.phase === 'reveal' || snapshot.phase === 'scoreboard';
+  const isGage = snapshot.phase === 'gage';
+  const totalMs = DIFFICULTY_CONFIG[fullQuestion.difficulty].durationSec * 1000;
+  const remaining = snapshot.deadline ? Math.max(0, snapshot.deadline - now) : 0;
+  const targetName =
+    snapshot.players.find((p) => p.id === gage?.targetPlayerId)?.name ?? 'Joueur';
+
+  return (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {snapshot.phase === 'question' ? (
+        <TimerBar remainingMs={remaining} totalMs={totalMs} />
+      ) : null}
+
+      <QuestionView
+        question={fullQuestion}
+        index={snapshot.questionIndex}
+        total={snapshot.questionTotal}
+      />
+
+      <View style={styles.answerHint}>
+        <Ionicons name="eye" size={16} color={theme.colors.warning} />
+        <Txt variant="caption" tone="warning">
+          Vue MC — la bonne réponse est mise en évidence
+        </Txt>
+      </View>
+
+      <View style={styles.options}>
+        {fullQuestion.options.map((opt, i) => (
+          <AnswerOption
+            key={i}
+            index={i}
+            text={opt}
+            state={i === fullQuestion.correctIndex ? 'correct' : 'idle'}
+            disabled
+          />
+        ))}
+      </View>
+
+      {isReveal && fullQuestion.explanation ? (
+        <Card alt>
+          <Txt variant="label" tone="primary">
+            EXPLICATION
+          </Txt>
+          <Txt variant="body">{fullQuestion.explanation}</Txt>
+        </Card>
+      ) : null}
+
+      {isGage && gage ? <GageBanner text={gage.text} targetName={targetName} /> : null}
+
+      <Card alt style={{ gap: SPACING.sm }}>
+        <Txt variant="label" tone="muted">
+          CLASSEMENT
+        </Txt>
+        <Leaderboard entries={snapshot.leaderboard} />
+      </Card>
+
+      <View style={styles.controls}>
+        {snapshot.phase === 'question' ? (
+          <>
+            <Button label="Pause" icon="pause" variant="secondary" onPress={onPause} />
+            <Button label="Révéler" icon="eye" onPress={onReveal} style={styles.flex} />
+            <Button label="Gage" icon="flame" variant="danger" onPress={onGage} />
+          </>
+        ) : (
+          <>
+            <Button label="Gage" icon="flame" variant="danger" onPress={onGage} />
+            <Button label="Question suivante" icon="arrow-forward" onPress={onNext} style={styles.flex} />
+          </>
+        )}
+      </View>
+    </ScrollView>
+  );
+}
+
+function FinishedView({ onReplay, onQuit }: { onReplay: () => void; onQuit: () => void }) {
+  const { snapshot } = useHost();
+  if (!snapshot) return null;
+  const mvp = snapshot.leaderboard.find((e) => e.playerId === snapshot.mvpPlayerId);
+
+  return (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <Card glow style={{ alignItems: 'center', gap: SPACING.sm }}>
+        <Txt variant="display" style={{ fontSize: 40 }}>
+          🏆
+        </Txt>
+        <Txt variant="title">Partie terminée</Txt>
+        {mvp ? (
+          <Txt variant="subtitle" tone="primary">
+            MVP : {mvp.name}
+          </Txt>
+        ) : null}
+      </Card>
+
+      <Leaderboard entries={snapshot.leaderboard} detailed />
+
+      <View style={styles.controls}>
+        <Button label="Rejouer" icon="refresh" onPress={onReplay} style={styles.flex} />
+        <Button label="Quitter" icon="home" variant="secondary" onPress={onQuit} />
+      </View>
+    </ScrollView>
+  );
+}
+
+function CenterMessage({
+  icon,
+  title,
+  subtitle,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+  subtitle?: string;
+}) {
+  const theme = useTheme();
+  return (
+    <View style={styles.center}>
+      <Ionicons name={icon} size={64} color={theme.colors.primary} />
+      <Txt variant="title">{title}</Txt>
+      {subtitle ? (
+        <Txt tone="muted" center>
+          {subtitle}
+        </Txt>
+      ) : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  topBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: SPACING.md,
+  },
+  content: { paddingBottom: SPACING.xxl, gap: SPACING.md },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  options: { gap: SPACING.sm },
+  answerHint: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  controls: { flexDirection: 'row', gap: SPACING.sm, alignItems: 'center' },
+  flex: { flex: 1 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: SPACING.md },
+});

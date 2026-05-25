@@ -1,0 +1,38 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const PREFIX = 'kizuna:';
+
+/** Thin typed wrapper around AsyncStorage (all data is local / offline). */
+export const storage = {
+  async get<T>(key: string, fallback: T): Promise<T> {
+    try {
+      const raw = await AsyncStorage.getItem(PREFIX + key);
+      if (raw == null) return fallback;
+      return JSON.parse(raw) as T;
+    } catch {
+      return fallback;
+    }
+  },
+
+  async set<T>(key: string, value: T): Promise<void> {
+    try {
+      await AsyncStorage.setItem(PREFIX + key, JSON.stringify(value));
+    } catch {
+      // Storage failures must never crash the game.
+    }
+  },
+
+  async remove(key: string): Promise<void> {
+    try {
+      await AsyncStorage.removeItem(PREFIX + key);
+    } catch {
+      // ignore
+    }
+  },
+};
+
+export const STORAGE_KEYS = {
+  settings: 'settings',
+  profile: 'profile',
+  history: 'history',
+} as const;

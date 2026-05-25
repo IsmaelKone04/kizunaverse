@@ -1,0 +1,660 @@
+import { CONNECTION_TIMEOUT_MS, HEARTBEAT_INTERVAL_MS, MAX_PLAYERS } from '@/constants';
+import { randomGage } from '@/constants/gages';
+import { selectQuestions } from '@/data/questions';
+import type {
+  AnswerResult,
+  ClientMessage,
+  GameConfig,
+  GamePhase,
+  GameSnapshot,
+  LeaderboardEntry,
+  Player,
+  Question,
+  ServerMessage,
+  SessionInfo,
+} from '@/types';
+import { DIFFICULTY_CONFIG, PROTOCOL_VERSION, toPublicPlayer, toPublicQuestion } from '@/types';
+import { clamp, generateSessionCode, makeSessionInfo, uid } from '@/utils';
+import { DedupTracker, decodeMessage, encodeMessage } from './protocol';
+import { findFreePort, getLocalIp } from './discovery';
+import { createWebSocketServer, type WSConnection, type WSServerHandle } from './ws-server';
+
+export interface HostListeners {
+  /** Fired whenever the public game state changes. */
+  onSnapshot: (snapshot: GameSnapshot) => void;
+  onChat: (msg: { from: string; name: string; text: string; ts: number }) => void;
+  onGage: (text: string, targetPlayerId: string) => void;
+  onStatus: (status: 'idle' | 'starting' | 'connected' | 'error', detail?: string) => void;
+}
+
+interface HostConn {
+  conn: WSConnection;
+  playerId: string | null;
+  dedup: DedupTracker;
+  lastSeen: number;
+}
+
+/**
+ * GameHost owns the authoritative game state for a session (the MC / Hôte).
+ * It runs the WebSocket server, manages players, drives the quiz state
+ * machine, scores answers, and keeps everyone synchronized in real time.
+ */
+export class GameHost {
+  private listeners: HostListeners;
+  private server: WSServerHandle | null = null;
+  private session: SessionInfo | null = null;
+
+  private conns = new Map<string, HostConn>();
+  private players = new Map<string, Player>();
+  /** playerId -> current connId */
+  private playerConn = new Map<string, string>();
+
+  private config: GameConfig | null = null;
+  private phase: GamePhase = 'idle';
+  private match: Question[] = [];
+  private questionIndex = -1;
+  private questionStart = 0;
+  private deadline: number | null = null;
+  private revealedCorrectIndex: number | null = null;
+  private mvpPlayerId: string | null = null;
+
+  /** answers for the current question: playerId -> { optionIndex, at } */
+  private answers = new Map<string, { optionIndex: number; at: number }>();
+
+  private heartbeatTimer: ReturnType<typeof setInterval> | null = null;
+  private questionTimer: ReturnType<typeof setTimeout> | null = null;
+  private countdownTimer: ReturnType<typeof setTimeout> | null = null;
+  private paused = false;
+  private pausedRemainingMs = 0;
+
+  constructor(listeners: HostListeners) {
+    this.listeners = listeners;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Lifecycle
+  // ---------------------------------------------------------------------------
+
+  async start(config: GameConfig): Promise<SessionInfo> {
+    this.listeners.onStatus('starting');
+    this.config = config;
+    this.phase = 'lobby';
+
+    const ip = await getLocalIp();
+    const port = await findFreePort();
+    this.session = makeSessionInfo(ip, port, generateSessionCode());
+
+    this.server = await createWebSocketServer(port, (conn) => this.onConnection(conn));
+
+    this.startHeartbeat();
+    this.listeners.onStatus('connected');
+    this.emitSnapshot();
+    return this.session;
+  }
+
+  stop(): void {
+    this.clearTimers();
+    for (const c of this.conns.values()) c.conn.close();
+    this.conns.clear();
+    this.players.clear();
+    this.playerConn.clear();
+    this.server?.close();
+    this.server = null;
+    this.phase = 'idle';
+    this.match = [];
+    this.questionIndex = -1;
+    this.emitSnapshot();
+    this.listeners.onStatus('idle');
+  }
+
+  getSessionInfo(): SessionInfo | null {
+    return this.session;
+  }
+
+  /** The full current question, including the answer — for the MC screen only. */
+  getCurrentFullQuestion(): Question | null {
+    return this.match[this.questionIndex] ?? null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Connection handling
+  // ---------------------------------------------------------------------------
+
+  private onConnection(conn: WSConnection): void {
+    const hostConn: HostConn = {
+      conn,
+      playerId: null,
+      dedup: new DedupTracker(),
+      lastSeen: Date.now(),
+    };
+    this.conns.set(conn.id, hostConn);
+
+    conn.onMessage = (text) => this.onMessage(hostConn, text);
+    conn.onClose = () => this.onConnClose(hostConn);
+  }
+
+  private onConnClose(hostConn: HostConn): void {
+    this.conns.delete(hostConn.conn.id);
+    if (hostConn.playerId) {
+      const player = this.players.get(hostConn.playerId);
+      if (player) {
+        player.connected = false;
+        // Keep the player record for a grace period so they can reconnect
+        // and restore their score (reprise après perte réseau).
+      }
+      if (this.playerConn.get(hostConn.playerId) === hostConn.conn.id) {
+        this.playerConn.delete(hostConn.playerId);
+      }
+      this.broadcastPlayers();
+      this.emitSnapshot();
+    }
+  }
+
+  private onMessage(hostConn: HostConn, text: string): void {
+    const env = decodeMessage(text);
+    if (!env) return;
+    if (!hostConn.dedup.accept(env.mid)) return; // drop duplicate
+    hostConn.lastSeen = Date.now();
+    const player = hostConn.playerId ? this.players.get(hostConn.playerId) : null;
+    if (player) player.lastSeen = Date.now();
+
+    this.handleClientMessage(hostConn, env.payload as ClientMessage);
+  }
+
+  private handleClientMessage(hostConn: HostConn, msg: ClientMessage): void {
+    switch (msg.type) {
+      case 'join':
+        this.handleJoin(hostConn, msg);
+        return;
+      case 'answer':
+        this.handleAnswer(hostConn, msg);
+        return;
+      case 'ready':
+        this.withPlayer(hostConn, (p) => {
+          p.isReady = msg.ready;
+          this.broadcastPlayers();
+        });
+        return;
+      case 'chat':
+        this.withPlayer(hostConn, (p) => {
+          const clean = msg.text.slice(0, 160).trim();
+          if (clean) this.relayChat(p.id, p.name, clean);
+        });
+        return;
+      case 'pong': {
+        const player = hostConn.playerId ? this.players.get(hostConn.playerId) : null;
+        if (player) {
+          player.ping = clamp(Date.now() - msg.ts, 0, 9999);
+          player.connected = true;
+        }
+        return;
+      }
+      case 'requestState':
+        this.sendTo(hostConn, { type: 'snapshot', snapshot: this.buildSnapshot() });
+        return;
+      case 'leave':
+        hostConn.conn.close();
+        return;
+    }
+  }
+
+  private handleJoin(
+    hostConn: HostConn,
+    msg: Extract<ClientMessage, { type: 'join' }>,
+  ): void {
+    if (msg.version !== PROTOCOL_VERSION) {
+      this.sendTo(hostConn, {
+        type: 'error',
+        code: 'VERSION_MISMATCH',
+        message: 'Version de protocole incompatible. Mettez à jour KizunaVerse.',
+      });
+      hostConn.conn.close();
+      return;
+    }
+
+    const name = msg.name.slice(0, 18).trim() || 'Joueur';
+
+    // Reconnection: rebind to an existing disconnected player with same name.
+    const existing = [...this.players.values()].find(
+      (p) => !p.connected && p.name.toLowerCase() === name.toLowerCase(),
+    );
+
+    let player: Player;
+    if (existing) {
+      player = existing;
+      player.connected = true;
+      player.avatar = msg.avatar || player.avatar;
+    } else {
+      // A locked salon blocks NEW joiners (reconnection is always allowed). If
+      // spectators are permitted, the joiner is admitted as a spectator instead.
+      const blockedByLock = this.config?.locked === true;
+      if (blockedByLock && !this.config?.allowSpectators) {
+        this.sendTo(hostConn, {
+          type: 'error',
+          code: 'SESSION_LOCKED',
+          message: 'Le salon est verrouillé.',
+        });
+        hostConn.conn.close();
+        return;
+      }
+      if (this.players.size >= MAX_PLAYERS) {
+        this.sendTo(hostConn, {
+          type: 'error',
+          code: 'GAME_FULL',
+          message: 'Partie complète.',
+        });
+        hostConn.conn.close();
+        return;
+      }
+      // A joiner becomes a spectator if they asked for it, if they arrive
+      // mid-game (late joiners watch until the next match), or if the salon
+      // is locked but still admits spectators.
+      const spectator = msg.asSpectator === true || this.phase !== 'lobby' || blockedByLock;
+      player = {
+        id: uid('p'),
+        name,
+        avatar: msg.avatar || 'fox',
+        isHost: false,
+        isReady: false,
+        isSpectator: spectator,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        correct: 0,
+        ping: 0,
+        connected: true,
+        lastSeen: Date.now(),
+      };
+      this.players.set(player.id, player);
+    }
+
+    hostConn.playerId = player.id;
+    this.playerConn.set(player.id, hostConn.conn.id);
+
+    this.sendTo(hostConn, {
+      type: 'welcome',
+      playerId: player.id,
+      snapshot: this.buildSnapshot(),
+    });
+    this.broadcastPlayers();
+    this.emitSnapshot();
+  }
+
+  private handleAnswer(
+    hostConn: HostConn,
+    msg: Extract<ClientMessage, { type: 'answer' }>,
+  ): void {
+    if (this.phase !== 'question') return;
+    const player = hostConn.playerId ? this.players.get(hostConn.playerId) : null;
+    if (!player || player.isSpectator) return;
+    const q = this.match[this.questionIndex];
+    if (!q || q.id !== msg.questionId) return;
+    // First answer only (anti double-count).
+    if (this.answers.has(player.id)) return;
+    if (msg.optionIndex < 0 || msg.optionIndex >= q.options.length) return;
+
+    this.answers.set(player.id, { optionIndex: msg.optionIndex, at: Date.now() });
+    this.sendTo(hostConn, { type: 'answerAck', questionId: q.id });
+
+    // Auto-reveal early if every active player has answered.
+    const active = this.activePlayers();
+    if (active.length > 0 && active.every((p) => this.answers.has(p.id))) {
+      this.revealAnswer();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // MC commands (called from the host UI)
+  // ---------------------------------------------------------------------------
+
+  startMatch(): void {
+    if (!this.config) return;
+    if (this.phase !== 'lobby' && this.phase !== 'finished') return;
+    // Build a fresh match set.
+    this.match = selectQuestions({
+      category: this.config.category,
+      difficulty: this.config.difficulty,
+      count: this.config.questionCount,
+    });
+    if (this.match.length === 0) return;
+    // Reset scores.
+    for (const p of this.players.values()) {
+      p.score = 0;
+      p.streak = 0;
+      p.bestStreak = 0;
+      p.correct = 0;
+    }
+    this.questionIndex = -1;
+    this.mvpPlayerId = null;
+    this.goCountdown(() => this.nextQuestion());
+  }
+
+  nextQuestion(): void {
+    if (!this.config) return;
+    this.clearQuestionTimer();
+    this.questionIndex++;
+    if (this.questionIndex >= this.match.length) {
+      this.goFinished();
+      return;
+    }
+    const q = this.match[this.questionIndex]!;
+    this.answers.clear();
+    this.revealedCorrectIndex = null;
+    this.phase = 'question';
+    this.paused = false;
+
+    const durationMs = DIFFICULTY_CONFIG[q.difficulty].durationSec * 1000;
+    this.questionStart = Date.now();
+    this.deadline = this.questionStart + durationMs;
+
+    this.broadcast({
+      type: 'question',
+      question: toPublicQuestion(q),
+      index: this.questionIndex,
+      total: this.match.length,
+      durationMs,
+      deadline: this.deadline,
+      serverNow: Date.now(),
+    });
+    this.emitSnapshot();
+
+    this.questionTimer = setTimeout(() => this.revealAnswer(), durationMs + 200);
+  }
+
+  revealAnswer(): void {
+    if (this.phase !== 'question') return;
+    this.clearQuestionTimer();
+    const q = this.match[this.questionIndex];
+    if (!q) return;
+    this.phase = 'reveal';
+    this.revealedCorrectIndex = q.correctIndex;
+
+    const results: AnswerResult[] = [];
+    for (const p of this.players.values()) {
+      if (p.isSpectator) continue;
+      const ans = this.answers.get(p.id);
+      const correct = !!ans && ans.optionIndex === q.correctIndex;
+      let awarded = 0;
+      if (correct && ans) {
+        const cfg = DIFFICULTY_CONFIG[q.difficulty];
+        const durationMs = cfg.durationSec * 1000;
+        const elapsed = ans.at - this.questionStart;
+        const remainingFrac = clamp(1 - elapsed / durationMs, 0, 1);
+        const speedBonus = Math.round(cfg.baseScore * 0.5 * remainingFrac);
+        const streakBonus = Math.min(p.streak, 5) * 25;
+        awarded = cfg.baseScore + speedBonus + streakBonus;
+        p.score += awarded;
+        p.streak += 1;
+        p.bestStreak = Math.max(p.bestStreak, p.streak);
+        p.correct += 1;
+      } else {
+        p.streak = 0;
+      }
+      results.push({
+        playerId: p.id,
+        optionIndex: ans ? ans.optionIndex : null,
+        correct,
+        awarded,
+        timeMs: ans ? ans.at - this.questionStart : null,
+      });
+    }
+
+    this.broadcast({
+      type: 'reveal',
+      questionId: q.id,
+      correctIndex: q.correctIndex,
+      explanation: q.explanation,
+      results,
+      leaderboard: this.buildLeaderboard(),
+    });
+    this.emitSnapshot();
+  }
+
+  showScoreboard(): void {
+    this.phase = 'scoreboard';
+    this.broadcast({
+      type: 'scoreboard',
+      leaderboard: this.buildLeaderboard(),
+      mvpPlayerId: this.topPlayerId(),
+    });
+    this.emitSnapshot();
+  }
+
+  launchGage(targetPlayerId?: string): void {
+    if (!this.config?.gagesEnabled) return;
+    const q = this.match[this.questionIndex];
+    const difficulty = q?.difficulty ?? this.config.difficulty;
+    // Default target = last place among active players.
+    const target = targetPlayerId ?? this.lastPlayerId();
+    if (!target) return;
+    const text = randomGage(difficulty);
+    this.phase = 'gage';
+    this.broadcast({ type: 'gage', text, targetPlayerId: target });
+    this.listeners.onGage(text, target);
+    this.emitSnapshot();
+  }
+
+  togglePause(): void {
+    if (this.phase !== 'question') return;
+    if (!this.paused) {
+      this.paused = true;
+      this.pausedRemainingMs = Math.max(0, (this.deadline ?? Date.now()) - Date.now());
+      this.clearQuestionTimer();
+    } else {
+      this.paused = false;
+      this.deadline = Date.now() + this.pausedRemainingMs;
+      this.questionStart = this.deadline - DIFFICULTY_CONFIG[this.match[this.questionIndex]!.difficulty].durationSec * 1000;
+      this.questionTimer = setTimeout(() => this.revealAnswer(), this.pausedRemainingMs + 200);
+    }
+    this.emitSnapshot();
+  }
+
+  kick(playerId: string): void {
+    const connId = this.playerConn.get(playerId);
+    if (connId) {
+      const hc = this.conns.get(connId);
+      if (hc) {
+        this.sendTo(hc, { type: 'kick', reason: 'Expulsé par l’hôte.' });
+        hc.conn.close();
+      }
+    }
+    this.players.delete(playerId);
+    this.playerConn.delete(playerId);
+    this.broadcastPlayers();
+    this.emitSnapshot();
+  }
+
+  setLocked(locked: boolean): void {
+    if (!this.config) return;
+    this.config.locked = locked;
+    this.broadcast({ type: 'locked', locked });
+    this.emitSnapshot();
+  }
+
+  sendChat(text: string): void {
+    const clean = text.slice(0, 160).trim();
+    if (clean) this.relayChat('host', 'MC', clean);
+  }
+
+  // ---------------------------------------------------------------------------
+  // State machine helpers
+  // ---------------------------------------------------------------------------
+
+  private goCountdown(then: () => void): void {
+    this.phase = 'countdown';
+    this.emitSnapshot();
+    const seconds = 3;
+    this.broadcast({ type: 'countdown', seconds, startsAt: Date.now() });
+    this.clearCountdown();
+    this.countdownTimer = setTimeout(then, seconds * 1000);
+  }
+
+  private goFinished(): void {
+    this.clearTimers();
+    this.phase = 'finished';
+    this.mvpPlayerId = this.topPlayerId();
+    this.revealedCorrectIndex = null;
+    this.deadline = null;
+    this.broadcast({
+      type: 'gameOver',
+      leaderboard: this.buildLeaderboard(),
+      mvpPlayerId: this.mvpPlayerId,
+    });
+    this.emitSnapshot();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Heartbeat & connection health
+  // ---------------------------------------------------------------------------
+
+  private startHeartbeat(): void {
+    this.clearHeartbeat();
+    this.heartbeatTimer = setInterval(() => {
+      const now = Date.now();
+      for (const hc of this.conns.values()) {
+        try {
+          hc.conn.send(encodeMessage({ type: 'ping', ts: now }));
+        } catch {
+          // ignore
+        }
+      }
+      // Mark stale players disconnected.
+      let changed = false;
+      for (const p of this.players.values()) {
+        if (p.connected && now - p.lastSeen > CONNECTION_TIMEOUT_MS) {
+          p.connected = false;
+          changed = true;
+        }
+      }
+      if (changed) {
+        this.broadcastPlayers();
+        this.emitSnapshot();
+      }
+    }, HEARTBEAT_INTERVAL_MS);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Broadcasting
+  // ---------------------------------------------------------------------------
+
+  private relayChat(fromId: string, name: string, text: string): void {
+    const ts = Date.now();
+    this.broadcast({ type: 'chat', from: fromId, name, text, ts });
+    this.listeners.onChat({ from: fromId, name, text, ts });
+  }
+
+  private broadcastPlayers(): void {
+    this.broadcast({ type: 'players', players: this.publicPlayers() });
+  }
+
+  private broadcast(msg: ServerMessage): void {
+    const wire = encodeMessage(msg);
+    for (const hc of this.conns.values()) {
+      if (hc.playerId) hc.conn.send(wire);
+    }
+  }
+
+  private sendTo(hostConn: HostConn, msg: ServerMessage): void {
+    hostConn.conn.send(encodeMessage(msg));
+  }
+
+  private emitSnapshot(): void {
+    this.listeners.onSnapshot(this.buildSnapshot());
+  }
+
+  // ---------------------------------------------------------------------------
+  // Derived state
+  // ---------------------------------------------------------------------------
+
+  private activePlayers(): Player[] {
+    return [...this.players.values()].filter((p) => p.connected && !p.isSpectator);
+  }
+
+  private publicPlayers() {
+    return [...this.players.values()].map(toPublicPlayer);
+  }
+
+  private buildLeaderboard(): LeaderboardEntry[] {
+    return [...this.players.values()]
+      .filter((p) => !p.isSpectator)
+      .sort((a, b) => b.score - a.score || b.bestStreak - a.bestStreak)
+      .map((p, i) => ({
+        playerId: p.id,
+        name: p.name,
+        avatar: p.avatar,
+        score: p.score,
+        rank: i + 1,
+        correct: p.correct,
+        bestStreak: p.bestStreak,
+      }));
+  }
+
+  private topPlayerId(): string | null {
+    const lb = this.buildLeaderboard();
+    return lb[0]?.playerId ?? null;
+  }
+
+  private lastPlayerId(): string | null {
+    const active = this.activePlayers();
+    if (active.length === 0) return null;
+    return active.sort((a, b) => a.score - b.score)[0]!.id;
+  }
+
+  private buildSnapshot(): GameSnapshot {
+    const q = this.match[this.questionIndex];
+    const showQuestion = this.phase === 'question' || this.phase === 'reveal';
+    return {
+      sessionCode: this.session?.code ?? '',
+      phase: this.phase,
+      config: this.config ?? defaultConfigSnapshot(),
+      players: this.publicPlayers(),
+      question: showQuestion && q ? toPublicQuestion(q) : null,
+      questionIndex: this.questionIndex,
+      questionTotal: this.match.length,
+      deadline: this.paused ? null : this.deadline,
+      serverNow: Date.now(),
+      leaderboard: this.buildLeaderboard(),
+      revealedCorrectIndex: this.revealedCorrectIndex,
+      mvpPlayerId: this.mvpPlayerId,
+    };
+  }
+
+  private withPlayer(hostConn: HostConn, fn: (p: Player) => void): void {
+    const p = hostConn.playerId ? this.players.get(hostConn.playerId) : null;
+    if (p) fn(p);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Timer cleanup
+  // ---------------------------------------------------------------------------
+
+  private clearTimers(): void {
+    this.clearHeartbeat();
+    this.clearQuestionTimer();
+    this.clearCountdown();
+  }
+  private clearHeartbeat(): void {
+    if (this.heartbeatTimer) clearInterval(this.heartbeatTimer);
+    this.heartbeatTimer = null;
+  }
+  private clearQuestionTimer(): void {
+    if (this.questionTimer) clearTimeout(this.questionTimer);
+    this.questionTimer = null;
+  }
+  private clearCountdown(): void {
+    if (this.countdownTimer) clearTimeout(this.countdownTimer);
+    this.countdownTimer = null;
+  }
+}
+
+function defaultConfigSnapshot(): GameConfig {
+  return {
+    category: 'mix',
+    difficulty: 'medium',
+    questionCount: 10,
+    locked: false,
+    allowSpectators: true,
+    gagesEnabled: true,
+    suddenDeathEnabled: true,
+  };
+}
