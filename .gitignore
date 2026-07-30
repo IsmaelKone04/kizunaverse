@@ -29,3 +29,10 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
+
+# IDE (configuration locale, propre a chaque machine)
+.idea/
+.vscode/
+
+# Notes de travail internes (chemins locaux, ne pas publier)
+memory.md

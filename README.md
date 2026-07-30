@@ -92,7 +92,8 @@ Prérequis : **Node 18+**, **npm**, et l'app **Expo Go** *uniquement pour le men
 réseau LAN nécessite un Dev Client, voir plus bas).
 
 ```bash
-cd KizunaVerse
+git clone https://github.com/IsmaelKone04/kizunaverse.git
+cd kizunaverse
 npm install        # (ou: npm install --legacy-peer-deps)
 npm run typecheck  # vérifie le TypeScript strict
 ```
@@ -210,5 +211,25 @@ eas build -p ios --profile preview
 | Audio | Expo AV |
 | Stockage | AsyncStorage |
 | QR | `react-native-qrcode-svg`, `expo-camera` |
+
+---
+
+## 👤 Auteur
+
+**Cheick Ismaël Koné** — étudiant en génie logiciel, Abidjan.
+Projet personnel, développé de bout en bout : conception du protocole réseau,
+implémentation du serveur WebSocket, gameplay et interface.
+
+- GitHub : [@IsmaelKone04](https://github.com/IsmaelKone04)
+
+## 📄 Licence
+
+[MIT](LICENSE) — libre d'utilisation, de modification et de redistribution.
+
+Les noms de franchises cités dans les questions et les thèmes appartiennent à leurs
+ayants droit respectifs ; ils ne sont utilisés qu'à titre de référence culturelle, et
+aucun contenu sous copyright (audio, image) n'est embarqué dans l'application.
+
+---
 
 Bon jeu entre amis ! 🔥
