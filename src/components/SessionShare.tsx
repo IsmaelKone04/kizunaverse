@@ -1,6 +1,7 @@
 import QRCode from 'react-native-qrcode-svg';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/hooks';
+import { isHotspotGateway } from '@/network';
 import type { SessionInfo } from '@/types';
 import { RADIUS, SPACING } from '@/themes';
 import { Card } from './Card';
@@ -41,6 +42,16 @@ export function SessionShare({ session }: SessionShareProps) {
         </Txt>
       </View>
 
+      {isHotspotGateway(session.ip) ? null : (
+        <View style={[styles.warnBox, { backgroundColor: theme.colors.surfaceAlt }]}>
+          <Txt variant="caption" tone="warning" center>
+            Cette adresse n’est pas celle de votre partage de connexion. Coupez le Wi-Fi
+            auquel vous êtes connecté : sinon les joueurs de votre hotspot ne pourront pas
+            vous rejoindre.
+          </Txt>
+        </View>
+      )}
+
       <Txt variant="caption" tone="muted" center>
         Connectez-vous au hotspot Wi-Fi de l’hôte, puis scannez ce QR code ou saisissez l’adresse.
       </Txt>
@@ -62,5 +73,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.xl,
     borderRadius: RADIUS.md,
     gap: 2,
+  },
+  warnBox: {
+    padding: SPACING.sm,
+    borderRadius: RADIUS.md,
   },
 });

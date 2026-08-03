@@ -16,7 +16,7 @@ import type {
 import { DIFFICULTY_CONFIG, PROTOCOL_VERSION, toPublicPlayer, toPublicQuestion } from '@/types';
 import { clamp, generateSessionCode, makeSessionInfo, uid } from '@/utils';
 import { DedupTracker, decodeMessage, encodeMessage } from './protocol';
-import { findFreePort, getLocalIp } from './discovery';
+import { findFreePort, getHostAdvertiseIp } from './discovery';
 import { createWebSocketServer, type WSConnection, type WSServerHandle } from './ws-server';
 
 export interface HostListeners {
@@ -87,10 +87,19 @@ export class GameHost {
 
   async start(config: GameConfig): Promise<SessionInfo> {
     this.listeners.onStatus('starting');
+
+    // Refuse to open a salon we cannot advertise: 0.0.0.0 means no usable
+    // interface was found, and players would be handed an address that cannot
+    // work. Better a clear message than a lobby nobody can join.
+    const ip = await getHostAdvertiseIp();
+    if (ip === '0.0.0.0') {
+      throw new Error(
+        'Aucune adresse réseau utilisable. Activez le partage de connexion (hotspot) de ce téléphone, puis relancez le salon.',
+      );
+    }
+
     this.config = config;
     this.phase = 'lobby';
-
-    const ip = await getLocalIp();
     const port = await findFreePort();
     this.session = makeSessionInfo(ip, port, generateSessionCode());
 

@@ -52,7 +52,10 @@ export function HostSetupScreen() {
       await startHosting();
       router.replace('/host-room');
     } catch (e) {
-      setError((e as Error).message || 'Impossible de démarrer le serveur.');
+      setError(
+        (e as Error).message ||
+          'Impossible de démarrer le serveur. Vérifiez que le partage de connexion (hotspot) est activé, puis réessayez.',
+      );
       setStarting(false);
     }
   };

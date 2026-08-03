@@ -1,5 +1,5 @@
 import * as Network from 'expo-network';
-import { PORT_CANDIDATES } from '@/constants';
+import { HOTSPOT_GATEWAYS, PORT_CANDIDATES } from '@/constants';
 
 type TcpModule = typeof import('react-native-tcp-socket').default;
 function getTcp(): TcpModule {
@@ -20,6 +20,34 @@ export async function getLocalIp(): Promise<string> {
     // fall through
   }
   return '0.0.0.0';
+}
+
+/**
+ * The address to advertise to players (QR code, "adresse locale" label).
+ *
+ * `getLocalIp` cannot answer this: `getIpAddressAsync` reports a single
+ * interface — the Wi-Fi *client* one. A host that is both connected to a Wi-Fi
+ * network and sharing its connection gets the Wi-Fi address, unreachable from
+ * the hotspot subnet; a host with Wi-Fi off gets nothing at all. Neither case
+ * ever yields the access-point address, so we probe the known tethering
+ * gateways instead and fall back to the single-interface answer.
+ */
+export async function getHostAdvertiseIp(): Promise<string> {
+  for (const ip of HOTSPOT_GATEWAYS) {
+    if (await ownsAddress(ip)) return ip;
+  }
+  return getLocalIp();
+}
+
+/**
+ * True if the address looks like a tethering gateway, i.e. an address players
+ * on the hotspot can reach. Android 12+ sometimes randomizes the third octet
+ * of its hotspot subnet, so any 192.168.x.1 counts. Used to warn the host when
+ * the advertised address is one no player will be able to reach.
+ */
+export function isHotspotGateway(ip: string): boolean {
+  if (HOTSPOT_GATEWAYS.includes(ip)) return true;
+  return /^192\.168\.\d{1,3}\.1$/.test(ip);
 }
 
 /** Derive the /24 subnet prefix (e.g. "192.168.43.") for LAN scanning. */
@@ -106,6 +134,58 @@ export async function scanForHost(
     onProgress?.(Math.min(99, Math.round(((i + batchSize) / targets.length) * 100)));
   }
   return null;
+}
+
+/**
+ * Whether this device owns `host`: binding a listening socket to an address the
+ * device does not hold fails with EADDRNOTAVAIL. Same technique as `canBind`,
+ * applied to the address rather than the port. A busy port says nothing about
+ * the address, so that case is retried elsewhere.
+ */
+async function ownsAddress(host: string): Promise<boolean> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const outcome = await probeBind(host, randomHighPort());
+    if (outcome === 'owned') return true;
+    if (outcome === 'not-owned') return false;
+  }
+  return false;
+}
+
+/** Ephemeral port, picked in the IANA dynamic range. */
+function randomHighPort(): number {
+  return 49152 + Math.floor(Math.random() * (65535 - 49152));
+}
+
+function probeBind(host: string, port: number): Promise<'owned' | 'not-owned' | 'port-busy'> {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (
+      outcome: 'owned' | 'not-owned' | 'port-busy',
+      server?: { close: () => void },
+    ) => {
+      if (done) return;
+      done = true;
+      try {
+        server?.close();
+      } catch {
+        // ignore
+      }
+      resolve(outcome);
+    };
+    try {
+      const TcpSocket = getTcp();
+      const server = TcpSocket.createServer(() => {});
+      server.on('error', (err: unknown) => {
+        const code = (err as { code?: string } | null)?.code;
+        finish(code === 'EADDRINUSE' ? 'port-busy' : 'not-owned', server);
+      });
+      server.listen({ port, host }, () => finish('owned', server));
+      // Safety timeout.
+      setTimeout(() => finish('not-owned', server), 800);
+    } catch {
+      resolve('not-owned');
+    }
+  });
 }
 
 function canBind(port: number): Promise<boolean> {

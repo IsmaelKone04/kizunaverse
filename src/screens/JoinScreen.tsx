@@ -35,7 +35,11 @@ export function JoinScreen() {
   const [error, setError] = useState<string | null>(null);
   const [permission, requestPermission] = useCameraPermissions();
 
-  const connect = async (targetIp: string, targetPort: number) => {
+  const connect = async (
+    targetIp: string,
+    targetPort: number,
+    allowFallback = true,
+  ): Promise<void> => {
     const name = playerName.trim() || 'Joueur';
     setConnecting(true);
     setError(null);
@@ -43,6 +47,18 @@ export function JoinScreen() {
       await join({ ip: targetIp, port: targetPort, name, avatar });
       router.replace('/play-room');
     } catch (e) {
+      // The address the host advertises may be the one of another network it is
+      // also connected to. Before giving up, look for the salon on our own
+      // subnet — that covers hotspots with an unusual gateway too.
+      if (allowFallback) {
+        setLanScanning(true);
+        const found = await scanForHost().catch(() => null);
+        setLanScanning(false);
+        if (found && (found.ip !== targetIp || found.port !== targetPort)) {
+          await connect(found.ip, found.port, false);
+          return;
+        }
+      }
       setError((e as Error).message || 'Connexion impossible. Vérifiez le réseau.');
       setConnecting(false);
     }

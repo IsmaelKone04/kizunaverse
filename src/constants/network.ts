@@ -6,6 +6,13 @@ export const DEFAULT_PORT = 8080;
 /** Fallback ports tried if the default is busy. */
 export const PORT_CANDIDATES = [8080, 8081, 8090, 9000, 9090];
 
+/**
+ * Gateway addresses a phone gives itself when it shares its connection:
+ * Android Wi-Fi hotspot, Android USB tethering, Wi-Fi Direct, iOS hotspot.
+ * The host probes these to find the address players can actually reach.
+ */
+export const HOTSPOT_GATEWAYS = ['192.168.43.1', '192.168.42.1', '192.168.49.1', '172.20.10.1'];
+
 /** Maximum simultaneous players (spec: minimum 6 supported). */
 export const MAX_PLAYERS = 12;
 
