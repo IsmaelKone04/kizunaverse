@@ -215,27 +215,19 @@ function QuestionFlow() {
     return 'idle';
   };
 
-  return (
-    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+  const body = (
+    <>
       {suddenDeath ? <SuddenDeathBanner /> : null}
       {!isReveal ? <TimerBar remainingMs={remaining} totalMs={durationMs} /> : null}
 
-      <QuestionView question={question} index={questionIndex} total={questionTotal} />
+      <QuestionView
+        question={question}
+        index={questionIndex}
+        total={questionTotal}
+        compact={!isReveal}
+      />
 
-      {!spectator && !suddenDeath ? (
-        <PowerupBar
-          used={powerupsUsed}
-          disabled={answered || isReveal}
-          onUse={usePowerup}
-        />
-      ) : null}
-      {doubleActive && !isReveal ? (
-        <Txt variant="caption" tone="accent" center>
-          ×2 activé — points doublés sur cette question !
-        </Txt>
-      ) : null}
-
-      <View style={styles.options}>
+      <View style={isReveal ? styles.options : styles.optionsFill}>
         {question.options.map((opt, i) => (
           <AnswerOption
             key={i}
@@ -243,23 +235,11 @@ function QuestionFlow() {
             text={opt}
             state={optionState(i)}
             disabled={answered || isReveal || spectator || hidden(i)}
+            fill={!isReveal}
             onPress={() => answer(i)}
           />
         ))}
       </View>
-
-      {!spectator ? <ReactionBar onReact={sendReaction} /> : null}
-
-      {spectator ? (
-        <Txt tone="muted" center>
-          Mode spectateur — vous ne pouvez pas répondre.
-        </Txt>
-      ) : answered && !isReveal ? (
-        <Card alt style={styles.statusCard}>
-          <Ionicons name="checkmark-done" size={20} color="#3DDC97" />
-          <Txt tone="success">Réponse envoyée ! En attente des autres…</Txt>
-        </Card>
-      ) : null}
 
       {isReveal ? (
         <ResultCard
@@ -268,7 +248,61 @@ function QuestionFlow() {
           explanation={reveal?.explanation}
         />
       ) : null}
+
+      <View style={styles.footer}>
+        <StatusStrip
+          spectator={!!spectator}
+          doubleActive={doubleActive && !isReveal}
+          answered={answered && !isReveal}
+        />
+        {!spectator && !suddenDeath ? (
+          <PowerupBar used={powerupsUsed} disabled={answered || isReveal} onUse={usePowerup} />
+        ) : null}
+        {!spectator ? <ReactionBar onReact={sendReaction} /> : null}
+      </View>
+    </>
+  );
+
+  // While the clock runs the screen does not scroll: reaching option D by
+  // scrolling costs speed bonus, so everything has to fit. At reveal nothing
+  // is timed any more and the explanation may take the room it needs.
+  return isReveal ? (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      {body}
     </ScrollView>
+  ) : (
+    <View style={styles.fixed}>{body}</View>
+  );
+}
+
+/**
+ * One-line replacement for the status card and the "×2 armed" line, which
+ * together used to cost about 70 points of height during a question.
+ */
+function StatusStrip({
+  spectator,
+  doubleActive,
+  answered,
+}: {
+  spectator: boolean;
+  doubleActive: boolean;
+  answered: boolean;
+}) {
+  const parts: string[] = [];
+  if (spectator) parts.push('Mode spectateur — vous ne pouvez pas répondre');
+  if (doubleActive) parts.push('×2 activé');
+  if (answered && !spectator) parts.push('✓ Réponse envoyée, en attente des autres');
+  if (parts.length === 0) return null;
+
+  return (
+    <Txt
+      variant="caption"
+      tone={answered ? 'success' : doubleActive ? 'accent' : 'muted'}
+      center
+      numberOfLines={2}
+    >
+      {parts.join(' · ')}
+    </Txt>
   );
 }
 
@@ -435,8 +469,10 @@ const styles = StyleSheet.create({
   },
   identity: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
   content: { paddingBottom: SPACING.xxl, gap: SPACING.md },
+  fixed: { flex: 1, gap: SPACING.md, paddingBottom: SPACING.md },
   options: { gap: SPACING.sm },
+  optionsFill: { flex: 1, gap: SPACING.sm },
+  footer: { gap: SPACING.sm },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: SPACING.md },
-  statusCard: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
   resultHead: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
 });

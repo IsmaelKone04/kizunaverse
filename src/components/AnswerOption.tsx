@@ -15,11 +15,16 @@ interface AnswerOptionProps {
   state: OptionState;
   onPress?: () => void;
   disabled?: boolean;
+  /**
+   * Share the height left over by the rest of the screen instead of hugging
+   * the text. Used during a timed question, where scrolling costs points.
+   */
+  fill?: boolean;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-export function AnswerOption({ index, text, state, onPress, disabled }: AnswerOptionProps) {
+export function AnswerOption({ index, text, state, onPress, disabled, fill }: AnswerOptionProps) {
   const theme = useTheme();
 
   const bg =
@@ -42,7 +47,11 @@ export function AnswerOption({ index, text, state, onPress, disabled }: AnswerOp
     state === 'idle' || state === 'dimmed' ? theme.colors.border : 'transparent';
 
   return (
-    <MotiView {...popIn} transition={{ ...popIn.transition, ...staggerDelay(index, 70) }}>
+    <MotiView
+      {...popIn}
+      transition={{ ...popIn.transition, ...staggerDelay(index, 70) }}
+      style={fill ? styles.fill : undefined}
+    >
       <Pressable
         accessibilityRole="button"
         disabled={disabled}
@@ -52,6 +61,7 @@ export function AnswerOption({ index, text, state, onPress, disabled }: AnswerOp
         }}
         style={({ pressed }) => [
           styles.option,
+          fill && styles.optionFill,
           {
             backgroundColor: bg,
             borderColor: border,
@@ -69,7 +79,11 @@ export function AnswerOption({ index, text, state, onPress, disabled }: AnswerOp
             {LETTERS[index] ?? '?'}
           </Txt>
         </View>
-        <Txt variant="body" style={{ flex: 1, color: fg, fontWeight: '700' }}>
+        <Txt
+          variant="body"
+          numberOfLines={fill ? 3 : undefined}
+          style={{ flex: 1, color: fg, fontWeight: '700' }}
+        >
           {text}
         </Txt>
         {state === 'correct' ? (
@@ -92,6 +106,10 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
     minHeight: 60,
   },
+  fill: { flex: 1 },
+  // Lower floor than the default: four options plus the rest of the screen
+  // must fit on a small phone. 48 still clears the 44 pt touch-target rule.
+  optionFill: { flex: 1, minHeight: 48 },
   letter: {
     width: 34,
     height: 34,
