@@ -197,62 +197,72 @@ function McGameView({
     snapshot.players.find((p) => p.id === gage?.targetPlayerId)?.name ?? 'Joueur';
 
   return (
-    <View style={{ flex: 1 }}>
-    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+    <View style={styles.gameWrap}>
       {sudden ? <SuddenDeathBanner /> : null}
       {snapshot.phase === 'question' ? (
         <TimerBar remainingMs={remaining} totalMs={totalMs} />
       ) : null}
 
-      <QuestionView
-        question={fullQuestion}
-        index={snapshot.questionIndex}
-        total={snapshot.questionTotal}
-      />
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={styles.gameContent}
+        showsVerticalScrollIndicator={false}
+      >
+        <QuestionView
+          question={fullQuestion}
+          index={snapshot.questionIndex}
+          total={snapshot.questionTotal}
+          compact={!isReveal}
+        />
 
-      <View style={styles.answerHint}>
-        <Ionicons name="eye" size={16} color={theme.colors.warning} />
-        <Txt variant="caption" tone="warning">
-          Vue MC — la bonne réponse est mise en évidence
-        </Txt>
-      </View>
-
-      <View style={styles.options}>
-        {fullQuestion.options.map((opt, i) => (
-          <AnswerOption
-            key={i}
-            index={i}
-            text={opt}
-            state={i === fullQuestion.correctIndex ? 'correct' : 'idle'}
-            disabled
-          />
-        ))}
-      </View>
-
-      {isReveal && fullQuestion.explanation ? (
-        <Card alt>
-          <Txt variant="label" tone="primary">
-            EXPLICATION
+        <View style={styles.answerHint}>
+          <Ionicons name="eye" size={16} color={theme.colors.warning} />
+          <Txt variant="caption" tone="warning">
+            Vue MC — la bonne réponse est mise en évidence
           </Txt>
-          <Txt variant="body">{fullQuestion.explanation}</Txt>
+        </View>
+
+        <View style={styles.options}>
+          {fullQuestion.options.map((opt, i) => (
+            <AnswerOption
+              key={i}
+              index={i}
+              text={opt}
+              state={i === fullQuestion.correctIndex ? 'correct' : 'idle'}
+              disabled
+            />
+          ))}
+        </View>
+
+        {isReveal && fullQuestion.explanation ? (
+          <Card alt>
+            <Txt variant="label" tone="primary">
+              EXPLICATION
+            </Txt>
+            <Txt variant="body">{fullQuestion.explanation}</Txt>
+          </Card>
+        ) : null}
+
+        {isGage && gage ? <GageBanner text={gage.text} targetName={targetName} /> : null}
+
+        <Card alt style={{ gap: SPACING.sm }}>
+          <Txt variant="label" tone="muted">
+            CLASSEMENT
+          </Txt>
+          <Leaderboard entries={snapshot.leaderboard} />
         </Card>
-      ) : null}
+      </ScrollView>
 
-      {isGage && gage ? <GageBanner text={gage.text} targetName={targetName} /> : null}
-
-      <Card alt style={{ gap: SPACING.sm }}>
-        <Txt variant="label" tone="muted">
-          CLASSEMENT
-        </Txt>
-        <Leaderboard entries={snapshot.leaderboard} />
-      </Card>
-
+      {/* Les commandes restent ancrées en bas : pendant une question, le MC
+          doit pouvoir révéler sans faire défiler le classement. */}
       {sudden ? (
-        <Txt variant="caption" tone="muted" center>
-          Mort subite — manche automatique, le premier qui trouve gagne.
-        </Txt>
+        <View style={[styles.controlBar, { borderTopColor: theme.colors.border }]}>
+          <Txt variant="caption" tone="muted" center style={styles.flex}>
+            Mort subite — manche automatique, le premier qui trouve gagne.
+          </Txt>
+        </View>
       ) : (
-        <View style={styles.controls}>
+        <View style={[styles.controlBar, { borderTopColor: theme.colors.border }]}>
           {snapshot.phase === 'question' ? (
             <>
               <Button label="Pause" icon="pause" variant="secondary" onPress={onPause} />
@@ -267,8 +277,7 @@ function McGameView({
           )}
         </View>
       )}
-    </ScrollView>
-    <ReactionsOverlay reactions={reactions} />
+      <ReactionsOverlay reactions={reactions} />
     </View>
   );
 }
@@ -389,6 +398,16 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.md,
   },
   content: { paddingBottom: SPACING.xxl, gap: SPACING.md },
+  gameWrap: { flex: 1, gap: SPACING.sm },
+  gameContent: { paddingBottom: SPACING.md, gap: SPACING.md },
+  controlBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: SPACING.sm,
+    paddingTop: SPACING.md,
+    paddingBottom: SPACING.sm,
+    borderTopWidth: 1,
+  },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   options: { gap: SPACING.sm },
   answerHint: { flexDirection: 'row', alignItems: 'center', gap: 6 },

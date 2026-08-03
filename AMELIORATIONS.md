@@ -22,7 +22,7 @@ Ce document parle de ce qui manque, pas de ce qui est raté.
 
 Dans cet ordre. Ce sont celles qui se voient dès la première soirée.
 
-1. **C3** — répondre sans scroller pendant une question chronométrée.
+1. ~~**C3** — répondre sans scroller pendant une question chronométrée.~~ ✅
 2. **E1** — le blind test annoncé mais jamais joué.
 3. **B1** — le score qui ne bouge pas quand on marque des points.
 4. **B3** — voir qui a déjà répondu.
@@ -169,7 +169,7 @@ Dans cet ordre. Ce sont celles qui se voient dès la première soirée.
 
 ## C. Lisibilité et hiérarchie
 
-- [ ] **C3 — Il faut scroller pour voir la dernière réponse.**
+- [x] **C3 — Il faut scroller pour voir la dernière réponse.** ✅ *fait le 03/08/2026*
   Le problème d'ergonomie le plus coûteux du jeu. Pendant une question on
   empile : bannière mort subite, barre de temps, carte de question (3 chips +
   énoncé), barre de jokers, ligne « ×2 activé », quatre options de 60 px
@@ -180,12 +180,22 @@ Dans cet ordre. Ce sont celles qui se voient dès la première soirée.
   compressible, options réparties sur la hauteur restante, jokers et réactions
   repliés en barre compacte. C'est le chantier le plus rentable du document.
   *Impact : très élevé · Effort : L · [PlayRoomScreen.tsx:218](src/screens/PlayRoomScreen.tsx#L218)*
+  **Fait.** Mise en page fixe pendant la question, défilement rendu à la
+  révélation. Options en `fill` (plancher 48 px), énoncé `compact`, carte de
+  statut et ligne « ×2 » fusionnées en une ligne. Dans la foulée, les commandes
+  du MC ont été ancrées en bas de son écran — « Révéler » passait sous la ligne
+  de flottaison pendant la question. **Reste à valider sur téléphone**, deux cas
+  en particulier : énoncé long en difficulté extrême, et spectateur en mort
+  subite (le pied de page se vide de ses deux barres).
 
-- [ ] **C1 — L'énoncé n'a pas de taille adaptative.**
+- [x] **C1 — L'énoncé n'a pas de taille adaptative.** ✅ *fait le 03/08/2026*
   24 px fixes : une question courte flotte au milieu du vide, une question
   longue déborde et pousse les réponses encore plus bas.
   → Taille calculée sur la longueur de l'énoncé, entre 18 et 30 px.
   *Impact : moyen · Effort : S · [QuestionView.tsx:34](src/components/QuestionView.tsx#L34)*
+  **Fait** en même temps que C3, mais uniquement en mode `compact` : 24 / 20 /
+  18 px selon la longueur. À la révélation l'énoncé reste à 24 px fixes,
+  l'écran défilant s'en accommode.
 
 - [ ] **C2 — La pastille de lettre ne suit pas l'état de la réponse.**
   Quand une option est sélectionnée, le fond passe en violet et le texte en
