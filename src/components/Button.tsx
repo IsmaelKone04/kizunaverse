@@ -9,7 +9,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { useTheme } from '@/hooks';
-import { haptics } from '@/services';
+import { audioManager, haptics } from '@/services';
 import { RADIUS, SPACING } from '@/themes';
 import { Txt } from './Txt';
 
@@ -77,6 +77,7 @@ export function Button({
         onPressOut={() => setPressed(false)}
         onPress={() => {
           haptics.light();
+          void audioManager.play('click');
           onPress();
         }}
         style={[
@@ -131,6 +132,7 @@ export function IconButton({ icon, onPress, color, size = 22, disabled, style }:
       disabled={disabled}
       onPress={() => {
         haptics.light();
+        void audioManager.play('click');
         onPress();
       }}
       style={({ pressed }) => [

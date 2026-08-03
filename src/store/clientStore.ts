@@ -244,9 +244,12 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
       });
       break;
     }
-    case 'players':
+    case 'players': {
+      const prev = get().players;
       set({ players: msg.players });
+      if (msg.players.length > prev.length) void audioManager.play('join');
       break;
+    }
     case 'countdown':
       set({
         phase: 'countdown',
@@ -260,6 +263,7 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
         answered: false,
         myAnswerIndex: null,
       });
+      void audioManager.play('countdown');
       break;
     case 'question':
       set((s) => ({
@@ -297,6 +301,7 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
         },
         leaderboard: msg.leaderboard,
       });
+      void audioManager.play('reveal');
       const me = get().playerId;
       const mine = msg.results.find((r) => r.playerId === me);
       if (mine) {
@@ -320,18 +325,22 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
       break;
     case 'gage':
       set({ phase: 'gage', gage: { text: msg.text, targetPlayerId: msg.targetPlayerId } });
+      void audioManager.play('gage');
       haptics.heavy();
       break;
-    case 'gameOver':
+    case 'gameOver': {
       set({
         phase: 'finished',
         gameOver: { leaderboard: msg.leaderboard, mvpPlayerId: msg.mvpPlayerId },
         leaderboard: msg.leaderboard,
         mvpPlayerId: msg.mvpPlayerId,
       });
-      void audioManager.play('victory');
+      const myId = get().playerId;
+      const won = myId != null && msg.leaderboard[0]?.playerId === myId;
+      void audioManager.play(won ? 'victory' : 'defeat');
       haptics.success();
       break;
+    }
     case 'locked': {
       const cfg = get().config;
       if (cfg) set({ config: { ...cfg, locked: msg.locked } });

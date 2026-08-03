@@ -25,14 +25,17 @@ export type SoundKey =
   | 'gage'
   | 'ambient';
 
-// Example once you add files:
-//   click: require('./click.mp3'),
 export const SOUND_ASSETS: Partial<Record<SoundKey, number>> = {
-  // click: require('./click.mp3'),
-  // select: require('./select.mp3'),
-  // correct: require('./correct.mp3'),
-  // wrong: require('./wrong.mp3'),
-  // victory: require('./victory.mp3'),
-  // defeat: require('./defeat.mp3'),
-  // countdown: require('./countdown.mp3'),
+  click: require('./click.wav'),
+  select: require('./select.wav'),
+  countdown: require('./countdown.wav'),
+  tick: require('./tick.wav'),
+  question: require('./question.wav'),
+  correct: require('./correct.wav'),
+  wrong: require('./wrong.wav'),
+  reveal: require('./reveal.wav'),
+  victory: require('./victory.wav'),
+  defeat: require('./defeat.wav'),
+  gage: require('./gage.wav'),
+  join: require('./join.wav'),
 };

@@ -88,6 +88,8 @@ export function HostRoomScreen() {
         />
       ) : phase === 'countdown' ? (
         <HostCountdownView />
+      ) : phase === 'scoreboard' ? (
+        <HostScoreboardView onNext={next} onQuit={quit} />
       ) : phase === 'finished' ? (
         <FinishedView onReplay={startMatch} onQuit={quit} />
       ) : (
@@ -268,6 +270,32 @@ function McGameView({
     </ScrollView>
     <ReactionsOverlay reactions={reactions} />
     </View>
+  );
+}
+
+function HostScoreboardView({ onNext, onQuit }: { onNext: () => void; onQuit: () => void }) {
+  const { snapshot } = useHost();
+  if (!snapshot) return null;
+  const teamStandings = snapshot.config.teamMode
+    ? computeTeamStandings(snapshot.leaderboard)
+    : [];
+  return (
+    <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+      <Txt variant="title" center>
+        Classement
+      </Txt>
+      {teamStandings.length > 0 ? (
+        <>
+          <Txt variant="subtitle">Classement par équipe</Txt>
+          <TeamStandings standings={teamStandings} />
+        </>
+      ) : null}
+      <Leaderboard entries={snapshot.leaderboard} />
+      <View style={styles.controls}>
+        <Button label="Quitter" icon="home" variant="ghost" onPress={onQuit} />
+        <Button label="Manche suivante" icon="arrow-forward" onPress={onNext} style={styles.flex} />
+      </View>
+    </ScrollView>
   );
 }
 

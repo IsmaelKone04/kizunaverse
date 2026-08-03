@@ -3,6 +3,7 @@ import { MotiView } from 'moti';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTheme } from '@/hooks';
 import { popIn, staggerDelay } from '@/animations';
+import { audioManager } from '@/services';
 import { RADIUS, SPACING } from '@/themes';
 import { Txt } from './Txt';
 
@@ -45,7 +46,10 @@ export function AnswerOption({ index, text, state, onPress, disabled }: AnswerOp
       <Pressable
         accessibilityRole="button"
         disabled={disabled}
-        onPress={onPress}
+        onPress={() => {
+          void audioManager.play('select');
+          onPress?.();
+        }}
         style={({ pressed }) => [
           styles.option,
           {

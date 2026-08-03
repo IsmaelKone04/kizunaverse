@@ -1,7 +1,9 @@
 import { AnimatePresence, MotiView } from 'moti';
+import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme, useNow } from '@/hooks';
 import { popIn } from '@/animations';
+import { audioManager } from '@/services';
 import { RADIUS, SPACING } from '@/themes';
 import { Card } from './Card';
 import { Txt } from './Txt';
@@ -18,6 +20,14 @@ export function CountdownOverlay({ startsAt, seconds, clockOffset = 0 }: Countdo
   const elapsed = now + clockOffset - startsAt;
   const remaining = Math.ceil((seconds * 1000 - elapsed) / 1000);
   const value = remaining <= 0 ? 'GO' : String(remaining);
+
+  const prevRemaining = useRef(remaining);
+  useEffect(() => {
+    if (remaining !== prevRemaining.current && remaining > 0) {
+      void audioManager.play('tick');
+    }
+    prevRemaining.current = remaining;
+  }, [remaining]);
 
   return (
     <View style={styles.center} pointerEvents="none">

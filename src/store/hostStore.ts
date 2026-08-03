@@ -66,6 +66,10 @@ export const useHost = create<HostState>()((set, get) => ({
     const host = new GameHost({
       onSnapshot: (snapshot) => {
         const fullQuestion = host.getCurrentFullQuestion();
+        const prevCount = get().snapshot?.players.length ?? 0;
+        if (snapshot.players.length > prevCount) {
+          void audioManager.play('join');
+        }
         // MC-side audio/haptic cues on phase changes.
         if (snapshot.phase !== lastPhase) {
           onPhaseFeedback(snapshot.phase);
@@ -149,6 +153,9 @@ function onPhaseFeedback(phase: GamePhase): void {
       break;
     case 'reveal':
       void audioManager.play('reveal');
+      break;
+    case 'gage':
+      void audioManager.play('gage');
       break;
     case 'finished':
       void audioManager.play('victory');

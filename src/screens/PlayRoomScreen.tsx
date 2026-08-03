@@ -118,7 +118,7 @@ export function PlayRoomScreen() {
       ) : phase === 'question' || phase === 'reveal' ? (
         <QuestionFlow />
       ) : phase === 'scoreboard' ? (
-        <ScoreboardView />
+        <ScoreboardView onQuit={() => { leave(); router.replace('/'); }} />
       ) : phase === 'gage' ? (
         <GageView />
       ) : phase === 'finished' ? (
@@ -303,7 +303,7 @@ function ResultCard({
   );
 }
 
-function ScoreboardView() {
+function ScoreboardView({ onQuit }: { onQuit: () => void }) {
   const { leaderboard, playerId } = useClient();
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -314,6 +314,7 @@ function ScoreboardView() {
       <Txt variant="caption" tone="muted" center>
         Manche suivante imminente…
       </Txt>
+      <Button label="Quitter la partie" icon="home" variant="ghost" full onPress={onQuit} />
     </ScrollView>
   );
 }
