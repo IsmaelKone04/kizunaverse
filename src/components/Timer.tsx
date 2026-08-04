@@ -1,7 +1,7 @@
 import { MotiView } from 'moti';
 import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useNow, useTheme } from '@/hooks';
+import { useNow, useReduceMotion, useTheme } from '@/hooks';
 import { audioManager } from '@/services';
 import { clamp } from '@/utils';
 import { RADIUS } from '@/themes';
@@ -29,6 +29,7 @@ const URGENT_SECONDS = 5;
  */
 export function TimerBar({ remaining, totalMs }: TimerBarProps) {
   const theme = useTheme();
+  const still = useReduceMotion();
   useNow(150); // the only component in the screen that needs this cadence
   const remainingMs = remaining();
   const frac = totalMs > 0 ? clamp(remainingMs / totalMs, 0, 1) : 0;
@@ -50,9 +51,11 @@ export function TimerBar({ remaining, totalMs }: TimerBarProps) {
 
   return (
     <MotiView
-      animate={{ scale: urgent ? 1.03 : 1 }}
+      // The tick and the enlarged digits stay whatever happens: they are the
+      // non-visual and non-moving halves of the same cue.
+      animate={{ scale: urgent && !still ? 1.03 : 1 }}
       transition={
-        urgent
+        urgent && !still
           ? { type: 'timing', duration: 420, loop: true, repeatReverse: true }
           : { type: 'timing', duration: 180 }
       }

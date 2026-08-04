@@ -78,6 +78,7 @@ export function PlayerRow({ player, index, highlight, showScore, onKick }: Playe
         {onKick && !player.isHost ? (
           <IconButton
             icon="close-circle-outline"
+            label={`Expulser ${player.name}`}
             size={20}
             color={theme.colors.danger}
             onPress={() => onKick(player.id)}

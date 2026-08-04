@@ -66,7 +66,7 @@ export function ChatPanel({ messages, onSend, meId }: ChatPanelProps) {
         <View style={styles.field}>
           <Field value={draft} onChangeText={setDraft} placeholder="Message…" maxLength={160} />
         </View>
-        <IconButton icon="send" onPress={send} />
+        <IconButton icon="send" label="Envoyer le message" onPress={send} />
       </View>
     </View>
   );

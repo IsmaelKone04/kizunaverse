@@ -93,10 +93,11 @@ export function HostRoomScreen() {
             when they want to play, and takes it back the moment they don't. */}
         <IconButton
           icon={autoMc ? 'flash' : 'flash-off'}
+          label={autoMc ? 'Désactiver le mode auto-MC' : 'Activer le mode auto-MC'}
           color={autoMc ? theme.colors.secondary : undefined}
           onPress={() => setAutoMc(!autoMc)}
         />
-        <IconButton icon="exit-outline" onPress={quit} />
+        <IconButton icon="exit-outline" label="Quitter le salon" onPress={quit} />
       </View>
 
       {phase === 'lobby' ? (

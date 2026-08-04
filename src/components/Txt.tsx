@@ -21,6 +21,19 @@ const VARIANT_STYLE: Record<Variant, TextStyle> = {
   caption: { fontSize: FONT_SIZE.xs, fontWeight: '600' },
 };
 
+/**
+ * Headline text has the least room to grow, small print the most. Anything
+ * above these ratios starts pushing answer options off a 5.5" screen.
+ */
+const MAX_FONT_SCALE: Record<Variant, number> = {
+  display: 1.15,
+  title: 1.2,
+  subtitle: 1.25,
+  body: 1.3,
+  label: 1.4,
+  caption: 1.5,
+};
+
 /** Themed text primitive used across the app. */
 export function Txt({
   variant = 'body',
@@ -42,6 +55,10 @@ export function Txt({
   };
   return (
     <Text
+      // Font scaling was neither honoured nor bounded. Honour it, but cap it:
+      // past ~130 % a fixed-height question screen stops fitting.
+      allowFontScaling
+      maxFontSizeMultiplier={MAX_FONT_SCALE[variant]}
       {...rest}
       style={[
         VARIANT_STYLE[variant],

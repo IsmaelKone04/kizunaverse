@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { MotiView } from 'moti';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { useTheme } from '@/hooks';
+import { useReduceMotion, useTheme } from '@/hooks';
 import { popIn, staggerDelay } from '@/animations';
 import { audioManager } from '@/services';
 import { RADIUS, SPACING } from '@/themes';
@@ -30,6 +30,14 @@ interface AnswerOptionProps {
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
+const STATE_SUFFIX: Record<OptionState, string> = {
+  idle: '',
+  selected: ', sélectionnée',
+  correct: ', bonne réponse',
+  wrong: ', mauvaise réponse',
+  dimmed: ', écartée',
+};
+
 export function AnswerOption({
   index,
   text,
@@ -40,6 +48,7 @@ export function AnswerOption({
   share,
 }: AnswerOptionProps) {
   const theme = useTheme();
+  const still = useReduceMotion();
   const sharePct =
     share && share.total > 0 ? Math.round((share.count / share.total) * 100) : null;
 
@@ -69,11 +78,11 @@ export function AnswerOption({
   // Reveal used to be a colour swap and nothing else. The right answer now
   // swells, the one you picked is shaken off.
   const emphasis =
-    state === 'correct'
-      ? { scale: [1, 1.05, 1] }
-      : state === 'wrong'
-        ? { translateX: [0, -8, 8, -5, 5, 0] }
-        : {};
+    still || (state !== 'correct' && state !== 'wrong')
+      ? {}
+      : state === 'correct'
+        ? { scale: [1, 1.05, 1] }
+        : { translateX: [0, -8, 8, -5, 5, 0] };
 
   return (
     <MotiView
@@ -90,6 +99,11 @@ export function AnswerOption({
       >
         <Pressable
           accessibilityRole="button"
+          // A screen reader used to announce "A". It now reads the answer, and
+          // says whether it was picked, right, wrong or ruled out by the 50/50.
+          accessibilityLabel={`Réponse ${LETTERS[index] ?? '?'} : ${text}${STATE_SUFFIX[state]}`}
+          accessibilityState={{ disabled: !!disabled, selected: state === 'selected' }}
+          accessibilityHint={disabled ? undefined : 'Touchez pour répondre'}
           disabled={disabled}
           onPress={() => {
             void audioManager.play('select');

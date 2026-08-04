@@ -72,6 +72,8 @@ export function Button({
     >
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={label}
+        accessibilityState={{ disabled: !!disabled || !!loading, busy: !!loading }}
         disabled={disabled || loading}
         onPressIn={() => setPressed(true)}
         onPressOut={() => setPressed(false)}
@@ -122,13 +124,25 @@ interface IconButtonProps {
   size?: number;
   disabled?: boolean;
   style?: ViewStyle;
+  /** Spoken name — an icon alone tells a screen reader nothing. */
+  label?: string;
 }
 
-export function IconButton({ icon, onPress, color, size = 22, disabled, style }: IconButtonProps) {
+export function IconButton({
+  icon,
+  onPress,
+  color,
+  size = 22,
+  disabled,
+  style,
+  label,
+}: IconButtonProps) {
   const theme = useTheme();
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label ?? icon.replace(/-outline$|-sharp$/, '').replace(/-/g, ' ')}
+      accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={() => {
         haptics.light();

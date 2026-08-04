@@ -1,6 +1,7 @@
 import { MotiView } from 'moti';
 import { useMemo } from 'react';
 import { Dimensions, StyleSheet, View } from 'react-native';
+import { useReduceMotion } from '@/hooks';
 
 const COLORS = ['#7C5CFF', '#22D3EE', '#FF4D8D', '#3DDC97', '#F2C14E', '#FF7A1A'];
 
@@ -16,6 +17,9 @@ interface ConfettiProps {
  * Each piece falls from the top with a random x, color, size and rotation.
  */
 export function Confetti({ count = 50, active = true }: ConfettiProps) {
+  // Fifty pieces falling across the screen is precisely what "reduce motion"
+  // is meant to suppress.
+  const still = useReduceMotion();
   const { width, height } = Dimensions.get('window');
   const pieces = useMemo(
     () =>
@@ -32,7 +36,7 @@ export function Confetti({ count = 50, active = true }: ConfettiProps) {
     [count, width],
   );
 
-  if (!active) return null;
+  if (!active || still) return null;
 
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>

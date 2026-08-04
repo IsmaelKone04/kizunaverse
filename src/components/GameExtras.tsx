@@ -1,6 +1,6 @@
 import { MotiView } from 'moti';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { useNow, useTheme } from '@/hooks';
+import { useNow, useReduceMotion, useTheme } from '@/hooks';
 import { haptics } from '@/services';
 import type { LiveReaction, PowerupUsage } from '@/store';
 import type { Award, TeamStanding } from '@/utils';
@@ -64,14 +64,17 @@ function hashX(id: string): number {
 export function ReactionsOverlay({ reactions }: { reactions: LiveReaction[] }) {
   // The clock ran for the whole match even with nothing on screen.
   const now = useNow(400, reactions.length > 0);
+  const still = useReduceMotion();
   const recent = reactions.filter((r) => now - r.ts < 4000);
   return (
     <View pointerEvents="none" style={styles.reactionsOverlay}>
       {recent.map((r) => (
         <MotiView
           key={r.id}
-          from={{ opacity: 0, translateY: 0, scale: 0.6 }}
-          animate={{ opacity: 0, translateY: -160, scale: 1.2 }}
+          // Under "reduce motion" the emoji still appears and still fades —
+          // it just does not fly across the screen.
+          from={{ opacity: 0, translateY: 0, scale: still ? 1 : 0.6 }}
+          animate={{ opacity: 0, translateY: still ? 0 : -160, scale: still ? 1 : 1.2 }}
           transition={{ type: 'timing', duration: 3500 }}
           style={[styles.floatEmoji, { left: `${hashX(r.id)}%` }]}
         >

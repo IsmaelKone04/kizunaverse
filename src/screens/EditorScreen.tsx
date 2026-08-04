@@ -279,12 +279,14 @@ export function EditorScreen() {
               </View>
               <IconButton
                 icon="create-outline"
+                label="Modifier cette question"
                 size={20}
                 color={theme.colors.primary}
                 onPress={() => onEdit(q.id)}
               />
               <IconButton
                 icon="trash-outline"
+                label="Supprimer cette question"
                 size={20}
                 color={theme.colors.danger}
                 onPress={() => confirmRemove(q)}

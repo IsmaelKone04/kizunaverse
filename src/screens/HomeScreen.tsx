@@ -60,8 +60,8 @@ export function HomeScreen() {
             </View>
           </Pressable>
           <View style={styles.topIcons}>
-            <IconButton icon="stats-chart" onPress={() => router.push('/profile')} />
-            <IconButton icon="settings-sharp" onPress={() => router.push('/settings')} />
+            <IconButton icon="stats-chart" label="Mes statistiques" onPress={() => router.push('/profile')} />
+            <IconButton icon="settings-sharp" label="Réglages" onPress={() => router.push('/settings')} />
           </View>
         </View>
 

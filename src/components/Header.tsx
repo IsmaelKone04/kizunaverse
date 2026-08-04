@@ -17,7 +17,7 @@ export function Header({ title, subtitle, onBack, right }: HeaderProps) {
   const handleBack = onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')));
   return (
     <View style={styles.row}>
-      <IconButton icon="chevron-back" onPress={handleBack} />
+      <IconButton icon="chevron-back" label="Retour" onPress={handleBack} />
       <View style={styles.titles}>
         <Txt variant="subtitle" numberOfLines={1}>
           {title}

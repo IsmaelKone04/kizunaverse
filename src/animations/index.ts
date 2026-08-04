@@ -31,7 +31,21 @@ export const slideInRight = {
   transition: { type: 'timing', duration: 320 },
 } as const;
 
+/**
+ * "Reduce motion" is a system setting, read once at startup by
+ * `useReduceMotion` and mirrored here so plain functions can honour it too.
+ */
+let reduceMotionEnabled = false;
+
+export function setReduceMotion(on: boolean): void {
+  reduceMotionEnabled = on;
+}
+
+export function reduceMotion(): boolean {
+  return reduceMotionEnabled;
+}
+
 /** Build a staggered entrance delay for list items. */
 export function staggerDelay(index: number, step = 60): { delay: number } {
-  return { delay: index * step };
+  return { delay: reduceMotionEnabled ? 0 : index * step };
 }
