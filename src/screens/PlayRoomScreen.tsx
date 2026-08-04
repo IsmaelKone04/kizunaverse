@@ -37,7 +37,7 @@ import {
 import type { OptionState } from '@/components';
 import type { AnswerResult } from '@/types';
 import { fadeInUp } from '@/animations';
-import { useApplyTheme, useTheme } from '@/hooks';
+import { useAmbient, useApplyTheme, useTheme } from '@/hooks';
 import { themeForQuestion } from '@/themes';
 import { useClient, useProfile } from '@/store';
 import { computeAwards, computeTeamStandings } from '@/utils';
@@ -58,6 +58,9 @@ export function PlayRoomScreen() {
     sessionCode,
     leave,
   } = state;
+
+  // Same rule as the host: the bed covers the wait, not the match.
+  useAmbient(phase === 'lobby' || phase === 'finished');
 
   useApplyTheme(themeForQuestion(question).key);
 

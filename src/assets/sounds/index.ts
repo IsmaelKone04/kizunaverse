@@ -38,4 +38,7 @@ export const SOUND_ASSETS: Partial<Record<SoundKey, number>> = {
   defeat: require('./defeat.wav'),
   gage: require('./gage.wav'),
   join: require('./join.wav'),
+  // Boucle synthétisée par `scripts/gen-ambient.mjs` — raccordable à
+  // l'échantillon près, et sans ayant droit.
+  ambient: require('./ambient.wav'),
 };

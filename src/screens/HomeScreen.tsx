@@ -14,7 +14,7 @@ import {
   Txt,
 } from '@/components';
 import { fadeInUp, popIn } from '@/animations';
-import { useApplyTheme, useTheme } from '@/hooks';
+import { useAmbient, useApplyTheme, useTheme } from '@/hooks';
 import { APP_TAGLINE } from '@/constants';
 import { questionCount } from '@/data/questions';
 import { useProfile, useSettings } from '@/store';
@@ -22,6 +22,7 @@ import { SPACING } from '@/themes';
 
 export function HomeScreen() {
   useApplyTheme('default');
+  useAmbient(true);
   const router = useRouter();
   const theme = useTheme();
   const {

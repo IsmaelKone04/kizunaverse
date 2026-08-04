@@ -27,7 +27,7 @@ import {
   VsOverlay,
 } from '@/components';
 import { computeTeamStandings, shortName } from '@/utils';
-import { useApplyTheme, useTheme } from '@/hooks';
+import { useAmbient, useApplyTheme, useTheme } from '@/hooks';
 import { MIN_PLAYERS_TO_START } from '@/constants';
 import { themeForQuestion } from '@/themes';
 import { useHost, useReports } from '@/store';
@@ -61,6 +61,10 @@ export function HostRoomScreen() {
   useApplyTheme(themeForQuestion(fullQuestion).key);
 
   const phase = snapshot?.phase ?? 'lobby';
+
+  // Waiting for players is the one moment where silence is awkward; the rest
+  // of the match has its own sounds.
+  useAmbient(phase === 'lobby' || phase === 'finished');
 
   const quit = () => {
     stopHosting();

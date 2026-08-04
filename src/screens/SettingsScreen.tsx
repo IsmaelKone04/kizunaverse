@@ -21,11 +21,13 @@ export function SettingsScreen() {
     playerName,
     avatar,
     soundEnabled,
+    musicEnabled,
     volume,
     hapticsEnabled,
     setName,
     setAvatar,
     setSoundEnabled,
+    setMusicEnabled,
     setVolume,
     setHapticsEnabled,
   } = useSettings();
@@ -55,7 +57,7 @@ export function SettingsScreen() {
         </Card>
 
         <Card style={styles.section}>
-          <Row label="Sons & musique">
+          <Row label="Effets sonores">
             <Switch
               value={soundEnabled}
               onValueChange={setSoundEnabled}
@@ -65,11 +67,24 @@ export function SettingsScreen() {
           {/* Three steps rather than a slider: no slider ships with React
               Native, and a party game does not need finer than this. */}
           {soundEnabled ? (
-            <Segmented
-              options={VOLUME_OPTIONS}
-              value={String(volume)}
-              onChange={(v) => setVolume(Number(v))}
-            />
+            <>
+              <Segmented
+                options={VOLUME_OPTIONS}
+                value={String(volume)}
+                onChange={(v) => setVolume(Number(v))}
+              />
+              <Row label="Musique d’ambiance">
+                <Switch
+                  value={musicEnabled}
+                  onValueChange={setMusicEnabled}
+                  trackColor={{ true: theme.colors.primary }}
+                />
+              </Row>
+              <Txt variant="caption" tone="muted">
+                Boucle discrète dans les menus et le salon d’attente. Elle se tait pendant les
+                questions.
+              </Txt>
+            </>
           ) : null}
           <Row label="Vibrations (haptique)">
             <Switch
