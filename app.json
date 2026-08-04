@@ -2,7 +2,7 @@
   "expo": {
     "name": "KizunaVerse",
     "slug": "kizunaverse",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "scheme": "kizunaverse",
     "userInterfaceStyle": "dark",
@@ -24,14 +24,12 @@
         "NSCameraUsageDescription": "La caméra sert à scanner le QR Code d'une partie pour la rejoindre.",
         "NSBonjourServices": [
           "_kizunaverse._tcp"
-        ],
-        "UIBackgroundModes": [
-          "audio"
         ]
       }
     },
     "android": {
       "package": "com.kizunaverse.app",
+      "versionCode": 2,
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/images/adaptive-icon.png",
         "backgroundColor": "#0B0B14"
@@ -43,9 +41,7 @@
         "android.permission.CHANGE_WIFI_MULTICAST_STATE",
         "android.permission.CAMERA",
         "android.permission.VIBRATE",
-        "android.permission.WAKE_LOCK",
-        "android.permission.RECORD_AUDIO",
-        "android.permission.MODIFY_AUDIO_SETTINGS"
+        "android.permission.WAKE_LOCK"
       ]
     },
     "plugins": [

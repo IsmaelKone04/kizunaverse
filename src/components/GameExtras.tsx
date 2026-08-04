@@ -85,10 +85,12 @@ export function ReactionsOverlay({ reactions }: { reactions: LiveReaction[] }) {
 // Power-up bar (spec §16 — jokers)
 // ---------------------------------------------------------------------------
 
+// `freeze` is a protocol value kept for compatibility; it does not freeze
+// anything, it grants five extra seconds to everyone — hence the label.
 const POWERUPS: { kind: PowerupKind; icon: string; label: string }[] = [
-  { kind: 'fifty', icon: '½', label: '50/50' },
-  { kind: 'double', icon: '×2', label: 'Double' },
-  { kind: 'freeze', icon: '＋', label: '+5s' },
+  { kind: 'fifty', icon: '½', label: '2 réponses' },
+  { kind: 'double', icon: '×2', label: 'Points ×2' },
+  { kind: 'freeze', icon: '⏱', label: '+5s à tous' },
 ];
 
 interface PowerupBarProps {

@@ -150,7 +150,7 @@ function LobbyView({
       )}
 
       <Button
-        label={canStart ? 'Lancer la partie' : `Min. ${MIN_PLAYERS_TO_START} joueur`}
+        label={canStart ? 'Lancer la partie' : 'En attente d’un joueur…'}
         icon="play"
         size="lg"
         full
