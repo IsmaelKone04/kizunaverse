@@ -39,7 +39,7 @@ const COUNT_OPTIONS = [5, 10, 15, 20].map((n) => ({ value: String(n), label: `${
 export function HostSetupScreen() {
   const router = useRouter();
   const theme = useTheme();
-  const { config, setConfig, startHosting } = useHost();
+  const { config, setConfig, startHosting, seenQuestionIds, clearSeen } = useHost();
   const [starting, setStarting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -171,6 +171,17 @@ export function HostSetupScreen() {
           full
           onPress={() => router.push('/editor')}
         />
+        {/* Questions already asked are skipped from one match to the next —
+            unless there are no longer enough left to fill a round. */}
+        {seenQuestionIds.length > 0 ? (
+          <Button
+            label={`Oublier les ${seenQuestionIds.length} questions déjà posées`}
+            icon="refresh"
+            variant="ghost"
+            full
+            onPress={clearSeen}
+          />
+        ) : null}
       </ScrollView>
     </Screen>
   );

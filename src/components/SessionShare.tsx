@@ -1,9 +1,10 @@
 import QRCode from 'react-native-qrcode-svg';
-import { StyleSheet, View } from 'react-native';
+import { Share, StyleSheet, View } from 'react-native';
 import { useTheme } from '@/hooks';
 import { isHotspotGateway } from '@/network';
 import type { SessionInfo } from '@/types';
 import { RADIUS, SPACING } from '@/themes';
+import { Button } from './Button';
 import { Card } from './Card';
 import { Txt } from './Txt';
 
@@ -51,6 +52,21 @@ export function SessionShare({ session }: SessionShareProps) {
           </Txt>
         </View>
       )}
+
+      {/* The code was displayed and nothing more: no way to send it to someone
+          in the next room, or to whoever could not scan. */}
+      <Button
+        label="Partager le code"
+        icon="share-social"
+        variant="secondary"
+        size="sm"
+        full
+        onPress={() =>
+          void Share.share({
+            message: `Rejoins ma partie KizunaVerse !\nCode : ${session.code}\nAdresse : ${session.ip}:${session.port}\n\nConnecte-toi d’abord à mon partage de connexion Wi-Fi.`,
+          }).catch(() => undefined)
+        }
+      />
 
       <Txt variant="caption" tone="muted" center>
         Connectez-vous au hotspot Wi-Fi de l’hôte, puis scannez ce QR code ou saisissez l’adresse.

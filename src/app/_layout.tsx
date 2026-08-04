@@ -3,18 +3,20 @@ import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import { useCustomQuestions, useProfile, useSettings } from '@/store';
+import { useCustomQuestions, useHost, useProfile, useSettings } from '@/store';
 
 export default function RootLayout() {
   const hydrateSettings = useSettings((s) => s.hydrate);
   const hydrateProfile = useProfile((s) => s.hydrate);
   const hydrateQuestions = useCustomQuestions((s) => s.hydrate);
+  const hydrateSeen = useHost((s) => s.hydrateSeen);
 
   useEffect(() => {
     void hydrateSettings();
     void hydrateProfile();
     void hydrateQuestions();
-  }, [hydrateSettings, hydrateProfile, hydrateQuestions]);
+    void hydrateSeen();
+  }, [hydrateSettings, hydrateProfile, hydrateQuestions, hydrateSeen]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

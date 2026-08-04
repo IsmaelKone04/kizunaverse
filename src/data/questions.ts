@@ -44,6 +44,23 @@ export interface SelectionParams {
   count: number;
   /** Optional deterministic RNG (e.g. seeded) so host + clients agree. */
   rng?: () => number;
+  /**
+   * Questions already asked in previous matches. Honoured only while enough
+   * questions remain — a short match is worse than a repeat.
+   */
+  exclude?: ReadonlySet<string>;
+}
+
+/** How many questions a category can currently field, given an exclusion set. */
+export function availableFor(
+  category: QuestionCategory,
+  exclude?: ReadonlySet<string>,
+): number {
+  const pool =
+    exclude && exclude.size > 0
+      ? allQuestions().filter((q) => !exclude.has(q.id))
+      : allQuestions();
+  return category === 'mix' ? pool.length : pool.filter((q) => q.category === category).length;
 }
 
 /**
@@ -54,14 +71,26 @@ export interface SelectionParams {
  *    duplicates (spec §8 — Mode Mix: éviter doublons, équilibrer difficulté).
  */
 export function selectQuestions(params: SelectionParams): Question[] {
-  const { category, difficulty, count } = params;
+  const { category, difficulty, count, exclude } = params;
   const rng = params.rng ?? Math.random;
 
+  // Skip what has already been asked — unless that would leave the match short,
+  // in which case a repeated question beats a truncated round.
+  const fresh =
+    exclude && exclude.size > 0
+      ? allQuestions().filter((q) => !exclude.has(q.id))
+      : allQuestions();
+  const enough =
+    category === 'mix'
+      ? fresh.length >= count
+      : fresh.filter((q) => q.category === category).length >= count;
+  const pool = enough ? fresh : allQuestions();
+
   if (category === 'mix') {
-    return selectMix(count, rng);
+    return selectMix(pool, count, rng);
   }
 
-  const inCategory = allQuestions().filter((q) => q.category === category);
+  const inCategory = pool.filter((q) => q.category === category);
   return pickWithDifficulty(inCategory, difficulty, count, rng);
 }
 
@@ -95,9 +124,9 @@ function pickWithDifficulty(
 }
 
 /** Mix mode: spread questions across categories and difficulties. */
-function selectMix(count: number, rng: () => number): Question[] {
+function selectMix(pool: Question[], count: number, rng: () => number): Question[] {
   const buckets = new Map<QuestionCategory, Question[]>();
-  for (const q of allQuestions()) {
+  for (const q of pool) {
     const arr = buckets.get(q.category) ?? [];
     arr.push(q);
     buckets.set(q.category, arr);

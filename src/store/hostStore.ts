@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { GameHost } from '@/network';
-import { audioManager, haptics } from '@/services';
+import { audioManager, haptics, STORAGE_KEYS, storage } from '@/services';
 import { DEFAULT_GAME_CONFIG } from '@/types';
 import type { GameConfig, GamePhase, GameSnapshot, Question, SessionInfo } from '@/types';
 import { uid } from '@/utils';
@@ -28,8 +28,19 @@ interface HostState {
   /** Last question outcome, so the MC sees what everyone actually answered. */
   lastReveal: RevealData | null;
   config: GameConfig;
+  /** Auto-MC: the host chains reveal → next → leaderboard without being tapped. */
+  autoMc: boolean;
+  /**
+   * Questions already asked across previous matches, persisted so the same ones
+   * do not come back in the same evening.
+   */
+  seenQuestionIds: string[];
 
   setConfig: (partial: Partial<GameConfig>) => void;
+  hydrateSeen: () => Promise<void>;
+  clearSeen: () => void;
+  setAutoMc: (on: boolean) => void;
+  skip: () => void;
   startHosting: () => Promise<void>;
   startMatch: () => void;
   reveal: () => void;
@@ -57,8 +68,33 @@ export const useHost = create<HostState>()((set, get) => ({
   gage: null,
   lastReveal: null,
   config: { ...DEFAULT_GAME_CONFIG },
+  autoMc: false,
+  seenQuestionIds: [],
 
   setConfig: (partial) => set((s) => ({ config: { ...s.config, ...partial } })),
+
+  hydrateSeen: async () => {
+    const ids = await storage.get<string[]>(STORAGE_KEYS.seenQuestions, []);
+    set({ seenQuestionIds: ids });
+  },
+
+  clearSeen: () => {
+    set({ seenQuestionIds: [] });
+    void storage.set<string[]>(STORAGE_KEYS.seenQuestions, []);
+    get().host?.setSeenQuestions([]);
+  },
+
+  setAutoMc: (on) => {
+    haptics.light();
+    set({ autoMc: on });
+    get().host?.setAutoMc(on);
+  },
+
+  skip: () => {
+    haptics.warning();
+    set({ lastReveal: null });
+    get().host?.skipQuestion();
+  },
 
   startHosting: async () => {
     // Tear down any previous host.
@@ -78,7 +114,18 @@ export const useHost = create<HostState>()((set, get) => ({
           onPhaseFeedback(snapshot.phase);
           lastPhase = snapshot.phase;
         }
-        set({ snapshot, fullQuestion });
+        // A question counts as asked the moment it is on screen — not when the
+        // match set is drawn, otherwise an abandoned match burns its questions.
+        let seenQuestionIds = get().seenQuestionIds;
+        if (
+          fullQuestion &&
+          snapshot.phase === 'question' &&
+          !seenQuestionIds.includes(fullQuestion.id)
+        ) {
+          seenQuestionIds = [...seenQuestionIds, fullQuestion.id];
+          void storage.set<string[]>(STORAGE_KEYS.seenQuestions, seenQuestionIds);
+        }
+        set({ snapshot, fullQuestion, seenQuestionIds });
       },
       onChat: (msg) =>
         set((s) => ({ chat: [...s.chat, { id: uid('c'), ...msg }].slice(-100) })),
@@ -92,6 +139,8 @@ export const useHost = create<HostState>()((set, get) => ({
 
     try {
       const session = await host.start({ ...get().config });
+      host.setSeenQuestions(get().seenQuestionIds);
+      host.setAutoMc(get().autoMc);
       set({ host, session, status: 'connected' });
     } catch (err) {
       set({ status: 'error', errorDetail: (err as Error).message });

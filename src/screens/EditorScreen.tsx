@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, Share, StyleSheet, View } from 'react-native';
 import {
   Button,
   Card,
@@ -37,7 +37,32 @@ const CORRECT_OPTIONS = LETTERS.map((l, i) => ({ value: String(i), label: l }));
 export function EditorScreen() {
   useApplyTheme('default');
   const theme = useTheme();
-  const { questions, add, update, remove } = useCustomQuestions();
+  const { questions, add, update, remove, exportJson, importJson } = useCustomQuestions();
+
+  const [importing, setImporting] = useState(false);
+  const [importText, setImportText] = useState('');
+  const [importResult, setImportResult] = useState<string | null>(null);
+
+  const onExport = () => {
+    void Share.share({
+      title: 'Questions KizunaVerse',
+      message: exportJson(),
+    }).catch(() => undefined);
+  };
+
+  const onImport = () => {
+    const res = importJson(importText);
+    if (res.error) {
+      setImportResult(`Erreur : ${res.error}`);
+      return;
+    }
+    setImportResult(
+      `${res.added} question(s) ajoutée(s)` +
+        (res.skipped > 0 ? `, ${res.skipped} ignorée(s) (doublon ou format invalide).` : '.'),
+    );
+    setImportText('');
+    setImporting(false);
+  };
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [prompt, setPrompt] = useState('');
@@ -183,6 +208,54 @@ export function EditorScreen() {
               style={styles.flex}
             />
           </View>
+        </Card>
+
+        {/* Custom questions used to be stuck on the phone that wrote them:
+            their author had to host to ever see them played. */}
+        <Card style={styles.section}>
+          <Txt variant="label" tone="muted">
+            PARTAGER MES QUESTIONS
+          </Txt>
+          <View style={styles.formButtons}>
+            <Button
+              label="Exporter"
+              icon="share-outline"
+              variant="secondary"
+              disabled={questions.length === 0}
+              onPress={onExport}
+              style={styles.flex}
+            />
+            <Button
+              label={importing ? 'Annuler' : 'Importer'}
+              icon="download-outline"
+              variant="secondary"
+              onPress={() => {
+                setImporting(!importing);
+                setImportText('');
+                setImportResult(null);
+              }}
+              style={styles.flex}
+            />
+          </View>
+          {importing ? (
+            <>
+              <Field
+                label="COLLEZ ICI LE TEXTE EXPORTÉ"
+                value={importText}
+                onChangeText={setImportText}
+                placeholder='[{"category":"manga", …}]'
+                multiline
+                numberOfLines={4}
+                autoCapitalize="none"
+              />
+              <Button label="Ajouter ces questions" icon="checkmark" full onPress={onImport} />
+            </>
+          ) : null}
+          {importResult ? (
+            <Txt variant="caption" tone={importResult.startsWith('Erreur') ? 'danger' : 'success'}>
+              {importResult}
+            </Txt>
+          ) : null}
         </Card>
 
         <Txt variant="subtitle">Mes questions</Txt>

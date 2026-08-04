@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, Switch, View } from 'react-native';
 import {
   AnswerOption,
   AnswerProgress,
@@ -26,7 +26,7 @@ import {
   Txt,
   VsOverlay,
 } from '@/components';
-import { computeTeamStandings } from '@/utils';
+import { computeTeamStandings, shortName } from '@/utils';
 import { useApplyTheme, useNow, useTheme } from '@/hooks';
 import { MIN_PLAYERS_TO_START } from '@/constants';
 import { themeForQuestion } from '@/themes';
@@ -37,15 +37,19 @@ import { SPACING } from '@/themes';
 
 export function HostRoomScreen() {
   const router = useRouter();
+  const theme = useTheme();
   const {
     snapshot,
     fullQuestion,
     session,
     status,
     gage,
+    autoMc,
+    setAutoMc,
     startMatch,
     reveal,
     next,
+    skip,
     kick,
     setLocked,
     launchGage,
@@ -85,6 +89,13 @@ export function HostRoomScreen() {
         {/* The MC ran their server blind: nothing said how many phones were
             still actually connected, nor when one had dropped. */}
         <HostHealthPill status={status} players={snapshot.players} />
+        {/* Auto-MC stays one tap away at all times: the MC hands the round over
+            when they want to play, and takes it back the moment they don't. */}
+        <IconButton
+          icon={autoMc ? 'flash' : 'flash-off'}
+          color={autoMc ? theme.colors.secondary : undefined}
+          onPress={() => setAutoMc(!autoMc)}
+        />
         <IconButton icon="exit-outline" onPress={quit} />
       </View>
 
@@ -107,6 +118,7 @@ export function HostRoomScreen() {
           gage={gage}
           onReveal={reveal}
           onNext={next}
+          onSkip={skip}
           onGage={() => launchGage()}
           onPause={togglePause}
         />
@@ -138,6 +150,8 @@ function LobbyView({
       <SessionShare session={session} />
 
       <MatchSummary config={snapshot.config} />
+
+      <AutoMcCard />
 
       <View style={styles.sectionHead}>
         <Txt variant="subtitle">Joueurs ({players.length})</Txt>
@@ -182,11 +196,44 @@ function LobbyView({
   );
 }
 
+/**
+ * Hosting used to cost a player: someone had to reveal, chain, remember the
+ * gages and open the leaderboard. Auto-MC does all four on a timer.
+ */
+function AutoMcCard() {
+  const theme = useTheme();
+  const { autoMc, setAutoMc } = useHost();
+  return (
+    <Card alt style={styles.autoRow}>
+      <Ionicons
+        name={autoMc ? 'flash' : 'flash-off'}
+        size={22}
+        color={autoMc ? theme.colors.secondary : theme.colors.textMuted}
+      />
+      <View style={styles.flex}>
+        <Txt variant="body" weight="700">
+          Mode auto-MC
+        </Txt>
+        <Txt variant="caption" tone="muted">
+          Révélation, enchaînement et classement toutes les 5 questions se font
+          seuls — vous pouvez jouer. Reprenez la main quand vous voulez.
+        </Txt>
+      </View>
+      <Switch
+        value={autoMc}
+        onValueChange={setAutoMc}
+        trackColor={{ true: theme.colors.secondary }}
+      />
+    </Card>
+  );
+}
+
 function McGameView({
   fullQuestion,
   gage,
   onReveal,
   onNext,
+  onSkip,
   onGage,
   onPause,
 }: {
@@ -194,11 +241,12 @@ function McGameView({
   gage: { text: string; targetPlayerId: string } | null;
   onReveal: () => void;
   onNext: () => void;
+  onSkip: () => void;
   onGage: () => void;
   onPause: () => void;
 }) {
   const theme = useTheme();
-  const { snapshot, reactions, lastReveal } = useHost();
+  const { snapshot, reactions, lastReveal, autoMc } = useHost();
   const now = useNow(150);
   if (!snapshot || !fullQuestion) return null;
 
@@ -225,6 +273,7 @@ function McGameView({
   const duelNames = (snapshot.suddenDeathIds ?? [])
     .map((id) => snapshot.players.find((p) => p.id === id)?.name)
     .filter((n): n is string => !!n);
+  const lastPlace = snapshot.leaderboard[snapshot.leaderboard.length - 1];
 
   return (
     <View style={styles.gameWrap}>
@@ -303,13 +352,29 @@ function McGameView({
           {snapshot.phase === 'question' ? (
             <>
               <Button label="Pause" icon="pause" variant="secondary" onPress={onPause} />
+              {/* A question that is wrong, or already came up, no longer traps
+                  the MC into revealing it. */}
+              <Button label="Passer" icon="play-skip-forward" variant="ghost" onPress={onSkip} />
               <Button label="Révéler" icon="eye" onPress={onReveal} style={styles.flex} />
-              <Button label="Gage" icon="flame" variant="danger" onPress={onGage} />
             </>
           ) : (
             <>
-              <Button label="Gage" icon="flame" variant="danger" onPress={onGage} />
-              <Button label="Question suivante" icon="arrow-forward" onPress={onNext} style={styles.flex} />
+              {/* The last-place player was already computed; the MC just had to
+                  remember to look. Now the button says who. */}
+              {snapshot.config.gagesEnabled && lastPlace ? (
+                <Button
+                  label={`Gage : ${shortName(lastPlace.name, 8)}`}
+                  icon="flame"
+                  variant="danger"
+                  onPress={onGage}
+                />
+              ) : null}
+              <Button
+                label={autoMc ? 'Enchaîner maintenant' : 'Question suivante'}
+                icon="arrow-forward"
+                onPress={onNext}
+                style={styles.flex}
+              />
             </>
           )}
         </View>
@@ -450,6 +515,7 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
   },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  autoRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
   options: { gap: SPACING.sm },
   answerHint: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   controls: { flexDirection: 'row', gap: SPACING.sm, alignItems: 'center' },

@@ -36,4 +36,6 @@ export const STORAGE_KEYS = {
   profile: 'profile',
   history: 'history',
   customQuestions: 'customQuestions',
+  /** Ids of questions already asked while hosting, to avoid repeating them. */
+  seenQuestions: 'seenQuestions',
 } as const;

@@ -83,6 +83,16 @@ export class GameHost {
   private paused = false;
   private pausedRemainingMs = 0;
 
+  /**
+   * Auto-MC: the host phone drives the round on its own so the person holding
+   * it can play too. It only ever schedules what the MC would have tapped —
+   * any manual command still wins, and turning it off stops it at once.
+   */
+  private autoMc = false;
+  private autoTimer: ReturnType<typeof setTimeout> | null = null;
+  /** Questions asked in previous matches, to avoid asking them again. */
+  private seenQuestionIds: ReadonlySet<string> = new Set();
+
   constructor(listeners: HostListeners) {
     this.listeners = listeners;
   }
@@ -367,6 +377,7 @@ export class GameHost {
       category: this.config.category,
       difficulty: this.config.difficulty,
       count: this.config.questionCount,
+      exclude: this.seenQuestionIds,
     });
     if (this.match.length === 0) return;
     // Reset scores & per-match state.
@@ -407,6 +418,7 @@ export class GameHost {
   nextQuestion(): void {
     if (!this.config) return;
     this.clearQuestionTimer();
+    this.clearAutoTimer();
     this.questionIndex++;
     if (this.questionIndex >= this.match.length) {
       this.goFinished();
@@ -504,6 +516,7 @@ export class GameHost {
     });
     this.listeners.onReveal({ questionId: q.id, correctIndex: q.correctIndex, results });
     this.emitSnapshot();
+    this.scheduleAuto();
   }
 
   /** Handle a power-up spend request (50/50, double points, time extension). */
@@ -547,6 +560,7 @@ export class GameHost {
   }
 
   showScoreboard(): void {
+    this.clearAutoTimer();
     this.phase = 'scoreboard';
     this.broadcast({
       type: 'scoreboard',
@@ -554,10 +568,13 @@ export class GameHost {
       mvpPlayerId: this.topPlayerId(),
     });
     this.emitSnapshot();
+    this.scheduleAuto();
   }
 
   launchGage(targetPlayerId?: string): void {
     if (!this.config?.gagesEnabled) return;
+    // The MC stepping in stops the automatic chain until they hand it back.
+    this.clearAutoTimer();
     const q = this.match[this.questionIndex];
     const difficulty = q?.difficulty ?? this.config.difficulty;
     // Default target = last place among active players.
@@ -570,8 +587,66 @@ export class GameHost {
     this.emitSnapshot();
   }
 
+  /** How long the reveal stays on screen before auto-MC moves on. */
+  private static readonly AUTO_REVEAL_MS = 6500;
+  /** How long the intermediate leaderboard stays up. */
+  private static readonly AUTO_SCOREBOARD_MS = 6000;
+  /** Auto-MC pauses on the leaderboard every this many questions. */
+  private static readonly AUTO_SCOREBOARD_EVERY = 5;
+
+  /** Questions already asked in earlier matches, excluded from the next draw. */
+  setSeenQuestions(ids: Iterable<string>): void {
+    this.seenQuestionIds = new Set(ids);
+  }
+
+  isAutoMc(): boolean {
+    return this.autoMc;
+  }
+
+  setAutoMc(on: boolean): void {
+    this.autoMc = on;
+    this.clearAutoTimer();
+    if (on) this.scheduleAuto();
+    this.emitSnapshot();
+  }
+
+  /**
+   * Skip the live question without scoring it. Only valid while it is running:
+   * once revealed, the points are already awarded and there is nothing to skip.
+   */
+  skipQuestion(): void {
+    if (this.phase !== 'question' || this.suddenDeath) return;
+    this.clearQuestionTimer();
+    this.clearAutoTimer();
+    this.answers.clear();
+    this.doubleArmed.clear();
+    this.relayChat('host', 'MC', 'Question passée — aucun point compté.');
+    this.nextQuestion();
+  }
+
+  private scheduleAuto(): void {
+    this.clearAutoTimer();
+    if (!this.autoMc) return;
+
+    if (this.phase === 'reveal') {
+      this.autoTimer = setTimeout(() => {
+        const asked = this.questionIndex + 1;
+        const more = asked < this.match.length;
+        if (more && asked % GameHost.AUTO_SCOREBOARD_EVERY === 0) {
+          this.showScoreboard();
+        } else {
+          this.nextQuestion();
+        }
+      }, GameHost.AUTO_REVEAL_MS);
+    } else if (this.phase === 'scoreboard') {
+      this.autoTimer = setTimeout(() => this.nextQuestion(), GameHost.AUTO_SCOREBOARD_MS);
+    }
+  }
+
   togglePause(): void {
     if (this.phase !== 'question') return;
+    // Pausing is the MC taking the wheel back; auto-MC must not fire under it.
+    this.clearAutoTimer();
     if (!this.paused) {
       this.paused = true;
       this.pausedRemainingMs = Math.max(0, (this.deadline ?? Date.now()) - Date.now());
@@ -924,6 +999,7 @@ export class GameHost {
     this.clearHeartbeat();
     this.clearQuestionTimer();
     this.clearCountdown();
+    this.clearAutoTimer();
   }
   private clearHeartbeat(): void {
     if (this.heartbeatTimer) clearInterval(this.heartbeatTimer);
@@ -936,6 +1012,10 @@ export class GameHost {
   private clearCountdown(): void {
     if (this.countdownTimer) clearTimeout(this.countdownTimer);
     this.countdownTimer = null;
+  }
+  private clearAutoTimer(): void {
+    if (this.autoTimer) clearTimeout(this.autoTimer);
+    this.autoTimer = null;
   }
 }
 

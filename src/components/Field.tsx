@@ -11,6 +11,9 @@ interface FieldProps {
   maxLength?: number;
   keyboardType?: KeyboardTypeOptions;
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
+  /** Multi-line input, for pasting a block of text rather than a value. */
+  multiline?: boolean;
+  numberOfLines?: number;
 }
 
 export function Field({
@@ -21,6 +24,8 @@ export function Field({
   maxLength,
   keyboardType,
   autoCapitalize = 'sentences',
+  multiline,
+  numberOfLines,
 }: FieldProps) {
   const theme = useTheme();
   return (
@@ -39,8 +44,14 @@ export function Field({
         keyboardType={keyboardType}
         autoCapitalize={autoCapitalize}
         autoCorrect={false}
+        multiline={multiline}
+        numberOfLines={numberOfLines}
         style={[
           styles.input,
+          multiline && {
+            minHeight: 24 * (numberOfLines ?? 4),
+            textAlignVertical: 'top' as const,
+          },
           {
             backgroundColor: theme.colors.surface,
             borderColor: theme.colors.border,
