@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useRouter } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import {
@@ -10,6 +10,7 @@ import {
   Header,
   Screen,
   Txt,
+  WifiNotice,
 } from '@/components';
 import { useApplyTheme, useTheme } from '@/hooks';
 import { AVATARS } from '@/constants';
@@ -24,11 +25,12 @@ export function JoinScreen() {
   useApplyTheme('default');
   const router = useRouter();
   const theme = useTheme();
-  const { playerName, avatar, setName, setAvatar } = useSettings();
+  const { playerName, avatar, lastSession, setName, setAvatar, rememberSession } = useSettings();
   const join = useClient((s) => s.join);
+  const { auto } = useLocalSearchParams<{ auto?: string }>();
 
-  const [ip, setIp] = useState('');
-  const [port, setPort] = useState(String(DEFAULT_PORT));
+  const [ip, setIp] = useState(lastSession?.ip ?? '');
+  const [port, setPort] = useState(String(lastSession?.port ?? DEFAULT_PORT));
   const [scanning, setScanning] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [lanScanning, setLanScanning] = useState(false);
@@ -45,6 +47,13 @@ export function JoinScreen() {
     setError(null);
     try {
       await join({ ip: targetIp, port: targetPort, name, avatar });
+      // Remembered only once it actually worked — an address that failed is
+      // worth nothing to offer again.
+      rememberSession({
+        ip: targetIp,
+        port: targetPort,
+        code: useClient.getState().sessionCode,
+      });
       router.replace('/play-room');
     } catch (e) {
       // The address the host advertises may be the one of another network it is
@@ -63,6 +72,17 @@ export function JoinScreen() {
       setConnecting(false);
     }
   };
+
+  // Arriving from the home screen's "rejoindre le dernier salon" shortcut.
+  const autoTried = useRef(false);
+  useEffect(() => {
+    if (auto !== '1' || autoTried.current || !lastSession) return;
+    autoTried.current = true;
+    void connect(lastSession.ip, lastSession.port);
+    // `connect` is recreated every render; the ref guard is what makes this
+    // run exactly once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [auto, lastSession]);
 
   const onManualConnect = () => {
     const parsed = parseSessionUri(ip) ?? { ip: ip.trim(), port: Number(port) || DEFAULT_PORT, code: '' };
@@ -138,6 +158,23 @@ export function JoinScreen() {
     <Screen>
       <Header title="Rejoindre une partie" subtitle="Connexion au salon local" />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <WifiNotice />
+
+        {lastSession ? (
+          <Button
+            label={
+              connecting
+                ? 'Connexion…'
+                : `Reprendre le dernier salon (${lastSession.code || lastSession.ip})`
+            }
+            icon="time"
+            variant="secondary"
+            full
+            loading={connecting}
+            onPress={() => void connect(lastSession.ip, lastSession.port)}
+          />
+        ) : null}
+
         <Card style={styles.section}>
           <Field
             label="VOTRE PSEUDO"

@@ -20,4 +20,6 @@ export * from './Confetti';
 export * from './GameExtras';
 export * from './EmptyState';
 export * from './Score';
+export * from './Onboarding';
+export * from './Prereq';
 export * from './LobbyInfo';

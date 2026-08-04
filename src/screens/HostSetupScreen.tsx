@@ -5,6 +5,7 @@ import {
   Button,
   Card,
   Header,
+  HotspotNotice,
   Screen,
   Segmented,
   Txt,
@@ -64,6 +65,8 @@ export function HostSetupScreen() {
     <Screen>
       <Header title="Créer une partie" subtitle="Configuration de la session" />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        <HotspotNotice />
+
         <Card style={styles.section}>
           <Txt variant="label" tone="muted">
             CATÉGORIE
@@ -161,9 +164,13 @@ export function HostSetupScreen() {
           loading={starting}
           onPress={onStart}
         />
-        <Txt variant="caption" tone="muted" center>
-          Activez votre point d’accès Wi-Fi (hotspot) avant de lancer le salon.
-        </Txt>
+        <Button
+          label="Ajouter mes propres questions"
+          icon="create"
+          variant="ghost"
+          full
+          onPress={() => router.push('/editor')}
+        />
       </ScrollView>
     </Screen>
   );
