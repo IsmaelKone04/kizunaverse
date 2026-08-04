@@ -4,7 +4,7 @@ import { audioManager, haptics } from '@/services';
 import { DEFAULT_GAME_CONFIG } from '@/types';
 import type { GameConfig, GamePhase, GameSnapshot, Question, SessionInfo } from '@/types';
 import { uid } from '@/utils';
-import type { LiveReaction } from './clientStore';
+import type { LiveReaction, RevealData } from './clientStore';
 
 export interface ChatMessage {
   id: string;
@@ -25,6 +25,8 @@ interface HostState {
   chat: ChatMessage[];
   reactions: LiveReaction[];
   gage: { text: string; targetPlayerId: string } | null;
+  /** Last question outcome, so the MC sees what everyone actually answered. */
+  lastReveal: RevealData | null;
   config: GameConfig;
 
   setConfig: (partial: Partial<GameConfig>) => void;
@@ -53,6 +55,7 @@ export const useHost = create<HostState>()((set, get) => ({
   chat: [],
   reactions: [],
   gage: null,
+  lastReveal: null,
   config: { ...DEFAULT_GAME_CONFIG },
 
   setConfig: (partial) => set((s) => ({ config: { ...s.config, ...partial } })),
@@ -61,7 +64,7 @@ export const useHost = create<HostState>()((set, get) => ({
     // Tear down any previous host.
     get().host?.stop();
     lastPhase = null;
-    set({ status: 'starting', errorDetail: null, chat: [], reactions: [], gage: null });
+    set({ status: 'starting', errorDetail: null, chat: [], reactions: [], gage: null, lastReveal: null });
 
     const host = new GameHost({
       onSnapshot: (snapshot) => {
@@ -82,6 +85,7 @@ export const useHost = create<HostState>()((set, get) => ({
       onReaction: (msg) =>
         set((s) => ({ reactions: [...s.reactions, { id: uid('r'), ...msg }].slice(-30) })),
       onGage: (text, targetPlayerId) => set({ gage: { text, targetPlayerId } }),
+      onReveal: (data) => set({ lastReveal: data }),
       onStatus: (status, detail) =>
         set({ status, errorDetail: detail ?? null }),
     });
@@ -104,7 +108,7 @@ export const useHost = create<HostState>()((set, get) => ({
   },
   next: () => {
     haptics.light();
-    set({ gage: null });
+    set({ gage: null, lastReveal: null });
     get().host?.nextQuestion();
   },
   scoreboard: () => get().host?.showScoreboard(),
@@ -138,6 +142,7 @@ export const useHost = create<HostState>()((set, get) => ({
       chat: [],
       reactions: [],
       gage: null,
+      lastReveal: null,
     });
   },
 }));

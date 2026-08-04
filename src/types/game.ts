@@ -67,4 +67,10 @@ export interface GameSnapshot {
   mvpPlayerId: string | null;
   /** True while a sudden-death tie-break round is in progress. */
   suddenDeath: boolean;
+  /** Players in the tie-break duel; empty outside sudden death. */
+  suddenDeathIds: string[];
+  /** Live progress on the current question — drives the "3/5 ont répondu" cue. */
+  answeredCount: number;
+  /** Connected players who are expected to answer (spectators excluded). */
+  answerableCount: number;
 }

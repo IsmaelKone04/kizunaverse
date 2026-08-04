@@ -35,8 +35,15 @@ export type ServerMessage =
       deadline: number;
       serverNow: number;
       suddenDeath?: boolean;
+      /** Players in the tie-break duel, when `suddenDeath` is set. */
+      suddenDeathIds?: string[];
     }
   | { type: 'answerAck'; questionId: string }
+  /**
+   * Broadcast each time someone answers. Lighter than a full snapshot, which
+   * would otherwise go out once per player per question.
+   */
+  | { type: 'progress'; answered: number; answerable: number }
   | {
       type: 'reveal';
       questionId: string;

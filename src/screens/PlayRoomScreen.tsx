@@ -5,6 +5,7 @@ import { ActivityIndicator, Alert, BackHandler, ScrollView, StyleSheet, View } f
 import { useKeepAwake } from 'expo-keep-awake';
 import {
   AnswerOption,
+  AnswerProgress,
   AwardsRow,
   Avatar,
   Button,
@@ -28,6 +29,7 @@ import {
   VsOverlay,
 } from '@/components';
 import type { OptionState } from '@/components';
+import type { AnswerResult } from '@/types';
 import { useApplyTheme, useNow, useTheme } from '@/hooks';
 import { themeForQuestion } from '@/themes';
 import { useClient, useProfile } from '@/store';
@@ -205,6 +207,9 @@ function QuestionFlow() {
     playerId,
     players,
     suddenDeath,
+    suddenDeathIds,
+    answeredCount,
+    answerableCount,
     powerupsUsed,
     fiftyKeep,
     doubleActive,
@@ -234,10 +239,29 @@ function QuestionFlow() {
     return 'idle';
   };
 
+  // At reveal, who picked what is already in `results` — no extra round trip.
+  const answeredResults = isReveal ? reveal.results.filter((r) => r.optionIndex !== null) : [];
+  const share = (i: number) =>
+    isReveal
+      ? {
+          count: answeredResults.filter((r) => r.optionIndex === i).length,
+          total: answeredResults.length,
+        }
+      : undefined;
+
+  const duelNames = suddenDeathIds
+    .map((id) => players.find((p) => p.id === id)?.name)
+    .filter((n): n is string => !!n);
+
   const body = (
     <>
-      {suddenDeath ? <SuddenDeathBanner /> : null}
-      {!isReveal ? <TimerBar remainingMs={remaining} totalMs={durationMs} /> : null}
+      {suddenDeath ? <SuddenDeathBanner names={duelNames} /> : null}
+      {!isReveal ? (
+        <>
+          <TimerBar remainingMs={remaining} totalMs={durationMs} />
+          <AnswerProgress answered={answeredCount} answerable={answerableCount} />
+        </>
+      ) : null}
 
       <QuestionView
         question={question}
@@ -255,18 +279,13 @@ function QuestionFlow() {
             state={optionState(i)}
             disabled={answered || isReveal || spectator || hidden(i)}
             fill={!isReveal}
+            share={share(i)}
             onPress={() => answer(i)}
           />
         ))}
       </View>
 
-      {isReveal ? (
-        <ResultCard
-          correct={!!myResult?.correct}
-          awarded={myResult?.awarded ?? 0}
-          explanation={reveal?.explanation}
-        />
-      ) : null}
+      {isReveal ? <ResultCard result={myResult} explanation={reveal?.explanation} /> : null}
 
       <View style={styles.footer}>
         <StatusStrip
@@ -325,16 +344,23 @@ function StatusStrip({
   );
 }
 
-function ResultCard({
-  correct,
-  awarded,
-  explanation,
-}: {
-  correct: boolean;
-  awarded: number;
-  explanation?: string;
-}) {
+function ResultCard({ result, explanation }: { result?: AnswerResult; explanation?: string }) {
   const theme = useTheme();
+  const { leaderboard, playerId } = useClient();
+  const correct = !!result?.correct;
+
+  // The scoring rules are worth 50 % speed bonus and up to 125 streak points.
+  // Nobody played around them because nobody could see them.
+  const parts: string[] = [];
+  if (correct && result) {
+    if (result.base) parts.push(`${result.base} base`);
+    if (result.speedBonus) parts.push(`+${result.speedBonus} vitesse`);
+    if (result.streakBonus) parts.push(`+${result.streakBonus} série`);
+    if (result.doubled) parts.push('×2 joker');
+  }
+
+  const myRank = leaderboard.findIndex((e) => e.playerId === playerId) + 1;
+
   return (
     <Card glow alt style={{ gap: SPACING.sm }}>
       <View style={styles.resultHead}>
@@ -344,9 +370,20 @@ function ResultCard({
           color={correct ? theme.colors.success : theme.colors.danger}
         />
         <Txt variant="subtitle" tone={correct ? 'success' : 'danger'}>
-          {correct ? `Correct ! +${awarded}` : 'Raté…'}
+          {correct ? `Correct ! +${result?.awarded ?? 0}` : 'Raté…'}
         </Txt>
       </View>
+      {parts.length > 0 ? (
+        <Txt variant="caption" tone="muted">
+          {parts.join(' · ')}
+        </Txt>
+      ) : null}
+      {myRank > 0 ? (
+        <Txt variant="caption" tone="primary">
+          {myRank}
+          {myRank === 1 ? 'er' : 'e'} sur {leaderboard.length}
+        </Txt>
+      ) : null}
       {explanation ? (
         <Txt variant="body" tone="muted">
           {explanation}

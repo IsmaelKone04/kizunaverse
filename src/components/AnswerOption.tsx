@@ -20,12 +20,28 @@ interface AnswerOptionProps {
    * the text. Used during a timed question, where scrolling costs points.
    */
   fill?: boolean;
+  /**
+   * At reveal: how many players picked this option, out of those who answered.
+   * Drawn as a fill behind the text — seeing four people out of six fall for
+   * the same trap is the most social moment of a quiz.
+   */
+  share?: { count: number; total: number };
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 
-export function AnswerOption({ index, text, state, onPress, disabled, fill }: AnswerOptionProps) {
+export function AnswerOption({
+  index,
+  text,
+  state,
+  onPress,
+  disabled,
+  fill,
+  share,
+}: AnswerOptionProps) {
   const theme = useTheme();
+  const sharePct =
+    share && share.total > 0 ? Math.round((share.count / share.total) * 100) : null;
 
   const bg =
     state === 'correct'
@@ -69,6 +85,9 @@ export function AnswerOption({ index, text, state, onPress, disabled, fill }: An
           },
         ]}
       >
+        {sharePct != null ? (
+          <View pointerEvents="none" style={[styles.shareFill, { width: `${sharePct}%` }]} />
+        ) : null}
         <View
           style={[
             styles.letter,
@@ -86,6 +105,11 @@ export function AnswerOption({ index, text, state, onPress, disabled, fill }: An
         >
           {text}
         </Txt>
+        {share ? (
+          <Txt variant="label" style={{ color: fg }}>
+            {share.count}
+          </Txt>
+        ) : null}
         {state === 'correct' ? (
           <Ionicons name="checkmark-circle" size={22} color="#04140D" />
         ) : state === 'wrong' ? (
@@ -105,6 +129,14 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.md,
     borderWidth: 1.5,
     minHeight: 60,
+    overflow: 'hidden', // keeps the share fill inside the rounded corners
+  },
+  shareFill: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(255,255,255,0.16)',
   },
   fill: { flex: 1 },
   // Lower floor than the default: four options plus the rest of the screen

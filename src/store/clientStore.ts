@@ -63,10 +63,16 @@ interface ClientState {
   myAnswerIndex: number | null;
   answered: boolean;
 
+  /** How many players have answered the current question, and how many can. */
+  answeredCount: number;
+  answerableCount: number;
+
   reveal: RevealData | null;
   countdown: { seconds: number; startsAt: number } | null;
   vs: [string, string] | null;
   suddenDeath: boolean;
+  /** Players in the tie-break duel; empty outside sudden death. */
+  suddenDeathIds: string[];
   gage: { text: string; targetPlayerId: string } | null;
   gameOver: { leaderboard: LeaderboardEntry[]; mvpPlayerId: string | null } | null;
   chat: ChatMessage[];
@@ -110,10 +116,14 @@ export const useClient = create<ClientState>()((set, get) => ({
   myAnswerIndex: null,
   answered: false,
 
+  answeredCount: 0,
+  answerableCount: 0,
+
   reveal: null,
   countdown: null,
   vs: null,
   suddenDeath: false,
+  suddenDeathIds: [],
   gage: null,
   gameOver: null,
   chat: [],
@@ -241,9 +251,15 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
         questionTotal: s.questionTotal,
         deadline: s.deadline,
         suddenDeath: s.suddenDeath,
+        suddenDeathIds: s.suddenDeathIds ?? [],
+        answeredCount: s.answeredCount ?? 0,
+        answerableCount: s.answerableCount ?? 0,
       });
       break;
     }
+    case 'progress':
+      set({ answeredCount: msg.answered, answerableCount: msg.answerable });
+      break;
     case 'players': {
       const prev = get().players;
       set({ players: msg.players });
@@ -274,6 +290,8 @@ function handleMessage(set: SetFn, get: GetFn, msg: ServerMessage): void {
         durationMs: msg.durationMs,
         deadline: msg.deadline,
         suddenDeath: msg.suddenDeath ?? false,
+        suddenDeathIds: msg.suddenDeathIds ?? [],
+        answeredCount: 0,
         answered: false,
         myAnswerIndex: null,
         reveal: null,

@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import {
   AnswerOption,
+  AnswerProgress,
   Button,
   Card,
   ChatPanel,
@@ -184,7 +185,7 @@ function McGameView({
   onPause: () => void;
 }) {
   const theme = useTheme();
-  const { snapshot, reactions } = useHost();
+  const { snapshot, reactions, lastReveal } = useHost();
   const now = useNow(150);
   if (!snapshot || !fullQuestion) return null;
 
@@ -196,11 +197,33 @@ function McGameView({
   const targetName =
     snapshot.players.find((p) => p.id === gage?.targetPlayerId)?.name ?? 'Joueur';
 
+  // The MC used to run the round blind: no idea who had answered, nor what.
+  const answeredResults =
+    isReveal && lastReveal?.questionId === fullQuestion.id
+      ? lastReveal.results.filter((r) => r.optionIndex !== null)
+      : [];
+  const share = (i: number) =>
+    answeredResults.length > 0
+      ? {
+          count: answeredResults.filter((r) => r.optionIndex === i).length,
+          total: answeredResults.length,
+        }
+      : undefined;
+  const duelNames = (snapshot.suddenDeathIds ?? [])
+    .map((id) => snapshot.players.find((p) => p.id === id)?.name)
+    .filter((n): n is string => !!n);
+
   return (
     <View style={styles.gameWrap}>
-      {sudden ? <SuddenDeathBanner /> : null}
+      {sudden ? <SuddenDeathBanner names={duelNames} /> : null}
       {snapshot.phase === 'question' ? (
-        <TimerBar remainingMs={remaining} totalMs={totalMs} />
+        <>
+          <TimerBar remainingMs={remaining} totalMs={totalMs} />
+          <AnswerProgress
+            answered={snapshot.answeredCount ?? 0}
+            answerable={snapshot.answerableCount ?? 0}
+          />
+        </>
       ) : null}
 
       <ScrollView
@@ -229,6 +252,7 @@ function McGameView({
               index={i}
               text={opt}
               state={i === fullQuestion.correctIndex ? 'correct' : 'idle'}
+              share={share(i)}
               disabled
             />
           ))}

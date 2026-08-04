@@ -25,6 +25,12 @@ export interface HostListeners {
   onChat: (msg: { from: string; name: string; text: string; ts: number }) => void;
   onReaction: (msg: { from: string; name: string; emoji: string; ts: number }) => void;
   onGage: (text: string, targetPlayerId: string) => void;
+  /** Per-question outcome, so the MC screen can show what everyone answered. */
+  onReveal: (data: {
+    questionId: string;
+    correctIndex: number;
+    results: AnswerResult[];
+  }) => void;
   onStatus: (status: 'idle' | 'starting' | 'connected' | 'error', detail?: string) => void;
 }
 
@@ -328,11 +334,25 @@ export class GameHost {
     this.answers.set(player.id, { optionIndex: msg.optionIndex, at: Date.now() });
     this.sendTo(hostConn, { type: 'answerAck', questionId: q.id });
 
-    // Auto-reveal early if every active player has answered.
+    // Everyone gets to see the room fill up — that is where the suspense of a
+    // party quiz lives ("il ne reste que toi !").
     const active = this.activePlayers();
+    this.broadcast({
+      type: 'progress',
+      answered: this.answeredCount(),
+      answerable: active.length,
+    });
+    this.emitSnapshot();
+
+    // Auto-reveal early if every active player has answered.
     if (active.length > 0 && active.every((p) => this.answers.has(p.id))) {
       this.revealAnswer();
     }
+  }
+
+  /** Answers received from players still expected to answer. */
+  private answeredCount(): number {
+    return this.activePlayers().filter((p) => this.answers.has(p.id)).length;
   }
 
   // ---------------------------------------------------------------------------
@@ -432,16 +452,24 @@ export class GameHost {
       const ans = this.answers.get(p.id);
       const correct = !!ans && ans.optionIndex === q.correctIndex;
       let awarded = 0;
+      let base = 0;
+      let speedBonus = 0;
+      let streakBonus = 0;
+      let doubled = false;
       if (correct && ans) {
         const cfg = DIFFICULTY_CONFIG[q.difficulty];
         const durationMs = cfg.durationSec * 1000;
         const elapsed = ans.at - this.questionStart;
         const remainingFrac = clamp(1 - elapsed / durationMs, 0, 1);
-        const speedBonus = Math.round(cfg.baseScore * 0.5 * remainingFrac);
-        const streakBonus = Math.min(p.streak, 5) * 25;
-        awarded = cfg.baseScore + speedBonus + streakBonus;
+        base = cfg.baseScore;
+        speedBonus = Math.round(cfg.baseScore * 0.5 * remainingFrac);
+        streakBonus = Math.min(p.streak, 5) * 25;
+        awarded = base + speedBonus + streakBonus;
         // Double-points power-up.
-        if (this.doubleArmed.has(p.id)) awarded *= 2;
+        if (this.doubleArmed.has(p.id)) {
+          awarded *= 2;
+          doubled = true;
+        }
         p.score += awarded;
         p.streak += 1;
         p.bestStreak = Math.max(p.bestStreak, p.streak);
@@ -455,6 +483,10 @@ export class GameHost {
         correct,
         awarded,
         timeMs: ans ? ans.at - this.questionStart : null,
+        base,
+        speedBonus,
+        streakBonus,
+        doubled,
       });
     }
     this.doubleArmed.clear();
@@ -467,6 +499,7 @@ export class GameHost {
       results,
       leaderboard: this.buildLeaderboard(),
     });
+    this.listeners.onReveal({ questionId: q.id, correctIndex: q.correctIndex, results });
     this.emitSnapshot();
   }
 
@@ -662,6 +695,7 @@ export class GameHost {
       deadline: this.deadline,
       serverNow: Date.now(),
       suddenDeath: true,
+      suddenDeathIds: this.suddenDeathIds,
     });
     this.emitSnapshot();
     this.questionTimer = setTimeout(() => this.revealAnswer(), durationMs + 200);
@@ -712,6 +746,7 @@ export class GameHost {
       leaderboard: this.buildLeaderboard(),
       suddenDeath: true,
     });
+    this.listeners.onReveal({ questionId: q.id, correctIndex: q.correctIndex, results });
     this.emitSnapshot();
 
     if (decided || !this.hasUnusedQuestion()) {
@@ -867,6 +902,9 @@ export class GameHost {
       revealedCorrectIndex: this.revealedCorrectIndex,
       mvpPlayerId: this.mvpPlayerId,
       suddenDeath: this.suddenDeath,
+      suddenDeathIds: this.suddenDeathIds,
+      answeredCount: this.answeredCount(),
+      answerableCount: this.activePlayers().length,
     };
   }
 

@@ -61,6 +61,14 @@ export interface AnswerResult {
   awarded: number;
   /** Time taken to answer in ms (null if no answer). */
   timeMs: number | null;
+  /**
+   * How `awarded` was built. Optional so a host running an older build stays
+   * compatible; shown to the player so the scoring rules stop being invisible.
+   */
+  base?: number;
+  speedBonus?: number;
+  streakBonus?: number;
+  doubled?: boolean;
 }
 
 export function toPublicPlayer(p: Player): PublicPlayer {

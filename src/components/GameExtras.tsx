@@ -175,7 +175,7 @@ export function TeamStandings({ standings }: { standings: TeamStanding[] }) {
 // Sudden-death banner (spec §16 — mort subite)
 // ---------------------------------------------------------------------------
 
-export function SuddenDeathBanner() {
+export function SuddenDeathBanner({ names }: { names?: string[] }) {
   const theme = useTheme();
   return (
     <MotiView
@@ -186,7 +186,55 @@ export function SuddenDeathBanner() {
       <Txt variant="label" style={{ color: '#FFFFFF' }}>
         ⚔️ MORT SUBITE — le premier qui trouve gagne !
       </Txt>
+      {names && names.length > 0 ? (
+        <Txt variant="caption" center style={{ color: '#FFFFFF' }}>
+          {names.join('  vs  ')}
+        </Txt>
+      ) : null}
     </MotiView>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Live answer progress
+// ---------------------------------------------------------------------------
+
+/**
+ * "3/5 ont répondu". Without it each player faces the question alone; this is
+ * where the collective tension of a party quiz comes from.
+ */
+export function AnswerProgress({
+  answered,
+  answerable,
+}: {
+  answered: number;
+  answerable: number;
+}) {
+  const theme = useTheme();
+  if (answerable <= 0) return null;
+  const missing = answerable - answered;
+  const label =
+    missing <= 0
+      ? 'Tout le monde a répondu'
+      : missing === 1
+        ? 'Plus qu’un joueur…'
+        : `${answered}/${answerable} ont répondu`;
+
+  return (
+    <View style={styles.progressRow}>
+      {Array.from({ length: Math.min(answerable, 12) }, (_, i) => (
+        <View
+          key={i}
+          style={[
+            styles.progressDot,
+            { backgroundColor: i < answered ? theme.colors.success : theme.colors.border },
+          ]}
+        />
+      ))}
+      <Txt variant="caption" tone={missing <= 0 ? 'success' : 'muted'}>
+        {label}
+      </Txt>
+    </View>
   );
 }
 
@@ -224,10 +272,13 @@ const styles = StyleSheet.create({
   },
   sudden: {
     alignItems: 'center',
+    gap: 2,
     paddingVertical: SPACING.sm,
     paddingHorizontal: SPACING.md,
     borderRadius: RADIUS.md,
   },
+  progressRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  progressDot: { width: 8, height: 8, borderRadius: 4 },
   teamRow: {
     flexDirection: 'row',
     alignItems: 'center',
