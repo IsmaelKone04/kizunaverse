@@ -34,6 +34,7 @@ export function JoinScreen() {
   const [scanning, setScanning] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [lanScanning, setLanScanning] = useState(false);
+  const [scanPercent, setScanPercent] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [permission, requestPermission] = useCameraPermissions();
 
@@ -61,7 +62,8 @@ export function JoinScreen() {
       // subnet — that covers hotspots with an unusual gateway too.
       if (allowFallback) {
         setLanScanning(true);
-        const found = await scanForHost().catch(() => null);
+        setScanPercent(0);
+        const found = await scanForHost(setScanPercent).catch(() => null);
         setLanScanning(false);
         if (found && (found.ip !== targetIp || found.port !== targetPort)) {
           await connect(found.ip, found.port, false);
@@ -107,9 +109,12 @@ export function JoinScreen() {
 
   const autoFind = async () => {
     setLanScanning(true);
+    setScanPercent(0);
     setError(null);
     try {
-      const found = await scanForHost();
+      // Up to twenty seconds of silence otherwise: `onProgress` existed but
+      // nothing was listening to it.
+      const found = await scanForHost(setScanPercent);
       if (found) {
         await connect(found.ip, found.port);
       } else {
@@ -197,7 +202,11 @@ export function JoinScreen() {
 
         <Button label="Scanner le QR Code" icon="qr-code" size="lg" full onPress={openScanner} />
         <Button
-          label={lanScanning ? 'Recherche du salon…' : 'Recherche automatique (LAN)'}
+          label={
+            lanScanning
+              ? `Recherche du salon… ${scanPercent}%`
+              : 'Recherche automatique (LAN)'
+          }
           icon="search"
           variant="secondary"
           full

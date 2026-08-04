@@ -24,6 +24,8 @@ export interface Player {
   connected: boolean;
   /** Epoch ms of last received message — used to detect drops. */
   lastSeen: number;
+  /** Secret handed to this player so a reconnection can prove who it is. */
+  resumeToken: string;
 }
 
 /** Player view safe to broadcast (no internal-only fields differ today, kept for clarity). */

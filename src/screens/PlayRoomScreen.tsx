@@ -37,7 +37,7 @@ import {
 import type { OptionState } from '@/components';
 import type { AnswerResult } from '@/types';
 import { fadeInUp } from '@/animations';
-import { useApplyTheme, useNow, useTheme } from '@/hooks';
+import { useApplyTheme, useTheme } from '@/hooks';
 import { themeForQuestion } from '@/themes';
 import { useClient, useProfile } from '@/store';
 import { computeAwards, computeTeamStandings } from '@/utils';
@@ -241,8 +241,6 @@ function QuestionFlow() {
     usePowerup,
     sendReaction,
   } = useClient();
-  useNow(150); // tick for the timer
-  const remaining = remainingMs();
   const me = players.find((p) => p.id === playerId);
 
   if (!question) return null;
@@ -283,7 +281,7 @@ function QuestionFlow() {
       {suddenDeath ? <SuddenDeathBanner names={duelNames} /> : null}
       {!isReveal ? (
         <>
-          <TimerBar remainingMs={remaining} totalMs={durationMs} />
+          <TimerBar remaining={remainingMs} totalMs={durationMs} />
           <AnswerProgress answered={answeredCount} answerable={answerableCount} />
         </>
       ) : null}

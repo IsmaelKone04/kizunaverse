@@ -1,14 +1,19 @@
 import { MotiView } from 'moti';
 import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { useTheme } from '@/hooks';
+import { useNow, useTheme } from '@/hooks';
 import { audioManager } from '@/services';
 import { clamp } from '@/utils';
 import { RADIUS } from '@/themes';
 import { Txt } from './Txt';
 
 interface TimerBarProps {
-  remainingMs: number;
+  /**
+   * Read afresh on every tick. Passing a function rather than a number is what
+   * keeps the clock inside this component: the whole question screen used to
+   * redraw seven times a second so that one bar could move.
+   */
+  remaining: () => number;
   totalMs: number;
 }
 
@@ -22,8 +27,10 @@ const URGENT_SECONDS = 5;
  * nothing at all to a player looking at their friends rather than the screen.
  * The last five seconds now also tick, pulse and grow.
  */
-export function TimerBar({ remainingMs, totalMs }: TimerBarProps) {
+export function TimerBar({ remaining, totalMs }: TimerBarProps) {
   const theme = useTheme();
+  useNow(150); // the only component in the screen that needs this cadence
+  const remainingMs = remaining();
   const frac = totalMs > 0 ? clamp(remainingMs / totalMs, 0, 1) : 0;
   const seconds = Math.ceil(remainingMs / 1000);
   const urgent = seconds > 0 && seconds <= URGENT_SECONDS;

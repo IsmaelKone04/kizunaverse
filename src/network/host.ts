@@ -261,10 +261,13 @@ export class GameHost {
 
     const name = msg.name.slice(0, 18).trim() || 'Joueur';
 
-    // Reconnection: rebind to an existing disconnected player with same name.
-    const existing = [...this.players.values()].find(
-      (p) => !p.connected && p.name.toLowerCase() === name.toLowerCase(),
-    );
+    // Reconnection. A token proves identity; matching on the pseudo is only a
+    // fallback for clients built before tokens existed, and is exactly what
+    // let two players called "Awa" inherit each other's score.
+    const disconnected = [...this.players.values()].filter((p) => !p.connected);
+    const existing = msg.resumeToken
+      ? disconnected.find((p) => p.resumeToken === msg.resumeToken)
+      : disconnected.find((p) => p.name.toLowerCase() === name.toLowerCase());
 
     let player: Player;
     if (existing) {
@@ -312,6 +315,7 @@ export class GameHost {
         ping: 0,
         connected: true,
         lastSeen: Date.now(),
+        resumeToken: uid('rt'),
       };
       this.players.set(player.id, player);
     }
@@ -323,6 +327,7 @@ export class GameHost {
       type: 'welcome',
       playerId: player.id,
       snapshot: this.buildSnapshot(),
+      resumeToken: player.resumeToken,
     });
     this.broadcastPlayers();
     this.emitSnapshot();

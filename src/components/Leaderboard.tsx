@@ -1,5 +1,6 @@
 import { MotiView } from 'moti';
 import { StyleSheet, View } from 'react-native';
+import { LinearTransition } from 'react-native-reanimated';
 import { useTheme } from '@/hooks';
 import { fadeInUp, staggerDelay } from '@/animations';
 import type { LeaderboardEntry } from '@/types';
@@ -24,7 +25,14 @@ export function Leaderboard({ entries, currentPlayerId, detailed }: LeaderboardP
       {entries.map((e, i) => {
         const isMe = e.playerId === currentPlayerId;
         return (
-          <MotiView key={e.playerId} {...fadeInUp} transition={{ ...fadeInUp.transition, ...staggerDelay(i) }}>
+          // `layout` is what makes a player visibly overtake another. Without
+          // it a rank change was an instant swap, so nobody saw it happen.
+          <MotiView
+            key={e.playerId}
+            layout={LinearTransition.duration(420)}
+            {...fadeInUp}
+            transition={{ ...fadeInUp.transition, ...staggerDelay(i) }}
+          >
             <View
               style={[
                 styles.row,

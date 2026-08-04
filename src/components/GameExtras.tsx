@@ -62,7 +62,8 @@ function hashX(id: string): number {
 
 /** Floating emoji reactions that rise and fade (last ~4s). */
 export function ReactionsOverlay({ reactions }: { reactions: LiveReaction[] }) {
-  const now = useNow(400);
+  // The clock ran for the whole match even with nothing on screen.
+  const now = useNow(400, reactions.length > 0);
   const recent = reactions.filter((r) => now - r.ts < 4000);
   return (
     <View pointerEvents="none" style={styles.reactionsOverlay}>

@@ -41,6 +41,8 @@ export class GameClient {
   private status: ConnectionStatus = 'idle';
 
   private intentionalClose = false;
+  /** Identity proof for reconnection, handed out by the host in `welcome`. */
+  private resumeToken: string | null = null;
   private reconnectAttempts = 0;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
   private idleTimer: ReturnType<typeof setInterval> | null = null;
@@ -141,6 +143,9 @@ export class GameClient {
             avatar: params.avatar,
             version: PROTOCOL_VERSION,
             asSpectator: params.asSpectator,
+            // Empty on a first connection; set from `welcome` afterwards, so a
+            // reconnection is matched on identity and not on the pseudo.
+            resumeToken: this.resumeToken ?? undefined,
           });
         };
 
@@ -190,6 +195,7 @@ export class GameClient {
     // Clock-skew correction from any message carrying serverNow.
     if (payload.type === 'welcome') {
       this.playerId = payload.playerId;
+      if (payload.resumeToken) this.resumeToken = payload.resumeToken;
       this.clockOffset = payload.snapshot.serverNow - Date.now();
       this.reconnectAttempts = 0;
       this.setStatus('connected');

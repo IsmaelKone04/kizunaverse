@@ -7,7 +7,20 @@ export const PROTOCOL_VERSION = 1;
 
 /** Messages sent by a player (client) to the host (server). */
 export type ClientMessage =
-  | { type: 'join'; name: string; avatar: string; version: number; asSpectator?: boolean }
+  | {
+      type: 'join';
+      name: string;
+      avatar: string;
+      version: number;
+      asSpectator?: boolean;
+      /**
+       * Handed out by the host in `welcome`. Resent on reconnection so the
+       * player is matched on identity rather than on their pseudo — two people
+       * called "Awa" used to be able to inherit each other's score. Optional,
+       * so a client built before this still connects.
+       */
+      resumeToken?: string;
+    }
   | { type: 'answer'; questionId: string; optionIndex: number }
   | { type: 'ready'; ready: boolean }
   | { type: 'chat'; text: string }
@@ -22,7 +35,7 @@ export type PowerupKind = 'fifty' | 'double' | 'freeze';
 
 /** Messages sent by the host (server) to players (clients). */
 export type ServerMessage =
-  | { type: 'welcome'; playerId: string; snapshot: GameSnapshot }
+  | { type: 'welcome'; playerId: string; snapshot: GameSnapshot; resumeToken?: string }
   | { type: 'snapshot'; snapshot: GameSnapshot }
   | { type: 'players'; players: PublicPlayer[] }
   | { type: 'countdown'; seconds: number; startsAt: number; vs?: [string, string] }

@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { MotiView } from 'moti';
 import { StyleSheet, View } from 'react-native';
+import { LinearTransition } from 'react-native-reanimated';
 import { useTheme } from '@/hooks';
 import { fadeInUp, staggerDelay } from '@/animations';
 import { teamDef } from '@/constants';
@@ -24,7 +25,11 @@ interface PlayerRowProps {
 export function PlayerRow({ player, index, highlight, showScore, onKick }: PlayerRowProps) {
   const theme = useTheme();
   return (
-    <MotiView {...fadeInUp} transition={{ ...fadeInUp.transition, ...staggerDelay(index) }}>
+    <MotiView
+      layout={LinearTransition.duration(320)}
+      {...fadeInUp}
+      transition={{ ...fadeInUp.transition, ...staggerDelay(index) }}
+    >
       <Card
         padded={false}
         glow={highlight}

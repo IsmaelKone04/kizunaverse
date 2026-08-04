@@ -27,7 +27,7 @@ import {
   VsOverlay,
 } from '@/components';
 import { computeTeamStandings, shortName } from '@/utils';
-import { useApplyTheme, useNow, useTheme } from '@/hooks';
+import { useApplyTheme, useTheme } from '@/hooks';
 import { MIN_PLAYERS_TO_START } from '@/constants';
 import { themeForQuestion } from '@/themes';
 import { useHost } from '@/store';
@@ -247,14 +247,14 @@ function McGameView({
 }) {
   const theme = useTheme();
   const { snapshot, reactions, lastReveal, autoMc } = useHost();
-  const now = useNow(150);
   if (!snapshot || !fullQuestion) return null;
 
   const isReveal = snapshot.phase === 'reveal' || snapshot.phase === 'scoreboard';
   const isGage = snapshot.phase === 'gage';
   const sudden = snapshot.suddenDeath;
   const totalMs = DIFFICULTY_CONFIG[fullQuestion.difficulty].durationSec * 1000;
-  const remaining = snapshot.deadline ? Math.max(0, snapshot.deadline - now) : 0;
+  const deadline = snapshot.deadline;
+  const remaining = () => (deadline ? Math.max(0, deadline - Date.now()) : 0);
   const targetName =
     snapshot.players.find((p) => p.id === gage?.targetPlayerId)?.name ?? 'Joueur';
 
@@ -280,7 +280,7 @@ function McGameView({
       {sudden ? <SuddenDeathBanner names={duelNames} /> : null}
       {snapshot.phase === 'question' ? (
         <>
-          <TimerBar remainingMs={remaining} totalMs={totalMs} />
+          <TimerBar remaining={remaining} totalMs={totalMs} />
           <AnswerProgress
             answered={snapshot.answeredCount ?? 0}
             answerable={snapshot.answerableCount ?? 0}
