@@ -36,3 +36,9 @@ yarn-error.*
 
 # Notes de travail internes (chemins locaux, ne pas publier)
 memory.md
+
+# Sources audio brutes : openings entiers deposes a la main, trop lourds pour le
+# depot et sous droits. Seuls les extraits generes dans src/assets/sounds/openings/
+# sont versionnes et embarques.
+assets-sources/openings/*
+!assets-sources/openings/README.md
