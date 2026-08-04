@@ -8,7 +8,7 @@ import { SPACING } from '@/themes';
 
 export function ProfileScreen() {
   useApplyTheme('default');
-  const { stats, history, reset } = useProfile();
+  const { stats, history, awards, reset } = useProfile();
 
   const winRate =
     stats.gamesPlayed > 0 ? Math.round((stats.gamesWon / stats.gamesPlayed) * 100) : 0;
@@ -29,6 +29,27 @@ export function ProfileScreen() {
           <StatTile icon="speedometer" label="Précision" value={`${accuracy}%`} />
           <StatTile icon="flame" label="Meilleure série" value={stats.bestStreak} />
         </View>
+
+        {/* The badges existed for the length of one end screen and were then
+            discarded. They are now kept, counted, and shown here. */}
+        {awards.length > 0 ? (
+          <>
+            <Txt variant="subtitle">Mes badges</Txt>
+            <Card alt style={styles.awards}>
+              {awards.map((a) => (
+                <View key={a.id} style={styles.award}>
+                  <Txt style={{ fontSize: 26 }}>{a.emoji}</Txt>
+                  <Txt variant="caption" center>
+                    {a.label}
+                  </Txt>
+                  <Txt variant="caption" tone="muted">
+                    ×{a.count}
+                  </Txt>
+                </View>
+              ))}
+            </Card>
+          </>
+        ) : null}
 
         <Txt variant="subtitle">Historique récent</Txt>
         {history.length === 0 ? (
@@ -67,4 +88,6 @@ const styles = StyleSheet.create({
   content: { paddingBottom: SPACING.xxl, gap: SPACING.md },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.sm },
   historyRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
+  awards: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.lg, justifyContent: 'center' },
+  award: { alignItems: 'center', gap: 2, minWidth: 72 },
 });

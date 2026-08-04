@@ -11,7 +11,7 @@ import {
   Txt,
 } from '@/components';
 import { useApplyTheme, useTheme } from '@/hooks';
-import { categoryCounts } from '@/data/questions';
+import { availableFor, categoryCounts } from '@/data/questions';
 import { themeForCategory } from '@/themes';
 import { useHost } from '@/store';
 import {
@@ -45,6 +45,7 @@ export function HostSetupScreen() {
 
   useApplyTheme(themeForCategory(config.category).key);
   const counts = categoryCounts();
+  const available = availableFor(config.category, new Set(seenQuestionIds));
 
   const onStart = async () => {
     setStarting(true);
@@ -106,6 +107,15 @@ export function HostSetupScreen() {
             value={String(config.questionCount)}
             onChange={(v) => setConfig({ questionCount: Number(v) })}
           />
+          {/* 76 questions in "extrême" across four categories: a 20-question
+              match on one category nearly drains the pool. Say so before the
+              round starts rather than repeating questions during it. */}
+          {available < config.questionCount ? (
+            <Txt variant="caption" tone="warning">
+              Seulement {available} question(s) encore inédite(s) dans cette catégorie.
+              Certaines déjà posées reviendront, ou choisissez une manche plus courte.
+            </Txt>
+          ) : null}
         </Card>
 
         <Card style={styles.section}>

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { STORAGE_KEYS, storage } from '@/services';
 import type { Difficulty, QuestionCategory } from '@/types';
+import type { Award } from '@/utils';
 
 export interface CareerStats {
   gamesPlayed: number;
@@ -22,12 +23,29 @@ export interface GameHistoryEntry {
   won: boolean;
 }
 
+/** A badge earned at least once, with how many times and when it last was. */
+export interface EarnedAward {
+  id: string;
+  emoji: string;
+  label: string;
+  count: number;
+  lastAt: number;
+}
+
 interface ProfileState {
   stats: CareerStats;
   history: GameHistoryEntry[];
+  /** `computeAwards` built badges for the end screen and then threw them away. */
+  awards: EarnedAward[];
   hydrated: boolean;
   hydrate: () => Promise<void>;
-  recordGame: (entry: Omit<GameHistoryEntry, 'id' | 'date'>, correct: number, answered: number, streak: number) => void;
+  recordGame: (
+    entry: Omit<GameHistoryEntry, 'id' | 'date'>,
+    correct: number,
+    answered: number,
+    streak: number,
+    awards?: Award[],
+  ) => void;
   reset: () => void;
 }
 
@@ -43,15 +61,17 @@ const EMPTY_STATS: CareerStats = {
 export const useProfile = create<ProfileState>()((set, get) => ({
   stats: EMPTY_STATS,
   history: [],
+  awards: [],
   hydrated: false,
 
   hydrate: async () => {
     const stats = await storage.get<CareerStats>(STORAGE_KEYS.profile, EMPTY_STATS);
     const history = await storage.get<GameHistoryEntry[]>(STORAGE_KEYS.history, []);
-    set({ stats, history, hydrated: true });
+    const awards = await storage.get<EarnedAward[]>(STORAGE_KEYS.awards, []);
+    set({ stats, history, awards, hydrated: true });
   },
 
-  recordGame: (entry, correct, answered, streak) => {
+  recordGame: (entry, correct, answered, streak, earned = []) => {
     const prev = get();
     const stats: CareerStats = {
       gamesPlayed: prev.stats.gamesPlayed + 1,
@@ -67,14 +87,32 @@ export const useProfile = create<ProfileState>()((set, get) => ({
       date: Date.now(),
     };
     const history = [historyEntry, ...prev.history].slice(0, 50);
-    set({ stats, history });
+
+    // Same badge twice bumps its counter rather than adding a duplicate row.
+    const byId = new Map(prev.awards.map((a) => [a.id, a]));
+    for (const a of earned) {
+      const found = byId.get(a.id);
+      byId.set(a.id, {
+        id: a.id,
+        emoji: a.emoji,
+        // The streak badge carries its length in the label; keep the best one.
+        label: found && found.count > 0 && a.id === 'onfire' ? found.label : a.label,
+        count: (found?.count ?? 0) + 1,
+        lastAt: Date.now(),
+      });
+    }
+    const awards = [...byId.values()].sort((a, b) => b.count - a.count);
+
+    set({ stats, history, awards });
     void storage.set(STORAGE_KEYS.profile, stats);
     void storage.set(STORAGE_KEYS.history, history);
+    void storage.set(STORAGE_KEYS.awards, awards);
   },
 
   reset: () => {
-    set({ stats: EMPTY_STATS, history: [] });
+    set({ stats: EMPTY_STATS, history: [], awards: [] });
     void storage.remove(STORAGE_KEYS.profile);
     void storage.remove(STORAGE_KEYS.history);
+    void storage.remove(STORAGE_KEYS.awards);
   },
 }));

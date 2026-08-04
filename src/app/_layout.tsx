@@ -4,13 +4,14 @@ import { Stack } from 'expo-router';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useReduceMotion } from '@/hooks';
-import { useCustomQuestions, useHost, useProfile, useSettings } from '@/store';
+import { useCustomQuestions, useHost, useProfile, useReports, useSettings } from '@/store';
 
 export default function RootLayout() {
   const hydrateSettings = useSettings((s) => s.hydrate);
   const hydrateProfile = useProfile((s) => s.hydrate);
   const hydrateQuestions = useCustomQuestions((s) => s.hydrate);
   const hydrateSeen = useHost((s) => s.hydrateSeen);
+  const hydrateReports = useReports((s) => s.hydrate);
   // Read once here so the mirror in `@/animations` is set for the whole app.
   useReduceMotion();
 
@@ -19,7 +20,8 @@ export default function RootLayout() {
     void hydrateProfile();
     void hydrateQuestions();
     void hydrateSeen();
-  }, [hydrateSettings, hydrateProfile, hydrateQuestions, hydrateSeen]);
+    void hydrateReports();
+  }, [hydrateSettings, hydrateProfile, hydrateQuestions, hydrateSeen, hydrateReports]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

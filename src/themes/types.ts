@@ -48,7 +48,9 @@ export const RADIUS = {
 } as const;
 
 export const FONT_SIZE = {
-  xs: 12,
+  // 12 px was carrying real information — "Réponse envoyée", warnings, the
+  // ping. At arm's length in a noisy room that is not readable.
+  xs: 13,
   sm: 14,
   md: 16,
   lg: 20,

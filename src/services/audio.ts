@@ -9,6 +9,7 @@ import { SOUND_ASSETS, type SoundKey } from '@/assets/sounds';
 class AudioManager {
   private sounds = new Map<SoundKey, Audio.Sound>();
   private enabled = true;
+  private volume = 0.9;
   private loaded = false;
   private loading: Promise<void> | null = null;
 
@@ -29,7 +30,7 @@ class AudioManager {
         entries.map(async ([key, mod]) => {
           if (mod == null) return;
           try {
-            const { sound } = await Audio.Sound.createAsync(mod, { volume: 0.9 });
+            const { sound } = await Audio.Sound.createAsync(mod, { volume: this.volume });
             this.sounds.set(key, sound);
           } catch {
             // skip unloadable asset
@@ -43,6 +44,17 @@ class AudioManager {
 
   setEnabled(enabled: boolean): void {
     this.enabled = enabled;
+  }
+
+  /**
+   * Volume was pinned at 0.9 with only an on/off switch — unusable both in a
+   * quiet flat and in a loud room.
+   */
+  setVolume(volume: number): void {
+    this.volume = Math.max(0, Math.min(1, volume));
+    for (const sound of this.sounds.values()) {
+      void sound.setVolumeAsync(this.volume).catch(() => undefined);
+    }
   }
 
   async play(key: SoundKey): Promise<void> {

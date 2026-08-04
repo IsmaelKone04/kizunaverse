@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { MotiView } from 'moti';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, Alert, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -461,7 +461,12 @@ function FinishedView({ onQuit }: { onQuit: () => void }) {
   const me = leaderboard.find((e) => e.playerId === playerId);
   const mePlayer = players.find((p) => p.id === playerId);
   const mvp = leaderboard.find((e) => e.playerId === mvpPlayerId);
-  const awards = me ? computeAwards(me, questionTotal) : [];
+  // Memoised so the record-once effect below does not see a new array every
+  // render — it is guarded by a ref, but the dependency churn is noise.
+  const awards = useMemo(
+    () => (me ? computeAwards(me, questionTotal) : []),
+    [me, questionTotal],
+  );
   const teamStandings = config?.teamMode ? computeTeamStandings(leaderboard) : [];
 
   useEffect(() => {
@@ -479,8 +484,9 @@ function FinishedView({ onQuit }: { onQuit: () => void }) {
       me.correct,
       questionTotal,
       me.bestStreak,
+      awards,
     );
-  }, [me, config, leaderboard.length, questionTotal, recordGame]);
+  }, [me, config, leaderboard.length, questionTotal, recordGame, awards]);
 
   return (
     <View style={{ flex: 1 }}>

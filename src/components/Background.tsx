@@ -45,13 +45,16 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   content: { flex: 1 },
   padded: { paddingHorizontal: SPACING.lg },
+  // Anchored to the bottom-right corner rather than the top-right: at 220 px
+  // it used to sit right behind the headings, and on the lighter themes it
+  // showed through them.
   motifWrap: {
     position: 'absolute',
-    right: -30,
-    top: 40,
+    right: -60,
+    bottom: -40,
   },
   motif: {
     fontSize: 220,
-    opacity: 0.05,
+    opacity: 0.04,
   },
 });

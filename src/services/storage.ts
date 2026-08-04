@@ -38,4 +38,8 @@ export const STORAGE_KEYS = {
   customQuestions: 'customQuestions',
   /** Ids of questions already asked while hosting, to avoid repeating them. */
   seenQuestions: 'seenQuestions',
+  /** Badges earned across matches, shown in the profile. */
+  awards: 'awards',
+  /** Questions the MC flagged as wrong or contested during a party. */
+  reports: 'reports',
 } as const;

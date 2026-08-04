@@ -13,7 +13,7 @@ import {
   Txt,
 } from '@/components';
 import { useApplyTheme, useTheme } from '@/hooks';
-import { useCustomQuestions } from '@/store';
+import { useCustomQuestions, useReports } from '@/store';
 import {
   CATEGORY_LABELS,
   DIFFICULTY_CONFIG,
@@ -26,6 +26,14 @@ import { SPACING } from '@/themes';
 const CATEGORY_OPTIONS = (['manga', 'childhood', 'movies', 'openings'] as QuestionCategory[]).map(
   (value) => ({ value, label: CATEGORY_LABELS[value] }),
 );
+const FILTER_OPTIONS = [
+  { value: 'all', label: 'Toutes' },
+  ...(['manga', 'childhood', 'movies', 'openings'] as QuestionCategory[]).map((value) => ({
+    value: value as string,
+    label: CATEGORY_LABELS[value],
+  })),
+];
+
 const DIFFICULTY_OPTIONS = (Object.keys(DIFFICULTY_LABELS) as Difficulty[]).map((value) => ({
   value,
   label: DIFFICULTY_LABELS[value],
@@ -38,6 +46,25 @@ export function EditorScreen() {
   useApplyTheme('default');
   const theme = useTheme();
   const { questions, add, update, remove, exportJson, importJson } = useCustomQuestions();
+
+  const {
+    reports,
+    clear: clearReports,
+    exportText: exportReports,
+  } = useReports();
+
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState<QuestionCategory | 'all'>('all');
+
+  const needle = search.trim().toLowerCase();
+  const visible = questions.filter((q) => {
+    if (filter !== 'all' && q.category !== filter) return false;
+    if (!needle) return true;
+    return (
+      q.prompt.toLowerCase().includes(needle) ||
+      q.options.some((o) => o.toLowerCase().includes(needle))
+    );
+  });
 
   const [importing, setImporting] = useState(false);
   const [importText, setImportText] = useState('');
@@ -258,15 +285,73 @@ export function EditorScreen() {
           ) : null}
         </Card>
 
-        <Txt variant="subtitle">Mes questions</Txt>
-        {questions.length === 0 ? (
+        {/* Filed from the MC screen during a party; reviewed here, calmly. */}
+        {reports.length > 0 ? (
+          <Card style={styles.section}>
+            <Txt variant="label" tone="warning">
+              QUESTIONS SIGNALÉES ({reports.length})
+            </Txt>
+            {reports.slice(0, 5).map((r) => (
+              <Txt key={r.questionId} variant="caption" tone="muted" numberOfLines={2}>
+                • {r.prompt} → {r.answer}
+              </Txt>
+            ))}
+            <View style={styles.formButtons}>
+              <Button
+                label="Exporter la liste"
+                icon="share-outline"
+                variant="secondary"
+                size="sm"
+                onPress={() =>
+                  void Share.share({ message: exportReports() }).catch(() => undefined)
+                }
+                style={styles.flex}
+              />
+              <Button
+                label="Vider"
+                icon="trash-outline"
+                variant="ghost"
+                size="sm"
+                onPress={clearReports}
+                style={styles.flex}
+              />
+            </View>
+          </Card>
+        ) : null}
+
+        <Txt variant="subtitle">Mes questions ({questions.length})</Txt>
+
+        {/* Past a couple of dozen, an unfiltered list is unusable. */}
+        {questions.length > 5 ? (
+          <Card style={styles.section}>
+            <Field
+              label="RECHERCHER"
+              value={search}
+              onChangeText={setSearch}
+              placeholder="Mot de l’énoncé ou d’une réponse"
+              autoCapitalize="none"
+            />
+            <Segmented
+              wrap
+              options={FILTER_OPTIONS}
+              value={filter}
+              onChange={(v) => setFilter(v as QuestionCategory | 'all')}
+            />
+          </Card>
+        ) : null}
+
+        {visible.length === 0 ? (
           <EmptyState
             icon="create-outline"
-            title="Aucune question personnalisée"
-            hint="Remplissez le formulaire ci-dessus : vos questions rejoignent le pool de jeu quand vous hébergez."
+            title={questions.length === 0 ? 'Aucune question personnalisée' : 'Aucun résultat'}
+            hint={
+              questions.length === 0
+                ? 'Remplissez le formulaire ci-dessus : vos questions rejoignent le pool de jeu quand vous hébergez.'
+                : 'Aucune de vos questions ne correspond à cette recherche.'
+            }
           />
         ) : (
-          questions.map((q) => (
+          visible.map((q) => (
             <Card key={q.id} alt style={styles.qRow}>
               <View style={{ flex: 1, gap: 4 }}>
                 <Txt variant="body" weight="700" numberOfLines={2}>

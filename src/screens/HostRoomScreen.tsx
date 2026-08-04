@@ -30,7 +30,7 @@ import { computeTeamStandings, shortName } from '@/utils';
 import { useApplyTheme, useTheme } from '@/hooks';
 import { MIN_PLAYERS_TO_START } from '@/constants';
 import { themeForQuestion } from '@/themes';
-import { useHost } from '@/store';
+import { useHost, useReports } from '@/store';
 import type { Question } from '@/types';
 import { DIFFICULTY_CONFIG } from '@/types';
 import { SPACING } from '@/themes';
@@ -248,7 +248,10 @@ function McGameView({
 }) {
   const theme = useTheme();
   const { snapshot, reactions, lastReveal, autoMc } = useHost();
+  const { reports, report } = useReports();
   if (!snapshot || !fullQuestion) return null;
+
+  const reported = reports.some((r) => r.questionId === fullQuestion.id);
 
   const isReveal = snapshot.phase === 'reveal' || snapshot.phase === 'scoreboard';
   const isGage = snapshot.phase === 'gage';
@@ -303,9 +306,18 @@ function McGameView({
 
         <View style={styles.answerHint}>
           <Ionicons name="eye" size={16} color={theme.colors.warning} />
-          <Txt variant="caption" tone="warning">
+          <Txt variant="caption" tone="warning" style={styles.flex}>
             Vue MC — la bonne réponse est mise en évidence
           </Txt>
+          {/* A contested answer is inevitable in a party. One tap files it. */}
+          <Button
+            label={reported ? 'Signalée ✓' : 'Signaler'}
+            icon="alert-circle-outline"
+            variant="ghost"
+            size="sm"
+            disabled={reported}
+            onPress={() => report(fullQuestion)}
+          />
         </View>
 
         <View style={styles.options}>

@@ -5,7 +5,6 @@ import { CATEGORY_LABELS, DIFFICULTY_CONFIG, DIFFICULTY_LABELS } from '@/types';
 import type { PublicQuestion } from '@/types';
 import { SPACING } from '@/themes';
 import { Card } from './Card';
-import { Chip } from './Badges';
 import { Txt } from './Txt';
 
 interface QuestionViewProps {
@@ -31,14 +30,21 @@ export function QuestionView({ question, index, total, compact }: QuestionViewPr
   return (
     <MotiView {...fadeInUp} style={compact ? styles.shrink : undefined}>
       <Card glow style={compact ? styles.cardCompact : styles.card}>
+        {/* Three chips of identical weight, when only one of them — where we
+            are in the match — is actually consulted mid-round. */}
         <View style={styles.meta}>
-          <Chip label={CATEGORY_LABELS[question.category]} />
-          <Chip
-            label={DIFFICULTY_LABELS[question.difficulty]}
-            active
-            color={DIFFICULTY_CONFIG[question.difficulty].color}
+          <Txt variant="label" tone="primary">
+            Q{index + 1}/{total}
+          </Txt>
+          <View
+            style={[
+              styles.difficultyDot,
+              { backgroundColor: DIFFICULTY_CONFIG[question.difficulty].color },
+            ]}
           />
-          <Chip label={`Q${index + 1}/${total}`} />
+          <Txt variant="caption" tone="muted" numberOfLines={1} style={styles.metaText}>
+            {DIFFICULTY_LABELS[question.difficulty]} · {CATEGORY_LABELS[question.category]}
+          </Txt>
         </View>
         {question.audio ? (
           <Txt variant="caption" tone="accent">
@@ -63,5 +69,7 @@ const styles = StyleSheet.create({
   // React Native defaults flexShrink to 0, so the card has to be told it may
   // give way when the screen is short.
   shrink: { flexShrink: 1 },
-  meta: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.sm },
+  meta: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  metaText: { flex: 1 },
+  difficultyDot: { width: 8, height: 8, borderRadius: 4 },
 });

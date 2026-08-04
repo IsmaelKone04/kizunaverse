@@ -14,6 +14,8 @@ interface PersistedSettings {
   playerName: string;
   avatar: string;
   soundEnabled: boolean;
+  /** 0..1. Three steps in the UI; stored as the value the mixer applies. */
+  volume: number;
   hapticsEnabled: boolean;
   /** False until the player has been through the first-launch screens. */
   onboarded: boolean;
@@ -26,6 +28,7 @@ interface SettingsState extends PersistedSettings {
   setName: (name: string) => void;
   setAvatar: (avatar: string) => void;
   setSoundEnabled: (enabled: boolean) => void;
+  setVolume: (volume: number) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setOnboarded: (done: boolean) => void;
   rememberSession: (session: Omit<LastSession, 'at'>) => void;
@@ -35,17 +38,19 @@ const DEFAULTS: PersistedSettings = {
   playerName: '',
   avatar: DEFAULT_AVATAR,
   soundEnabled: true,
+  volume: 0.9,
   hapticsEnabled: true,
   onboarded: false,
   lastSession: null,
 };
 
 function persist(get: () => SettingsState): void {
-  const { playerName, avatar, soundEnabled, hapticsEnabled, onboarded, lastSession } = get();
+  const { playerName, avatar, soundEnabled, volume, hapticsEnabled, onboarded, lastSession } = get();
   void storage.set<PersistedSettings>(STORAGE_KEYS.settings, {
     playerName,
     avatar,
     soundEnabled,
+    volume,
     hapticsEnabled,
     onboarded,
     lastSession,
@@ -62,10 +67,15 @@ export const useSettings = create<SettingsState>()((set, get) => ({
       ...DEFAULTS,
       avatar: get().avatar,
     });
-    audioManager.setEnabled(saved.soundEnabled);
-    haptics.setEnabled(saved.hapticsEnabled);
+    // Merge over the defaults: a settings blob written by an earlier build has
+    // no `volume`, `onboarded` or `lastSession` key at all.
+    const merged: PersistedSettings = { ...DEFAULTS, ...saved };
+    if (!merged.avatar) merged.avatar = get().avatar;
+    audioManager.setEnabled(merged.soundEnabled);
+    audioManager.setVolume(merged.volume);
+    haptics.setEnabled(merged.hapticsEnabled);
     void audioManager.init();
-    set({ ...saved, hydrated: true });
+    set({ ...merged, hydrated: true });
   },
 
   setName: (name) => {
@@ -79,6 +89,11 @@ export const useSettings = create<SettingsState>()((set, get) => ({
   setSoundEnabled: (enabled) => {
     audioManager.setEnabled(enabled);
     set({ soundEnabled: enabled });
+    persist(get);
+  },
+  setVolume: (volume) => {
+    audioManager.setVolume(volume);
+    set({ volume });
     persist(get);
   },
   setHapticsEnabled: (enabled) => {

@@ -1,10 +1,16 @@
 import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Avatar, Button, Card, Field, Header, Screen, Txt } from '@/components';
+import { Avatar, Button, Card, Field, Header, Screen, Segmented, Txt } from '@/components';
 import { useApplyTheme, useTheme } from '@/hooks';
 import { AVATARS, APP_NAME, APP_VERSION } from '@/constants';
 import { useCustomQuestions, useSettings } from '@/store';
 import { SPACING } from '@/themes';
+
+const VOLUME_OPTIONS = [
+  { value: '0.4', label: 'Bas' },
+  { value: '0.9', label: 'Moyen' },
+  { value: '1', label: 'Fort' },
+];
 
 export function SettingsScreen() {
   useApplyTheme('default');
@@ -15,10 +21,12 @@ export function SettingsScreen() {
     playerName,
     avatar,
     soundEnabled,
+    volume,
     hapticsEnabled,
     setName,
     setAvatar,
     setSoundEnabled,
+    setVolume,
     setHapticsEnabled,
   } = useSettings();
 
@@ -54,6 +62,15 @@ export function SettingsScreen() {
               trackColor={{ true: theme.colors.primary }}
             />
           </Row>
+          {/* Three steps rather than a slider: no slider ships with React
+              Native, and a party game does not need finer than this. */}
+          {soundEnabled ? (
+            <Segmented
+              options={VOLUME_OPTIONS}
+              value={String(volume)}
+              onChange={(v) => setVolume(Number(v))}
+            />
+          ) : null}
           <Row label="Vibrations (haptique)">
             <Switch
               value={hapticsEnabled}
