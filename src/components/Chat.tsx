@@ -5,6 +5,7 @@ import type { ChatMessage } from '@/store';
 import { shortName } from '@/utils';
 import { RADIUS, SPACING } from '@/themes';
 import { IconButton } from './Button';
+import { EmptyState } from './EmptyState';
 import { Txt } from './Txt';
 import { Field } from './Field';
 
@@ -41,9 +42,7 @@ export function ChatPanel({ messages, onSend, meId }: ChatPanelProps) {
         contentContainerStyle={styles.logContent}
       >
         {messages.length === 0 ? (
-          <Txt variant="caption" tone="muted" center>
-            Aucun message. Lancez la discussion !
-          </Txt>
+          <EmptyState compact icon="chatbubbles-outline" title="Lancez la discussion !" />
         ) : (
           messages.map((m) => (
             <Txt key={m.id} variant="caption">

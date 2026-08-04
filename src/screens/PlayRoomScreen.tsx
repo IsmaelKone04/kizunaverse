@@ -16,11 +16,14 @@ import {
   CountdownOverlay,
   GageBanner,
   Leaderboard,
+  MatchSummary,
   PlayerList,
   PowerupBar,
   QuestionView,
   ReactionBar,
   ReactionsOverlay,
+  ReadyCount,
+  ReconnectNotice,
   Screen,
   SuddenDeathBanner,
   TeamStandings,
@@ -34,6 +37,7 @@ import { useApplyTheme, useNow, useTheme } from '@/hooks';
 import { themeForQuestion } from '@/themes';
 import { useClient, useProfile } from '@/store';
 import { computeAwards, computeTeamStandings } from '@/utils';
+import type { TeamStanding } from '@/utils';
 import { SPACING } from '@/themes';
 
 export function PlayRoomScreen() {
@@ -54,6 +58,14 @@ export function PlayRoomScreen() {
   useApplyTheme(themeForQuestion(question).key);
 
   const me = players.find((p) => p.id === playerId);
+
+  // Team mode used to vanish the moment the match started: the coloured dot
+  // only ever showed in the lobby list. Carry it — and the live team total —
+  // in the top bar, where the player already looks for their own score.
+  const myTeam =
+    me && me.team > 0
+      ? computeTeamStandings(state.leaderboard).find((t) => t.id === me.team)
+      : undefined;
 
   const goHome = useCallback(() => {
     leave();
@@ -113,9 +125,12 @@ export function PlayRoomScreen() {
         <View style={styles.identity}>
           {me ? <Avatar id={me.avatar} size={36} ring /> : null}
           <View>
-            <Txt variant="caption" tone="muted">
-              {sessionCode}
-            </Txt>
+            <View style={styles.identityMeta}>
+              <Txt variant="caption" tone="muted">
+                {sessionCode}
+              </Txt>
+              {myTeam ? <TeamTag team={myTeam} /> : null}
+            </View>
             <Txt variant="subtitle" style={{ fontSize: 15 }}>
               {me?.score ?? 0} pts {me && me.streak > 1 ? `· série x${me.streak}` : ''}
             </Txt>
@@ -123,6 +138,8 @@ export function PlayRoomScreen() {
         </View>
         <ConnectionPill status={status} />
       </View>
+
+      <ReconnectNotice status={status} score={me?.score ?? 0} />
 
       {phase === 'lobby' ? (
         <LobbyView meSpectator={me?.isSpectator} />
@@ -156,7 +173,7 @@ export function PlayRoomScreen() {
 }
 
 function LobbyView({ meSpectator }: { meSpectator?: boolean }) {
-  const { players, playerId, chat, sendChat, setReady } = useClient();
+  const { players, playerId, chat, config, sendChat, setReady } = useClient();
   const me = players.find((p) => p.id === playerId);
   return (
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -168,6 +185,8 @@ function LobbyView({ meSpectator }: { meSpectator?: boolean }) {
             ? 'Vous observez cette partie en spectateur.'
             : 'L’hôte (MC) démarrera bientôt la partie.'}
         </Txt>
+        {config ? <MatchSummary config={config} /> : null}
+        <ReadyCount players={players} />
       </Card>
 
       {!meSpectator ? (
@@ -189,6 +208,7 @@ function LobbyView({ meSpectator }: { meSpectator?: boolean }) {
         </Txt>
         <ChatPanel messages={chat} onSend={sendChat} meId={playerId} />
       </Card>
+
     </ScrollView>
   );
 }
@@ -427,11 +447,13 @@ function GageView() {
 }
 
 function FinishedView({ onQuit }: { onQuit: () => void }) {
-  const { leaderboard, playerId, mvpPlayerId, config, questionTotal } = useClient();
+  const { leaderboard, playerId, mvpPlayerId, config, questionTotal, players, setReady } =
+    useClient();
   const recordGame = useProfile((s) => s.recordGame);
   const recorded = useRef(false);
 
   const me = leaderboard.find((e) => e.playerId === playerId);
+  const mePlayer = players.find((p) => p.id === playerId);
   const mvp = leaderboard.find((e) => e.playerId === mvpPlayerId);
   const awards = me ? computeAwards(me, questionTotal) : [];
   const teamStandings = config?.teamMode ? computeTeamStandings(leaderboard) : [];
@@ -484,11 +506,37 @@ function FinishedView({ onQuit }: { onQuit: () => void }) {
 
         <Leaderboard entries={leaderboard} currentPlayerId={playerId} detailed />
 
-        <Txt variant="caption" tone="muted" center>
-          En attente de l’hôte pour rejouer…
-        </Txt>
+        {/* The end screen used to be a dead end: "waiting for the host", and no
+            way to weigh in. The MC now sees the count and knows when to relaunch. */}
+        {!mePlayer?.isSpectator ? (
+          <>
+            <Button
+              label={mePlayer?.isReady ? 'Prêt à rejouer ✓' : 'Prêt à rejouer'}
+              icon="refresh"
+              variant={mePlayer?.isReady ? 'success' : 'primary'}
+              full
+              onPress={() => setReady(!mePlayer?.isReady)}
+            />
+            <ReadyCount players={players} label="prêts à rejouer" />
+          </>
+        ) : (
+          <Txt variant="caption" tone="muted" center>
+            En attente de l’hôte pour rejouer…
+          </Txt>
+        )}
         <Button label="Quitter la partie" icon="home" variant="secondary" full onPress={onQuit} />
       </ScrollView>
+    </View>
+  );
+}
+
+function TeamTag({ team }: { team: TeamStanding }) {
+  return (
+    <View style={styles.teamTag}>
+      <View style={[styles.teamDot, { backgroundColor: team.color }]} />
+      <Txt variant="caption" style={{ color: team.color }}>
+        {team.name} · {team.score} pts
+      </Txt>
     </View>
   );
 }
@@ -524,6 +572,9 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.md,
   },
   identity: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  identityMeta: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  teamTag: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  teamDot: { width: 8, height: 8, borderRadius: 4 },
   content: { paddingBottom: SPACING.xxl, gap: SPACING.md },
   fixed: { flex: 1, gap: SPACING.md, paddingBottom: SPACING.md },
   options: { gap: SPACING.sm },

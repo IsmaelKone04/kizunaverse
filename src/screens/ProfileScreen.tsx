@@ -1,5 +1,5 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { Button, Card, Header, Screen, StatTile, Txt } from '@/components';
+import { Button, Card, EmptyState, Header, Screen, StatTile, Txt } from '@/components';
 import { useApplyTheme } from '@/hooks';
 import { useProfile } from '@/store';
 import { CATEGORY_LABELS, DIFFICULTY_LABELS } from '@/types';
@@ -32,11 +32,11 @@ export function ProfileScreen() {
 
         <Txt variant="subtitle">Historique récent</Txt>
         {history.length === 0 ? (
-          <Card alt>
-            <Txt tone="muted" center>
-              Aucune partie jouée pour l’instant. Lancez votre première session !
-            </Txt>
-          </Card>
+          <EmptyState
+            icon="game-controller-outline"
+            title="Aucune partie jouée"
+            hint="Hébergez un salon ou rejoignez celui d’un ami : vos résultats s’afficheront ici."
+          />
         ) : (
           history.map((h) => (
             <Card key={h.id} alt style={styles.historyRow}>

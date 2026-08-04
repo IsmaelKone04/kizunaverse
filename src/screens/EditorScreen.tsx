@@ -4,6 +4,7 @@ import {
   Button,
   Card,
   Chip,
+  EmptyState,
   Field,
   Header,
   IconButton,
@@ -186,11 +187,11 @@ export function EditorScreen() {
 
         <Txt variant="subtitle">Mes questions</Txt>
         {questions.length === 0 ? (
-          <Card alt>
-            <Txt tone="muted" center>
-              Aucune question personnalisée. Créez-en une ci-dessus — elle sera ajoutée au pool de jeu.
-            </Txt>
-          </Card>
+          <EmptyState
+            icon="create-outline"
+            title="Aucune question personnalisée"
+            hint="Remplissez le formulaire ci-dessus : vos questions rejoignent le pool de jeu quand vous hébergez."
+          />
         ) : (
           questions.map((q) => (
             <Card key={q.id} alt style={styles.qRow}>

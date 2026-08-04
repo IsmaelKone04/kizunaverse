@@ -375,6 +375,9 @@ export class GameHost {
       p.streak = 0;
       p.bestStreak = 0;
       p.correct = 0;
+      // Readiness is per-match: it is what players toggle in the lobby, and
+      // again on the end screen to say they are up for another round.
+      p.isReady = false;
     }
     // Team assignment (round-robin balance) when team mode is on.
     if (this.config.teamMode) {

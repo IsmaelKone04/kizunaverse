@@ -8,12 +8,16 @@ import {
   Card,
   ChatPanel,
   Confetti,
+  EmptyState,
   GageBanner,
+  HostHealthPill,
   IconButton,
   Leaderboard,
+  MatchSummary,
   PlayerList,
   QuestionView,
   ReactionsOverlay,
+  ReadyCount,
   Screen,
   SessionShare,
   SuddenDeathBanner,
@@ -37,6 +41,7 @@ export function HostRoomScreen() {
     snapshot,
     fullQuestion,
     session,
+    status,
     gage,
     startMatch,
     reveal,
@@ -77,6 +82,9 @@ export function HostRoomScreen() {
           </Txt>
           <Txt variant="subtitle">{session.code}</Txt>
         </View>
+        {/* The MC ran their server blind: nothing said how many phones were
+            still actually connected, nor when one had dropped. */}
+        <HostHealthPill status={status} players={snapshot.players} />
         <IconButton icon="exit-outline" onPress={quit} />
       </View>
 
@@ -129,6 +137,8 @@ function LobbyView({
     <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <SessionShare session={session} />
 
+      <MatchSummary config={snapshot.config} />
+
       <View style={styles.sectionHead}>
         <Txt variant="subtitle">Joueurs ({players.length})</Txt>
         <Button
@@ -141,13 +151,16 @@ function LobbyView({
       </View>
 
       {players.length === 0 ? (
-        <Card alt>
-          <Txt tone="muted" center>
-            En attente de joueurs… Partagez le QR code.
-          </Txt>
-        </Card>
+        <EmptyState
+          icon="qr-code-outline"
+          title="En attente de joueurs"
+          hint="Les autres téléphones doivent d’abord rejoindre votre partage de connexion, puis scanner le QR code ci-dessus."
+        />
       ) : (
-        <PlayerList players={players} onKick={onKick} showScore={false} />
+        <>
+          <PlayerList players={players} onKick={onKick} showScore={false} />
+          <ReadyCount players={players} />
+        </>
       )}
 
       <Button
@@ -381,6 +394,10 @@ function FinishedView({ onReplay, onQuit }: { onReplay: () => void; onQuit: () =
         ) : null}
 
         <Leaderboard entries={snapshot.leaderboard} detailed />
+
+        {/* Players can now say they are in; the MC relaunches on a count
+            instead of on a guess. */}
+        <ReadyCount players={snapshot.players} label="prêts à rejouer" />
 
         <View style={styles.controls}>
           <Button label="Rejouer" icon="refresh" onPress={onReplay} style={styles.flex} />
