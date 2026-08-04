@@ -9,6 +9,7 @@ import { shortName } from '@/utils';
 import { SPACING } from '@/themes';
 import { Avatar } from './Avatar';
 import { Card } from './Card';
+import { IconButton } from './Button';
 import { PingDot } from './Badges';
 import { Txt } from './Txt';
 
@@ -70,12 +71,11 @@ export function PlayerRow({ player, index, highlight, showScore, onKick }: Playe
           </Txt>
         ) : null}
         {onKick && !player.isHost ? (
-          <Ionicons
-            name="close-circle-outline"
-            size={24}
+          <IconButton
+            icon="close-circle-outline"
+            size={20}
             color={theme.colors.danger}
             onPress={() => onKick(player.id)}
-            style={styles.kick}
           />
         ) : null}
       </Card>
@@ -119,5 +119,4 @@ const styles = StyleSheet.create({
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   teamDot: { width: 10, height: 10, borderRadius: 5 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
-  kick: { paddingLeft: SPACING.sm },
 });

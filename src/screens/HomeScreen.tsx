@@ -6,6 +6,7 @@ import {
   Avatar,
   Button,
   Card,
+  IconButton,
   Screen,
   StatTile,
   Txt,
@@ -43,18 +44,8 @@ export function HomeScreen() {
             </View>
           </Pressable>
           <View style={styles.topIcons}>
-            <Ionicons
-              name="stats-chart"
-              size={24}
-              color={theme.colors.text}
-              onPress={() => router.push('/profile')}
-            />
-            <Ionicons
-              name="settings-sharp"
-              size={24}
-              color={theme.colors.text}
-              onPress={() => router.push('/settings')}
-            />
+            <IconButton icon="stats-chart" onPress={() => router.push('/profile')} />
+            <IconButton icon="settings-sharp" onPress={() => router.push('/settings')} />
           </View>
         </View>
 
@@ -110,7 +101,7 @@ const styles = StyleSheet.create({
   content: { paddingVertical: SPACING.lg, gap: SPACING.xl },
   topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   identity: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
-  topIcons: { flexDirection: 'row', gap: SPACING.lg },
+  topIcons: { flexDirection: 'row', gap: SPACING.sm },
   hero: { alignItems: 'center', gap: SPACING.sm, marginTop: SPACING.xl },
   logo: { fontSize: 46, fontWeight: '900', letterSpacing: 1 },
   actions: { gap: SPACING.md },

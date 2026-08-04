@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import {
   Button,
   Card,
   Chip,
   Field,
   Header,
+  IconButton,
   Screen,
   Segmented,
   Txt,
@@ -73,6 +73,26 @@ export function EditorScreen() {
     setCorrectIndex(q.correctIndex);
     setExplanation(q.explanation ?? '');
     setError(null);
+  };
+
+  /** Deleting a question is irreversible and the button sits next to Edit. */
+  const confirmRemove = (q: { id: string; prompt: string }) => {
+    Alert.alert(
+      'Supprimer cette question ?',
+      q.prompt,
+      [
+        { text: 'Annuler', style: 'cancel' },
+        {
+          text: 'Supprimer',
+          style: 'destructive',
+          onPress: () => {
+            if (editingId === q.id) resetForm();
+            remove(q.id);
+          },
+        },
+      ],
+      { cancelable: true },
+    );
   };
 
   const onSave = () => {
@@ -183,8 +203,18 @@ export function EditorScreen() {
                   <Chip label={DIFFICULTY_LABELS[q.difficulty]} active color={DIFFICULTY_CONFIG[q.difficulty].color} />
                 </View>
               </View>
-              <Ionicons name="create-outline" size={22} color={theme.colors.primary} onPress={() => onEdit(q.id)} />
-              <Ionicons name="trash-outline" size={22} color={theme.colors.danger} onPress={() => remove(q.id)} />
+              <IconButton
+                icon="create-outline"
+                size={20}
+                color={theme.colors.primary}
+                onPress={() => onEdit(q.id)}
+              />
+              <IconButton
+                icon="trash-outline"
+                size={20}
+                color={theme.colors.danger}
+                onPress={() => confirmRemove(q)}
+              />
             </Card>
           ))
         )}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useTheme } from '@/hooks';
 import type { ChatMessage } from '@/store';
@@ -18,6 +18,13 @@ interface ChatPanelProps {
 export function ChatPanel({ messages, onSend, meId }: ChatPanelProps) {
   const theme = useTheme();
   const [draft, setDraft] = useState('');
+  const log = useRef<ScrollView>(null);
+
+  // The panel is short (140 px): without this, every new message lands out of
+  // sight and the reader has to scroll by hand to follow a live conversation.
+  useEffect(() => {
+    if (messages.length > 0) log.current?.scrollToEnd({ animated: true });
+  }, [messages.length]);
 
   const send = () => {
     const text = draft.trim();
@@ -29,6 +36,7 @@ export function ChatPanel({ messages, onSend, meId }: ChatPanelProps) {
   return (
     <View style={styles.wrap}>
       <ScrollView
+        ref={log}
         style={[styles.log, { borderColor: theme.colors.border }]}
         contentContainerStyle={styles.logContent}
       >

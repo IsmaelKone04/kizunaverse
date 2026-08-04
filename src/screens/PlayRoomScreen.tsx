@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'expo-router';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
 import {
   AnswerOption,
@@ -51,24 +51,43 @@ export function PlayRoomScreen() {
 
   useApplyTheme(themeForQuestion(question).key);
 
-  // Leaving / kick handling.
-  useEffect(() => {
-    if (kicked) {
-      const t = setTimeout(() => {
-        leave();
-        router.replace('/');
-      }, 2500);
-      return () => clearTimeout(t);
-    }
-    return undefined;
-  }, [kicked, leave, router]);
-
   const me = players.find((p) => p.id === playerId);
+
+  const goHome = useCallback(() => {
+    leave();
+    router.replace('/');
+  }, [leave, router]);
+
+  // Leaving mid-match forfeits the score, and the Android back button is easy
+  // to hit by accident. In the lobby or once finished there is nothing to lose.
+  const quit = useCallback(() => {
+    if (phase === 'lobby' || phase === 'finished') return goHome();
+    Alert.alert(
+      'Quitter la partie ?',
+      'La manche est en cours. Vous perdrez votre place et votre score.',
+      [
+        { text: 'Rester', style: 'cancel' },
+        { text: 'Quitter', style: 'destructive', onPress: goHome },
+      ],
+      { cancelable: true },
+    );
+  }, [phase, goHome]);
+
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      quit();
+      return true; // handled — never drop out of a running match silently
+    });
+    return () => sub.remove();
+  }, [quit]);
 
   if (kicked) {
     return (
       <Screen>
-        <CenterState icon="hand-left" title="Expulsé du salon" subtitle={kicked} />
+        <View style={styles.center}>
+          <CenterState icon="hand-left" title="Expulsé du salon" subtitle={kicked} />
+          <Button label="Retour à l’accueil" icon="home" onPress={goHome} />
+        </View>
       </Screen>
     );
   }
@@ -80,7 +99,7 @@ export function PlayRoomScreen() {
           <ActivityIndicator size="large" />
           <Txt tone="muted">Connexion au salon…</Txt>
           <ConnectionPill status={status} />
-          <Button label="Annuler" variant="ghost" onPress={() => { leave(); router.replace('/'); }} />
+          <Button label="Annuler" variant="ghost" onPress={goHome} />
         </View>
       </Screen>
     );
@@ -118,11 +137,11 @@ export function PlayRoomScreen() {
       ) : phase === 'question' || phase === 'reveal' ? (
         <QuestionFlow />
       ) : phase === 'scoreboard' ? (
-        <ScoreboardView onQuit={() => { leave(); router.replace('/'); }} />
+        <ScoreboardView onQuit={quit} />
       ) : phase === 'gage' ? (
         <GageView />
       ) : phase === 'finished' ? (
-        <FinishedView onQuit={() => { leave(); router.replace('/'); }} />
+        <FinishedView onQuit={quit} />
       ) : null}
 
       {phase === 'countdown' && state.countdown ? (
