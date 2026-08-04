@@ -14,7 +14,7 @@ import type {
   SessionInfo,
 } from '@/types';
 import { DIFFICULTY_CONFIG, PROTOCOL_VERSION, toPublicPlayer, toPublicQuestion } from '@/types';
-import { clamp, generateSessionCode, makeSessionInfo, uid } from '@/utils';
+import { clamp, generateSessionCode, makeSessionInfo, scoreAnswer, uid } from '@/utils';
 import { DedupTracker, decodeMessage, encodeMessage } from './protocol';
 import { findFreePort, getHostAdvertiseIp } from './discovery';
 import { createWebSocketServer, type WSConnection, type WSServerHandle } from './ws-server';
@@ -477,19 +477,17 @@ export class GameHost {
       let streakBonus = 0;
       let doubled = false;
       if (correct && ans) {
-        const cfg = DIFFICULTY_CONFIG[q.difficulty];
-        const durationMs = cfg.durationSec * 1000;
-        const elapsed = ans.at - this.questionStart;
-        const remainingFrac = clamp(1 - elapsed / durationMs, 0, 1);
-        base = cfg.baseScore;
-        speedBonus = Math.round(cfg.baseScore * 0.5 * remainingFrac);
-        streakBonus = Math.min(p.streak, 5) * 25;
-        awarded = base + speedBonus + streakBonus;
-        // Double-points power-up.
-        if (this.doubleArmed.has(p.id)) {
-          awarded *= 2;
-          doubled = true;
-        }
+        const breakdown = scoreAnswer({
+          difficulty: q.difficulty,
+          elapsedMs: ans.at - this.questionStart,
+          streak: p.streak,
+          doubled: this.doubleArmed.has(p.id),
+        });
+        base = breakdown.base;
+        speedBonus = breakdown.speedBonus;
+        streakBonus = breakdown.streakBonus;
+        doubled = breakdown.doubled;
+        awarded = breakdown.awarded;
         p.score += awarded;
         p.streak += 1;
         p.bestStreak = Math.max(p.bestStreak, p.streak);
