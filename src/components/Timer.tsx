@@ -1,5 +1,8 @@
+import { MotiView } from 'moti';
+import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/hooks';
+import { audioManager } from '@/services';
 import { clamp } from '@/utils';
 import { RADIUS } from '@/themes';
 import { Txt } from './Txt';
@@ -9,23 +12,55 @@ interface TimerBarProps {
   totalMs: number;
 }
 
-/** Horizontal countdown bar that shifts from success → warning → danger. */
+/** Below this, the round is in its final stretch: tick, pulse, bigger digits. */
+const URGENT_SECONDS = 5;
+
+/**
+ * Horizontal countdown bar that shifts from success → warning → danger.
+ *
+ * Colour alone carried the urgency, which says nothing to a deuteranope and
+ * nothing at all to a player looking at their friends rather than the screen.
+ * The last five seconds now also tick, pulse and grow.
+ */
 export function TimerBar({ remainingMs, totalMs }: TimerBarProps) {
   const theme = useTheme();
   const frac = totalMs > 0 ? clamp(remainingMs / totalMs, 0, 1) : 0;
   const seconds = Math.ceil(remainingMs / 1000);
+  const urgent = seconds > 0 && seconds <= URGENT_SECONDS;
   const color =
     frac > 0.5 ? theme.colors.success : frac > 0.25 ? theme.colors.warning : theme.colors.danger;
 
+  // One tick per whole second lost, and only downwards: a new question resets
+  // the counter upwards and must not fire a burst of ticks.
+  const lastSecond = useRef(seconds);
+  useEffect(() => {
+    const dropped = seconds < lastSecond.current;
+    lastSecond.current = seconds;
+    if (dropped && seconds > 0 && seconds <= URGENT_SECONDS) {
+      void audioManager.play('tick');
+    }
+  }, [seconds]);
+
   return (
-    <View style={styles.wrap}>
+    <MotiView
+      animate={{ scale: urgent ? 1.03 : 1 }}
+      transition={
+        urgent
+          ? { type: 'timing', duration: 420, loop: true, repeatReverse: true }
+          : { type: 'timing', duration: 180 }
+      }
+      style={styles.wrap}
+    >
       <View style={[styles.track, { backgroundColor: theme.colors.surfaceAlt }]}>
         <View style={[styles.fill, { width: `${frac * 100}%`, backgroundColor: color }]} />
       </View>
-      <Txt variant="label" style={{ color, minWidth: 34, textAlign: 'right' }}>
+      <Txt
+        variant="label"
+        style={{ color, minWidth: 38, textAlign: 'right', fontSize: urgent ? 20 : 14 }}
+      >
         {seconds}s
       </Txt>
-    </View>
+    </MotiView>
   );
 }
 

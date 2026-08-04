@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { MotiView } from 'moti';
 import { useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'expo-router';
 import { ActivityIndicator, Alert, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
@@ -25,6 +26,8 @@ import {
   ReadyCount,
   ReconnectNotice,
   Screen,
+  ScoreCounter,
+  StreakBadge,
   SuddenDeathBanner,
   TeamStandings,
   TimerBar,
@@ -33,6 +36,7 @@ import {
 } from '@/components';
 import type { OptionState } from '@/components';
 import type { AnswerResult } from '@/types';
+import { fadeInUp } from '@/animations';
 import { useApplyTheme, useNow, useTheme } from '@/hooks';
 import { themeForQuestion } from '@/themes';
 import { useClient, useProfile } from '@/store';
@@ -131,9 +135,10 @@ export function PlayRoomScreen() {
               </Txt>
               {myTeam ? <TeamTag team={myTeam} /> : null}
             </View>
-            <Txt variant="subtitle" style={{ fontSize: 15 }}>
-              {me?.score ?? 0} pts {me && me.streak > 1 ? `· série x${me.streak}` : ''}
-            </Txt>
+            <View style={styles.identityMeta}>
+              <ScoreCounter score={me?.score ?? 0} />
+              <StreakBadge streak={me?.streak ?? 0} />
+            </View>
           </View>
         </View>
         <ConnectionPill status={status} />
@@ -404,10 +409,13 @@ function ResultCard({ result, explanation }: { result?: AnswerResult; explanatio
           {myRank === 1 ? 'er' : 'e'} sur {leaderboard.length}
         </Txt>
       ) : null}
+      {/* Held back a beat: the answer lands first, the explanation follows. */}
       {explanation ? (
-        <Txt variant="body" tone="muted">
-          {explanation}
-        </Txt>
+        <MotiView {...fadeInUp} transition={{ ...fadeInUp.transition, delay: 650 }}>
+          <Txt variant="body" tone="muted">
+            {explanation}
+          </Txt>
+        </MotiView>
       ) : null}
     </Card>
   );

@@ -62,60 +62,84 @@ export function AnswerOption({
   const border =
     state === 'idle' || state === 'dimmed' ? theme.colors.border : 'transparent';
 
+  // The letter pill kept a dark background on a green or violet card: poor
+  // contrast, and it read as a leftover rather than part of the answer.
+  const painted = state === 'correct' || state === 'wrong' || state === 'selected';
+
+  // Reveal used to be a colour swap and nothing else. The right answer now
+  // swells, the one you picked is shaken off.
+  const emphasis =
+    state === 'correct'
+      ? { scale: [1, 1.05, 1] }
+      : state === 'wrong'
+        ? { translateX: [0, -8, 8, -5, 5, 0] }
+        : {};
+
   return (
     <MotiView
       {...popIn}
       transition={{ ...popIn.transition, ...staggerDelay(index, 70) }}
       style={fill ? styles.fill : undefined}
     >
-      <Pressable
-        accessibilityRole="button"
-        disabled={disabled}
-        onPress={() => {
-          void audioManager.play('select');
-          onPress?.();
-        }}
-        style={({ pressed }) => [
-          styles.option,
-          fill && styles.optionFill,
-          {
-            backgroundColor: bg,
-            borderColor: border,
-            opacity: state === 'dimmed' ? 0.4 : pressed && !disabled ? 0.85 : 1,
-          },
-        ]}
+      {/* Keyed on the state so entering `correct`/`wrong` replays the sequence. */}
+      <MotiView
+        key={state}
+        animate={emphasis}
+        transition={{ type: 'timing', duration: 420 }}
+        style={fill ? styles.fill : undefined}
       >
-        {sharePct != null ? (
-          <View pointerEvents="none" style={[styles.shareFill, { width: `${sharePct}%` }]} />
-        ) : null}
-        <View
-          style={[
-            styles.letter,
-            { backgroundColor: theme.colors.surfaceAlt, borderColor: theme.colors.border },
+        <Pressable
+          accessibilityRole="button"
+          disabled={disabled}
+          onPress={() => {
+            void audioManager.play('select');
+            onPress?.();
+          }}
+          style={({ pressed }) => [
+            styles.option,
+            fill && styles.optionFill,
+            {
+              backgroundColor: bg,
+              borderColor: border,
+              opacity: state === 'dimmed' ? 0.4 : pressed && !disabled ? 0.85 : 1,
+            },
           ]}
         >
-          <Txt variant="label" style={{ color: theme.colors.text }}>
-            {LETTERS[index] ?? '?'}
+          {sharePct != null ? (
+            <View pointerEvents="none" style={[styles.shareFill, { width: `${sharePct}%` }]} />
+          ) : null}
+          <View
+            style={[
+              styles.letter,
+              {
+                backgroundColor: painted ? 'rgba(255,255,255,0.22)' : theme.colors.surfaceAlt,
+                borderColor: painted ? 'transparent' : theme.colors.border,
+              },
+            ]}
+          >
+            <Txt variant="label" style={{ color: painted ? fg : theme.colors.text }}>
+              {LETTERS[index] ?? '?'}
+            </Txt>
+          </View>
+          <Txt
+            variant="body"
+            numberOfLines={fill ? 3 : undefined}
+            style={{ flex: 1, color: fg, fontWeight: '700' }}
+          >
+            {text}
           </Txt>
-        </View>
-        <Txt
-          variant="body"
-          numberOfLines={fill ? 3 : undefined}
-          style={{ flex: 1, color: fg, fontWeight: '700' }}
-        >
-          {text}
-        </Txt>
-        {share ? (
-          <Txt variant="label" style={{ color: fg }}>
-            {share.count}
-          </Txt>
-        ) : null}
-        {state === 'correct' ? (
-          <Ionicons name="checkmark-circle" size={22} color="#04140D" />
-        ) : state === 'wrong' ? (
-          <Ionicons name="close-circle" size={22} color="#FFFFFF" />
-        ) : null}
-      </Pressable>
+          {share ? (
+            <Txt variant="label" style={{ color: fg }}>
+              {share.count}
+            </Txt>
+          ) : null}
+          {state === 'correct' ? (
+            <Ionicons name="checkmark-circle" size={22} color="#04140D" />
+          ) : state === 'wrong' ? (
+            <Ionicons name="close-circle" size={22} color="#FFFFFF" />
+          ) : null}
+        </Pressable>
+      </MotiView>
     </MotiView>
   );
 }
