@@ -92,6 +92,14 @@ export function HomeScreen() {
             full
             onPress={() => router.push('/join')}
           />
+          <Button
+            label="Mode Solo"
+            icon="person"
+            variant="secondary"
+            size="lg"
+            full
+            onPress={() => router.push('/solo')}
+          />
           {lastSession ? (
             <Button
               label={`Rejoindre le dernier salon (${lastSession.code})`}

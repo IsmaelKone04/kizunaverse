@@ -5,3 +5,4 @@ export * from './customQuestionsStore';
 export * from './hostStore';
 export * from './clientStore';
 export * from './reportsStore';
+export * from './soloStore';

@@ -1,9 +1,9 @@
-import { Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Avatar, Button, Card, Field, Header, Screen, Segmented, Txt } from '@/components';
 import { useApplyTheme, useTheme } from '@/hooks';
 import { AVATARS, APP_NAME, APP_VERSION } from '@/constants';
-import { useCustomQuestions, useSettings } from '@/store';
+import { useCustomQuestions, useProfile, useSettings } from '@/store';
 import { SPACING } from '@/themes';
 
 const VOLUME_OPTIONS = [
@@ -17,6 +17,7 @@ export function SettingsScreen() {
   const theme = useTheme();
   const router = useRouter();
   const customCount = useCustomQuestions((s) => s.questions.length);
+  const resetProfile = useProfile((s) => s.reset);
   const {
     playerName,
     avatar,
@@ -108,6 +109,32 @@ export function SettingsScreen() {
           />
           <Txt variant="caption" tone="muted">
             Créez vos propres questions — elles s’ajoutent au pool de jeu (côté hôte).
+          </Txt>
+        </Card>
+
+        <Card style={styles.section}>
+          <Txt variant="label" tone="muted">
+            DONNÉES
+          </Txt>
+          <Button
+            label="Réinitialiser les statistiques"
+            icon="trash"
+            variant="danger"
+            full
+            onPress={() =>
+              Alert.alert(
+                'Réinitialiser les statistiques ?',
+                'Toutes vos parties, scores et badges seront supprimés. Cette action est irréversible.',
+                [
+                  { text: 'Annuler', style: 'cancel' },
+                  { text: 'Réinitialiser', style: 'destructive', onPress: resetProfile },
+                ],
+              )
+            }
+          />
+          <Txt variant="caption" tone="muted">
+            Supprime l'historique des parties, les scores et les badges. Vos questions
+            personnalisées ne sont pas affectées.
           </Txt>
         </Card>
 

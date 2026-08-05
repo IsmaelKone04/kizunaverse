@@ -29,7 +29,7 @@
     },
     "android": {
       "package": "com.kizunaverse.app",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/images/adaptive-icon.png",
         "backgroundColor": "#0B0B14"
