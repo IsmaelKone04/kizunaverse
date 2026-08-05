@@ -7,6 +7,9 @@ local. Les autres joueurs rejoignent son **hotspot Wi-Fi**, scannent un QR Code 
 saisissent l'IP), et tout le monde joue en temps réel — même en forêt, sans aucune
 connexion Internet. Inspiré du fonctionnement réseau de jeux comme *Mini Militia*.
 
+Et quand on est seul : un **mode solo sans fin**, 3 vies, la même banque de questions
+et le même barème — sans réseau et sans deuxième téléphone.
+
 > ⚡ React Native · Expo SDK 52 · TypeScript strict · Zustand · WebSocket over TCP
 
 ---
@@ -19,15 +22,17 @@ connexion Internet. Inspiré du fonctionnement réseau de jeux comme *Mini Milit
 - **Temps réel robuste** : heartbeat ping/pong, mesure du ping, **reconnexion
   automatique** avec backoff, resynchronisation d'état, correction d'horloge, et
   **anti-duplication** des messages.
-- **216 questions** offline réparties sur **5 catégories** (Mangas/Animés, Séries
+- **567 questions** offline réparties sur **5 catégories** (Mangas/Animés, Séries
   d'enfance, Films & Séries, Openings/Génériques, Mode Mix) et **4 difficultés**
-  (Facile → Extrême), extensible à 500+.
+  (Facile → Extrême), extensible sans limite via l'éditeur intégré.
+- **Mode solo sans fin** : 3 vies, les questions s'enchaînent jusqu'à la troisième
+  erreur. Aucun réseau, aucun autre joueur — voir plus bas.
 - **UI/UX premium gaming** : **thèmes dynamiques** qui changent selon le manga/série
   (Naruto orange/noir, SNK rouge sombre, One Piece bleu pirate, Harry Potter doré,
   Horreur rouge/noir…), animations fluides (Reanimated/Moti), néon, vibrations.
 - **Rôles** : écran **MC** (voit question + réponse + contrôles) et écran **Joueur**
   (ne voit jamais la réponse ni les contrôles MC).
-- **Gameplay** : timer par difficulté, bonus de vitesse, **combos / séries**, scoring,
+- **Gameplay** : timer propre à chaque difficulté, bonus de vitesse, **combos / séries**, scoring,
   **classement temps réel**, **MVP**, **gages (défis)**, mode **spectateur**, **chat
   local**, expulsion, verrouillage du salon.
 - **Profil persistant** : statistiques de carrière + historique des parties (AsyncStorage).
@@ -39,10 +44,10 @@ connexion Internet. Inspiré du fonctionnement réseau de jeux comme *Mini Milit
 ```
 src/
 ├── app/          # Routes Expo Router (écrans = wrappers fins)
-├── screens/      # Composants d'écran (Home, Host, Join, Play, Settings, Profile)
+├── screens/      # Composants d'écran (Home, Host, Join, Play, Solo, Settings, Profile)
 ├── components/   # Bibliothèque UI réutilisable (boutons, cartes, timer, QR…)
 ├── network/      # Couche LAN : serveur WS/TCP, host, client, protocole, discovery
-├── store/        # Zustand : settings, profile, host, client, theme
+├── store/        # Zustand : settings, profile, host, client, solo, theme
 ├── hooks/        # useTheme, useNow, useInterval…
 ├── services/     # storage (AsyncStorage), audio (Expo AV), haptics
 ├── animations/   # Presets Moti partagés
@@ -51,7 +56,7 @@ src/
 ├── constants/    # Réseau, avatars, gages, app
 ├── types/        # Types TypeScript (quiz, player, game, network)
 ├── utils/        # id, session/QR, formatage
-└── data/         # questions.json (216 questions)
+└── data/         # questions.json (567 questions)
 ```
 
 ### Architecture réseau (comment ça marche)
@@ -117,6 +122,51 @@ npm run start        # démarre en mode --dev-client
 
 Pour un démarrage rapide de l'interface seule (sans réseau) : `npm run start:go`.
 
+## 🎯 Mode solo (sans réseau, sans deuxième téléphone)
+
+*Accueil → **Mode Solo***. Aucune connexion, aucun salon : la partie se joue
+entièrement sur l'appareil.
+
+**Règle : partie sans fin, 3 vies.** Les questions s'enchaînent tant qu'il reste un
+cœur. Une mauvaise réponse **ou** un temps écoulé coûte un cœur — laisser filer la
+minuterie n'est jamais plus sûr que tenter sa chance. À zéro, la partie s'arrête.
+
+- **Catégorie et difficulté** se choisissent avant de commencer, comme pour un salon.
+  L'écran annonce combien de questions existent à ce niveau.
+- La file sert d'abord **toutes** les questions de la difficulté demandée, mélangées,
+  puis dérive vers les niveaux voisins quand elle est épuisée — la partie ne s'arrête
+  donc jamais faute de matière, elle monte en difficulté.
+- **La minuterie suit la question, pas le réglage de la partie.** En mode Mix les
+  questions viennent de tous les niveaux : chacune apporte son propre chrono, et le
+  bonus de vitesse est calculé sur ce même chrono.
+- **Score** : barème identique au multijoueur (base par difficulté + bonus de vitesse
+  + bonus de série).
+- **Fin de partie** : score final, questions jouées, taux de réussite, meilleure série,
+  et une médaille selon le nombre de bonnes réponses (🥉 10, 🥈 20, 🥇 30).
+- La partie est **enregistrée dans les statistiques de carrière** (profil), avec les
+  badges de série et de sans-faute. Les badges liés au classement (👑 champion,
+  🥈 finaliste) sont exclus : en solo on est toujours premier. Une partie compte comme
+  gagnée à partir de **10 bonnes réponses**.
+- Abandonner en cours de partie **n'enregistre rien**.
+
+> Le mode solo n'utilise pas le module natif réseau : il fonctionne aussi dans
+> **Expo Go** (`npm run start:go`), sans build de développement.
+
+### Minuterie et barème par difficulté
+
+| Difficulté | Chrono | Points de base |
+|---|---|---|
+| Facile | 30 s | 100 |
+| Moyen | 26 s | 150 |
+| Difficile | 23 s | 220 |
+| Extrême | 20 s | 320 |
+
+Le chrono se resserre avec la difficulté — c'est l'intérêt — mais chaque niveau laisse
+le temps de **lire** : un énoncé extrême plus ses quatre options font environ
+140 caractères, soit près de huit secondes de lecture attentive. Ces valeurs sont
+définies une seule fois dans `DIFFICULTY_CONFIG` ([src/types/quiz.ts](src/types/quiz.ts))
+et servent à la fois au solo, à l'hôte et au calcul du bonus de vitesse.
+
 ## 📶 Tester en LAN (configuration hotspot)
 
 1. Sur le téléphone **hôte** : activez le **point d'accès Wi-Fi (hotspot)**.
@@ -162,6 +212,7 @@ eas build -p ios --profile preview
 ## ⚠️ Limitations connues
 
 - **Expo Go** : pas de serveur LAN (module natif). Utilisez un **Dev Client / APK / IPA**.
+  Le **mode solo**, lui, y fonctionne normalement.
 - **Openings (blind test)** : les questions sont fournies en **reconnaissance textuelle**
   (« quel anime pour cet opening ? ») car aucun extrait audio sous copyright n'est
   embarqué. Pour un vrai blind test, voir « Ajouter de l'audio » ci-dessous.
@@ -188,7 +239,21 @@ eas build -p ios --profile preview
 
 - `category` : `manga` | `childhood` | `movies` | `openings` | `mix`
 - `difficulty` : `easy` | `medium` | `hard` | `extreme`
-- `theme` *(optionnel)* : clé de thème dynamique (`naruto`, `onepiece`, `snk`, `harrypotter`, `horror`…) — voir `src/themes/themes.ts`.
+- `theme` *(optionnel)* : clé de thème dynamique (`naruto`, `onepiece`, `snk`, `harrypotter`, `horror`…) — voir `src/themes/themes.ts`. Une clé inconnue retombe silencieusement sur le thème par défaut.
+- `explanation` : facultatif dans le type, mais **à écrire systématiquement** pour les
+  nouvelles questions — c'est le seul moment où le jeu apprend quelque chose au joueur.
+
+Deux règles qui ne se voient pas dans le type :
+
+- **Les options ne sont pas remélangées à l'exécution.** L'ordre du JSON est celui qui
+  s'affiche : si `correctIndex` vaut souvent `0`, les joueurs le remarquent en trois
+  parties. Répartissez-le à peu près également sur 0, 1, 2 et 3.
+- **La réponse ne doit pas figurer dans l'énoncé.** « À quelle guilde appartient Natsu,
+  dans Fairy Tail ? » se répond sans connaître l'œuvre.
+
+Pour faire générer des questions par un LLM (ChatGPT, Gemini…), le prompt complet — format
+de sortie, interdits, franchises déjà couvertes — est dans
+[docs/prompt-questions.md](docs/prompt-questions.md).
 
 ### Ajouter de l'audio (sons UI + blind test)
 

@@ -5,9 +5,15 @@ les 8 écrans, les 18 composants, les stores, les thèmes, la couche réseau et
 `app.json`. Le point de vue est celui d'un jeu de soirée : plusieurs personnes,
 un salon, du bruit, des téléphones tenus à bout de bras.
 
-**État au 04/08/2026 : 54 des 60 points sont faits**, en onze lots commités
-entre `0c36777` et `74e6cf0`. Les six restants sont regroupés en tête : aucun
-n'est bloqué techniquement, tous demandent soit un asset, soit une décision.
+**État au 05/08/2026 : 56 des 60 points sont faits**, en quatorze lots commités
+entre `0c36777` et la tête de `main`. **E2** (musique d'ambiance) et **J4**
+(icône et écran de démarrage) sont tombés le 04/08. Les quatre restants sont
+regroupés en tête : aucun n'est bloqué techniquement, tous demandent soit un
+asset, soit une décision.
+
+**Hors liste**, deux chantiers se sont ajoutés depuis l'analyse initiale : le
+**mode solo** et la **refonte de la banque de questions**. Ils ne figuraient pas
+dans les 60 points ; ils sont décrits en fin de document.
 
 **Comment lire.** Chaque point porte un identifiant (`B3`, `E1`…) pour qu'on
 puisse en parler sans ambiguïté d'une machine à l'autre. `Impact` = ce que ça
@@ -25,10 +31,10 @@ d'adresse IP et la mise en page fixe attendent un test réel depuis le
 
 ---
 
-## Ce qui reste — six points, à arbitrer
+## Ce qui reste — quatre points, à arbitrer
 
-Aucun n'est un problème de code : ils attendent une décision, un fichier audio,
-une image ou du contenu rédigé.
+Aucun n'est un problème de code : ils attendent une décision, une capture
+d'écran ou du contenu rédigé.
 
 - [ ] **E1 — Le blind test : code mort ou promesse à tenir ?**
   Correction de ma première analyse : j'avais écrit que la promesse « n'est pas
@@ -36,19 +42,17 @@ une image ou du contenu rédigé.
   (`grep "audio:" src/data/` → 0 résultat), donc la mention « ♪ Blind test »
   ne s'affiche jamais. Ce n'est pas une déception pour le joueur, c'est du code
   mort : le champ existe dans le type, dans le protocole et dans `QuestionView`,
-  sans rien derrière. Les 78 questions « Openings & Génériques » sont
+  sans rien derrière. Les 86 questions « Openings & Génériques » sont
   textuelles et fonctionnent très bien comme telles.
   → **Deux options :** retirer le champ `audio` et sa mention (30 minutes,
   propre) ; ou enregistrer des extraits et implémenter la lecture — en tenant
   compte des droits sur les bandes originales, ce qui est le vrai obstacle.
+  **Avancé depuis :** l'arborescence est prête (`c1b12ed`) —
+  `assets-sources/openings/` pour les fichiers entiers déposés à la main,
+  `src/assets/sounds/openings/` pour les extraits de 12 s embarqués, convention
+  de nommage documentée. **Il manque les fichiers**, et le découpeur
+  (`scripts/cut-openings.mjs`, à écrire — pas de ffmpeg sur la machine).
   *Décision attendue.*
-
-- [ ] **E2 — Aucune musique.**
-  Douze effets sonores, pas une nappe. Un salon silencieux entre deux questions
-  fait retomber l'énergie. Le lecteur est prêt (`audioManager`, clé `ambient`
-  déjà déclarée dans `SoundKey`) : il manque le fichier.
-  → Boucle discrète, libre de droits, dans le salon et pendant les questions.
-  *Impact : moyen · Effort : S une fois l'asset trouvé · [audio.ts](src/services/audio.ts)*
 
 - [ ] **G5 — Pas de vue « grand écran ».**
   Le téléphone de l'hôte branché sur une télévision est le cas d'usage naturel
@@ -58,26 +62,19 @@ une image ou du contenu rédigé.
   **À arbitrer :** c'est le seul chantier restant qui se compte en jours. Il
   vaut la peine si tu comptes jouer sur une télé ; sinon il ne sert à rien.
 
-- [ ] **H2 (moitié contenu) — Le pool « extrême » est mince.**
-  76 questions en difficulté extrême sur quatre catégories : une partie de 20
-  questions en extrême sur une seule catégorie épuise presque tout.
-  L'avertissement est fait (voir plus bas) ; **écrire les questions reste à ta
-  main.** Le format est documenté par l'éditeur, et l'import JSON (**G6**)
-  permet désormais de les rédiger sur ordinateur puis de les transférer.
+- [ ] **H2 (moitié contenu) — Le pool « extrême » reste le plus mince.**
+  Passé de 76 à **94 questions** en difficulté extrême le 05/08 (voir « La
+  banque de questions » en fin de document), sur une banque totale de 567. C'est
+  mieux, mais une partie de 20 questions en extrême sur une seule catégorie
+  entame encore une bonne part du pool. **Écrire les questions reste à ta
+  main** — le prompt de génération est désormais outillé
+  ([docs/prompt-questions.md](docs/prompt-questions.md)), l'éditeur documente le
+  format et l'import JSON (**G6**) permet de les rédiger sur ordinateur.
 
 - [ ] **J1 — Captures d'écran manquantes.**
   Le dépôt n'en contient aucune, ce qui bloque à la fois sa publication et la
   fiche portfolio. À faire depuis le téléphone, une fois les tests passés.
   *Impact : élevé (hors jeu) · [README.md](README.md)*
-
-- [ ] **J4 — L'icône et l'écran de démarrage sont vides.**
-  Vérifié le 04/08/2026 : ce ne sont **pas** les ressources par défaut d'Expo,
-  mais c'est pire — `icon.png`, `adaptive-icon.png` et `splash.png` sont des
-  carrés unis de la couleur de fond (`#0B0B14`), sans le moindre motif. Sur
-  l'écran d'accueil Android, l'application n'a donc aucun signe distinctif.
-  → Un logo, même simple (le mot-symbole « KV », ou le motif déjà utilisé en
-  filigrane par les thèmes).
-  *Impact : élevé pour la publication · Effort : S · [src/assets/images/](src/assets/images/)*
 
 ---
 
@@ -231,7 +228,17 @@ une image ou du contenu rédigé.
 ## E. Son et musique
 
 - [ ] **E1 — Le blind test.** → voir « Ce qui reste » en tête de document.
-- [ ] **E2 — Aucune musique.** → voir « Ce qui reste ».
+
+- [x] **E2 — Aucune musique.** ✅
+  **Fait :** la clé `ambient` existait dans `SoundKey` sans que rien ne la joue.
+  La boucle est **synthétisée** par `scripts/gen-ambient.mjs` plutôt que
+  téléchargée : un lit sonore doit boucler sans raccord audible, et sans ffmpeg
+  sur la machine un fichier récupéré serait impossible à recouper. Toutes les
+  fréquences sont des multiples exacts de 1/16 Hz, donc le dernier échantillon
+  enchaîne sur le premier. Le lit est traité à part des effets : bouclé, mixé à
+  30 % du volume général, joué dans les menus, le salon, l'écran de fin **et le
+  mode solo hors question** — jamais pendant une question, où il masquerait le
+  tic du chrono.
 
 - [x] **E3 — Volume figé à 0,9, sans réglage.** ✅
   **Fait :** trois niveaux (bas / moyen / fort), persistés. Pas de curseur :
@@ -396,8 +403,137 @@ une image ou du contenu rédigé.
 
 - [x] **J3 — Le fichier `prompt_kizuna-fix.txt` traîne à la racine.** ✅
 
-- [ ] **J4 — Icône et écran de démarrage.** → voir « Ce qui reste ». Vérifié :
-  ce sont des carrés unis, sans motif.
+- [x] **J4 — Icône et écran de démarrage.** ✅
+  **Fait :** les quatre PNG étaient des carrés unis (`#0B0B14`), sans motif. Ils
+  sont remplacés par deux anneaux entrelacés — le lien, *kizuna* — en violet
+  `#7C5CFF` et cyan `#22D3EE`. `scripts/gen-icons.mjs` les régénère sans
+  dépendance (encodeur PNG au-dessus de zlib, rendu par fonction de distance
+  signée pour l'antialiasing) : une constante à changer suffit à refaire les
+  quatre fichiers. L'icône adaptative est calibrée à 651 px sur 1024 pour rester
+  dans le disque central de 66 % qu'Android recadre.
+  **Reste à faire :** `app.json` déclare encore `"resizeMode": "cover"` pour le
+  splash, qui recadre l'image sur les écrans allongés — passer à `"contain"`.
+
+---
+
+## Hors liste — le mode solo
+
+Ajouté le 04/08/2026 (`407bbfc`), puis complété le 05/08. Il ne figurait dans
+aucun des 60 points : il vient d'un manque évident à l'usage — **l'application
+ne servait à rien tant qu'on n'était pas au moins deux**, ce qui est fatal pour
+un jeu qu'on veut faire essayer.
+
+**Route `/solo`, écran `SoloScreen`, store `soloStore`.** Rien de réseau : le
+mode solo ne touche ni au serveur TCP ni au protocole, il rejoue la même boucle
+question/révélation en local. Il fonctionne donc dans Expo Go.
+
+- **Partie sans fin, 3 vies.** La partie ne se compte pas en questions mais en
+  erreurs : une mauvaise réponse **ou** un temps écoulé coûte un cœur. Le
+  timeout coûte une vie exactement comme une erreur — sinon attendre serait
+  strictement plus sûr que tenter.
+- **File infinie.** `selectQuestions` sert d'abord toute la difficulté demandée
+  (mélangée), puis dérive vers les niveaux voisins ; la file se recharge quand
+  elle s'épuise. Une partie ne s'arrête jamais faute de matière.
+- **Statistiques de carrière.** La partie est enregistrée une seule fois, à la
+  fin, avec les badges de série et de sans-faute. Les badges de classement
+  (👑 champion, 🥈 finaliste) sont exclus : en solo on est toujours premier.
+  Abandonner n'enregistre rien.
+- **Composants :** `Hearts` (cœurs pleins/vides, avec un battement sur celui qui
+  vient de s'éteindre), variante `burst` de `Confetti` (gerbe courte d'une
+  seconde sur une bonne réponse, qui s'efface d'elle-même — l'écran de
+  révélation reste jusqu'au tap, du confetti résiduel y ressemblerait à un bug),
+  et `total` devenu optionnel dans `QuestionView` : en sans-fin il n'y a pas de
+  dernière question vers laquelle compter.
+- **Tests :** `src/store/__tests__/soloStore.test.ts` couvre les vies, le
+  timeout, le rechargement de la file et le chrono.
+
+### Le chrono suivait le réglage, pas la question
+
+Vrai défaut trouvé au passage, et corrigé : l'horloge du solo était calée sur
+`config.difficulty` (le niveau choisi avant la partie) alors que `scoreAnswer`
+facture le bonus de vitesse sur `q.difficulty` (le niveau de la question posée).
+Comme le mode Mix ignore complètement la difficulté au tirage, une partie
+« moyen » servait des questions extrêmes avec le chrono du moyen : le joueur
+répondait avec du temps affiché à l'écran et touchait **zéro bonus de vitesse**.
+Le chrono suit désormais la question, dans le store comme dans la barre.
+Le mode hôte, lui, était déjà correct.
+
+### La courbe des minuteries a été relevée
+
+| Difficulté | Avant | Après |
+|---|---|---|
+| Facile | 25 s | **30 s** |
+| Moyen | 20 s | **26 s** |
+| Difficile | 15 s | **23 s** |
+| Extrême | 10 s | **20 s** |
+
+Le chrono se resserre toujours avec la difficulté — la pression est l'intérêt du
+jeu — mais chaque niveau laisse maintenant le temps de **lire**. Mesuré sur la
+banque : énoncé plus quatre options font en moyenne 138 caractères en extrême
+(195 au 9ᵉ décile), soit environ 8 secondes de lecture attentive, 11,5 s dans
+les pires cas. Sur les 10 secondes précédentes, il ne restait rien pour
+réfléchir : la difficulté venait de la vitesse de lecture, pas de la
+connaissance.
+
+**À arbitrer :** deux seuils sont posés par défaut et méritent ton avis une fois
+que tu auras joué — la partie compte comme « gagnée » à partir de 10 bonnes
+réponses (`SOLO_WIN_THRESHOLD`, sans quoi la tuile « Réussite » du profil
+afficherait 100 % à vie), et les médailles de fin tombent à 10 / 20 / 30 bonnes
+réponses.
+
+---
+
+## Hors liste — la banque de questions
+
+**500 → 567 questions** le 05/08/2026. Le point de départ est une remarque
+d'usage : *« certaines questions sont trop faciles, les réponses sont dans la
+question »*. Elle était fondée, et deux fois plutôt qu'une.
+
+**Fuite dans l'énoncé.** Un balayage a trouvé **60 questions sur 500** où un mot
+significatif de la bonne réponse figure déjà dans l'énoncé — « Dans Fairy Tail,
+à quelle guilde appartient Natsu ? », « Quel animal est Bob l'éponge ? ». Elles
+se répondent sans connaître l'œuvre.
+
+**Fuite invisible, plus grave.** `toPublicQuestion` **ne remélange pas les
+options** : l'ordre du JSON est celui qui s'affiche. Or `correctIndex` était
+distribué à 165 / 138 / 132 / 132 sur l'ensemble, et à 28 / 22 / 16 / 10 sur le
+seul niveau extrême — 37 % en première position contre 13 % en dernière.
+« Prendre la première » était statistiquement rentable. Toute la banque a été
+repermutée (138 / 145 / 144 / 140), en laissant triées les 21 questions dont les
+options forment une échelle numérique (« 4, 5, 6, 7 » mélangé ressemble à un
+bug). Les jeux d'options et les bonnes réponses sont inchangés — seule leur
+position bouge.
+
+**67 nouvelles questions**, retenues sur 80 générées par LLM puis relues une par
+une : 13 écartées (réponse contenue dans l'énoncé, distracteurs inventés,
+réponse en anglais, doublon, fait incertain) et une dizaine corrigées sur le
+fond. Le prompt de génération, avec son format de sortie, ses interdits ancrés
+sur de vraies questions ratées et la liste des franchises déjà couvertes, est
+versionné dans [docs/prompt-questions.md](docs/prompt-questions.md).
+
+| | Facile | Moyen | Difficile | Extrême | **Total** |
+|---|---|---|---|---|---|
+| Mangas / Animés | 61 | 62 | 56 | 52 | **231** |
+| Films & Séries | 49 | 42 | 24 | 15 | **130** |
+| Séries d'enfance | 44 | 42 | 24 | 10 | **120** |
+| Openings | 8 | 30 | 31 | 17 | **86** |
+| **Total** | **162** | **176** | **135** | **94** | **567** |
+
+Le déséquilibre est net : les séries d'enfance et les films n'ont que 10 et 15
+questions en extrême, contre 52 pour les mangas. Une partie « extrême » sur ces
+catégories dérivera très vite vers le niveau difficile.
+
+**Ce qui reste sur la banque :**
+
+- **425 questions n'ont pas d'`explanation`** — les anciennes. Le champ
+  s'affiche à la révélation ; sans lui, l'écran n'apprend rien. C'est le seul
+  chantier de contenu sans risque factuel : on ne touche ni aux énoncés ni aux
+  réponses.
+- **31 questions portent une clé de thème qui n'existe pas** (`onepunchman`,
+  `evangelion`, `rezero`, `fma`, `haikyuu`, `fairytail`, `mha`, `overlord`,
+  `mobpsycho`, `sao`, `cowboybebop`). `getTheme` retombe silencieusement sur le
+  thème par défaut : ces questions s'affichent donc sans identité visuelle. Soit
+  on crée les palettes, soit on rattache ces questions à un thème existant.
 
 ---
 
@@ -416,13 +552,21 @@ un salon hébergé par le nouveau :
 | `resumeToken?` | `join`, `welcome` | identité à la reconnexion (**I7**) |
 
 Le mode auto-MC (**G1**) et le saut de question (**G3**) ne touchent pas au
-protocole : ce sont des commandes locales de l'hôte.
+protocole : ce sont des commandes locales de l'hôte. Le **mode solo** non plus :
+il ne passe par aucun message.
+
+L'allongement des minuteries (30 / 26 / 23 / 20 s) ne casse rien non plus :
+l'hôte envoie `durationMs` et `deadline` avec chaque question, et la barre du
+joueur se règle dessus — un téléphone portant l'ancien APK affichera donc le bon
+chrono. Seule la pastille « Xs par question » du salon est calculée localement :
+sur un ancien APK elle annoncerait l'ancienne durée. Cosmétique, mais c'est une
+raison de plus pour que tout le monde réinstalle le même build.
 
 ---
 
 ## Prochaine étape
 
-**Tester sur deux téléphones avant d'écrire une ligne de plus.** Onze lots se
+**Tester sur deux téléphones avant d'écrire une ligne de plus.** Quatorze lots se
 sont empilés sur un correctif réseau qui n'a jamais tourné en vrai. Dans
 l'ordre :
 
@@ -433,3 +577,16 @@ l'ordre :
    bien la minuterie ?
 5. `node scripts/loadtest.mjs <ip> --players 11` pendant qu'un vrai téléphone
    joue : le salon tient-il à douze ?
+
+**Le mode solo se teste seul, et sert de mise en jambe** — il ne dépend d'aucun
+réseau, donc un seul téléphone suffit :
+
+6. Une partie en Mix : le chrono change-t-il bien d'une question à l'autre, et
+   la barre correspond-elle au temps réellement laissé ?
+7. Les trois cœurs se perdent-ils dans l'ordre — mauvaise réponse **et** temps
+   écoulé — et la partie s'arrête-t-elle bien au troisième ?
+8. Vingt questions d'affilée : les nouvelles font-elles réfléchir, et la bonne
+   réponse tombe-t-elle bien un peu partout et plus toujours en première ligne ?
+9. La partie apparaît-elle dans les statistiques du profil, une seule fois ?
+10. Les 20 s du niveau extrême suffisent-elles pour lire et réfléchir ? C'est la
+    seule question à laquelle je ne peux pas répondre en mesurant.
