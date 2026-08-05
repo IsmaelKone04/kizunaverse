@@ -6,7 +6,9 @@ import {
   AnswerOption,
   Button,
   Card,
+  Confetti,
   Header,
+  Hearts,
   QuestionView,
   Screen,
   Segmented,
@@ -14,13 +16,14 @@ import {
   Txt,
 } from '@/components';
 import type { OptionState } from '@/components';
-import { fadeInUp } from '@/animations';
+import { fadeInUp, popIn } from '@/animations';
 import { allQuestions, categoryCounts } from '@/data/questions';
-import { useApplyTheme, useTheme } from '@/hooks';
-import { useProfile, useSolo } from '@/store';
+import { useAmbient, useApplyTheme, useTheme } from '@/hooks';
+import { audioManager, haptics } from '@/services';
+import { MAX_LIVES, useProfile, useSolo } from '@/store';
 import { computeAwards } from '@/utils';
 import { themeForCategory, themeForQuestion } from '@/themes';
-import { RADIUS, SPACING } from '@/themes';
+import { SPACING } from '@/themes';
 import {
   CATEGORY_LABELS,
   DIFFICULTY_CONFIG,
@@ -40,7 +43,13 @@ const DIFFICULTY_OPTIONS = (Object.keys(DIFFICULTY_LABELS) as Difficulty[]).map(
   color: DIFFICULTY_CONFIG[v].color,
 }));
 
-const COUNT_OPTIONS = [5, 10, 15, 20].map((n) => ({ value: String(n), label: `${n}` }));
+/**
+ * Endless solo has no opponent, so "gagnée" is a personal bar rather than a
+ * result: ten correct answers before the third mistake. Without a threshold
+ * every run would count as a win and the career "Réussite" tile would read
+ * 100 % forever.
+ */
+const SOLO_WIN_THRESHOLD = 10;
 
 export function SoloScreen() {
   const router = useRouter();
@@ -56,6 +65,10 @@ export function SoloScreen() {
       : themeForCategory(solo.config.category).key;
   useApplyTheme(activeThemeKey);
 
+  // Same rule as multiplayer: the bed plays in the menus, never over a timed
+  // question where the tick is the only sound carrying information.
+  useAmbient(solo.phase === 'setup' || solo.phase === 'finished');
+
   // Cancel pending timeout and set a fresh one for each new question.
   useEffect(() => {
     if (solo.phase !== 'question') return;
@@ -68,6 +81,28 @@ export function SoloScreen() {
     return () => clearTimeout(id);
   }, [solo.phase, solo.index, solo.deadline]);
 
+  const timedOut = solo.chosen === -1;
+  const answeredRight = !timedOut && currentQ != null && solo.chosen === currentQ.correctIndex;
+
+  // Reveal feedback. The wrong answer is the one that costs a life, so it gets
+  // the harder cue: buzzer + error haptic.
+  useEffect(() => {
+    if (solo.phase !== 'reveal' || !currentQ) return;
+    if (answeredRight) {
+      void audioManager.play('correct');
+      haptics.success();
+    } else {
+      void audioManager.play('wrong');
+      haptics.error();
+    }
+  }, [solo.phase, solo.index]);
+
+  // Game over.
+  useEffect(() => {
+    if (solo.phase !== 'finished') return;
+    void audioManager.play('defeat');
+  }, [solo.phase]);
+
   // Save to career stats exactly once when the game finishes.
   useEffect(() => {
     if (solo.phase !== 'finished') {
@@ -77,7 +112,8 @@ export function SoloScreen() {
     if (savedRef.current) return;
     savedRef.current = true;
 
-    const totalPlayed = solo.questions.length;
+    const totalPlayed = solo.results.length;
+    if (totalPlayed === 0) return;
 
     // Build a synthetic entry so computeAwards can evaluate streak / perfect badges.
     // Rank-based badges (👑 champion, 🥈 finalist) are excluded: solo is always rank 1.
@@ -102,7 +138,7 @@ export function SoloScreen() {
         rank: 1,
         players: 1,
         score: solo.score,
-        won: solo.correct >= Math.ceil(totalPlayed / 2),
+        won: solo.correct >= SOLO_WIN_THRESHOLD,
       },
       solo.correct,
       totalPlayed,
@@ -111,7 +147,26 @@ export function SoloScreen() {
     );
   }, [solo.phase]);
 
-  const durationMs = DIFFICULTY_CONFIG[solo.config.difficulty].durationSec * 1000;
+  // Same rule as the store: the bar measures the question's own difficulty.
+  const durationMs =
+    DIFFICULTY_CONFIG[currentQ?.difficulty ?? solo.config.difficulty].durationSec * 1000;
+
+  const abandonAlert = () =>
+    Alert.alert(
+      'Abandonner ?',
+      'La partie en cours sera perdue. Votre score ne sera pas enregistré.',
+      [
+        { text: 'Continuer à jouer', style: 'cancel' },
+        {
+          text: 'Abandonner',
+          style: 'destructive',
+          onPress: () => {
+            solo.restart();
+            router.replace('/');
+          },
+        },
+      ],
+    );
 
   // ─── SETUP ────────────────────────────────────────────────────────────────
   if (solo.phase === 'setup') {
@@ -155,19 +210,19 @@ export function SoloScreen() {
             />
             <Txt variant="caption" tone="muted">
               Timer {DIFFICULTY_CONFIG[solo.config.difficulty].durationSec}s · {difficultyCount}{' '}
-              questions à ce niveau
+              questions à ce niveau, puis les niveaux voisins
             </Txt>
           </Card>
 
-          <Card style={styles.section}>
-            <Txt variant="label" tone="muted">
-              NOMBRE DE QUESTIONS
+          <Card alt style={styles.rulesCard}>
+            <Hearts lives={MAX_LIVES} max={MAX_LIVES} size={26} />
+            <Txt variant="body" center>
+              Partie sans fin
             </Txt>
-            <Segmented
-              options={COUNT_OPTIONS}
-              value={String(solo.config.questionCount)}
-              onChange={(v) => solo.setConfig({ questionCount: Number(v) })}
-            />
+            <Txt variant="caption" tone="muted" center>
+              Les questions s'enchaînent tant qu'il te reste des vies. Une mauvaise réponse
+              ou un temps écoulé coûte un cœur — à zéro, la partie s'arrête.
+            </Txt>
           </Card>
 
           <Button label="Commencer" icon="play" size="lg" full onPress={solo.start} />
@@ -179,22 +234,6 @@ export function SoloScreen() {
   // ─── QUESTION ─────────────────────────────────────────────────────────────
   if (solo.phase === 'question' && currentQ) {
     const publicQ = toPublicQuestion(currentQ);
-    const abandonAlert = () =>
-      Alert.alert(
-        'Abandonner ?',
-        'La partie en cours sera perdue. Votre score ne sera pas enregistré.',
-        [
-          { text: 'Continuer à jouer', style: 'cancel' },
-          {
-            text: 'Abandonner',
-            style: 'destructive',
-            onPress: () => {
-              solo.restart();
-              router.replace('/');
-            },
-          },
-        ],
-      );
     return (
       <Screen>
         <Header title="Mode Solo" onBack={abandonAlert} />
@@ -203,12 +242,7 @@ export function SoloScreen() {
             remaining={() => Math.max(0, solo.deadline - Date.now())}
             totalMs={durationMs}
           />
-          <QuestionView
-            question={publicQ}
-            index={solo.index}
-            total={solo.questions.length}
-            compact
-          />
+          <QuestionView question={publicQ} index={solo.index} compact />
           <View style={styles.optionsFill}>
             {currentQ.options.map((opt, i) => (
               <AnswerOption
@@ -222,9 +256,7 @@ export function SoloScreen() {
             ))}
           </View>
           <View style={styles.scoreBar}>
-            <Txt variant="caption" tone="muted">
-              Score
-            </Txt>
+            <Hearts lives={solo.lives} max={MAX_LIVES} size={20} />
             <Txt variant="subtitle" style={{ color: theme.colors.primary }}>
               {solo.score}
             </Txt>
@@ -234,7 +266,7 @@ export function SoloScreen() {
               </Txt>
             ) : null}
             <Txt variant="caption" tone="muted">
-              {solo.index + 1}/{solo.questions.length}
+              Q{solo.index + 1}
             </Txt>
           </View>
         </View>
@@ -245,25 +277,29 @@ export function SoloScreen() {
   // ─── REVEAL ───────────────────────────────────────────────────────────────
   if (solo.phase === 'reveal' && currentQ) {
     const publicQ = toPublicQuestion(currentQ);
-    const timedOut = solo.chosen === -1;
-    const isCorrect = !timedOut && solo.chosen === currentQ.correctIndex;
-    const isLast = solo.index === solo.questions.length - 1;
+    const gameOver = solo.lives <= 0;
 
     return (
       <Screen>
+        {/* Visual reward for a correct answer: a short burst behind the card. */}
+        <Confetti active={answeredRight} variant="burst" count={22} originY={0.34} />
         <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
-          <QuestionView
-            question={publicQ}
-            index={solo.index}
-            total={solo.questions.length}
-          />
+          <View style={styles.revealTop}>
+            <Hearts lives={solo.lives} max={MAX_LIVES} size={22} shake={!answeredRight} />
+            <Txt variant="caption" tone="muted">
+              Q{solo.index + 1} · {solo.score} pts
+            </Txt>
+          </View>
 
-          <MotiView {...fadeInUp}>
+          <QuestionView question={publicQ} index={solo.index} />
+
+          <MotiView {...(answeredRight ? popIn : fadeInUp)}>
             <Card
+              glow={answeredRight}
               style={StyleSheet.flatten([
                 styles.resultCard,
                 {
-                  borderColor: isCorrect ? theme.colors.success : theme.colors.danger,
+                  borderColor: answeredRight ? theme.colors.success : theme.colors.danger,
                   borderWidth: 1.5,
                 } as ViewStyle,
               ])}
@@ -272,7 +308,7 @@ export function SoloScreen() {
                 <Txt variant="subtitle" center style={{ color: theme.colors.danger }}>
                   Temps écoulé
                 </Txt>
-              ) : isCorrect ? (
+              ) : answeredRight ? (
                 <Txt variant="subtitle" center style={{ color: theme.colors.success }}>
                   Bonne réponse !
                 </Txt>
@@ -282,11 +318,20 @@ export function SoloScreen() {
                 </Txt>
               )}
               {solo.lastAwarded > 0 ? (
-                <Txt
-                  style={{ fontSize: 48, fontWeight: '900', color: theme.colors.primary }}
-                  center
-                >
-                  +{solo.lastAwarded}
+                <MotiView {...popIn} transition={{ ...popIn.transition, delay: 120 }}>
+                  <Txt
+                    style={{ fontSize: 48, fontWeight: '900', color: theme.colors.primary }}
+                    center
+                  >
+                    +{solo.lastAwarded}
+                  </Txt>
+                </MotiView>
+              ) : null}
+              {!answeredRight ? (
+                <Txt variant="caption" center style={{ color: theme.colors.danger }}>
+                  {gameOver
+                    ? 'Dernier cœur perdu'
+                    : `− 1 cœur · ${solo.lives} restant${solo.lives > 1 ? 's' : ''}`}
                 </Txt>
               ) : null}
               <Txt variant="caption" tone="muted" center>
@@ -314,54 +359,40 @@ export function SoloScreen() {
           </View>
 
           <Button
-            label={isLast ? 'Voir le résultat' : 'Question suivante'}
-            icon={isLast ? 'trophy' : 'arrow-forward'}
+            label={gameOver ? 'Voir le résultat' : 'Question suivante'}
+            icon={gameOver ? 'trophy' : 'arrow-forward'}
             size="lg"
             full
             onPress={solo.next}
           />
 
-          <Button
-            label="Abandonner la partie"
-            icon="close"
-            variant="ghost"
-            full
-            onPress={() =>
-              Alert.alert(
-                'Abandonner ?',
-                'La partie en cours sera perdue. Votre score ne sera pas enregistré.',
-                [
-                  { text: 'Continuer à jouer', style: 'cancel' },
-                  {
-                    text: 'Abandonner',
-                    style: 'destructive',
-                    onPress: () => {
-                      solo.restart();
-                      router.replace('/');
-                    },
-                  },
-                ],
-              )
-            }
-          />
+          {gameOver ? null : (
+            <Button
+              label="Abandonner la partie"
+              icon="close"
+              variant="ghost"
+              full
+              onPress={abandonAlert}
+            />
+          )}
         </ScrollView>
       </Screen>
     );
   }
 
   // ─── FINISHED ─────────────────────────────────────────────────────────────
-  const pct =
-    solo.questions.length > 0
-      ? Math.round((solo.correct / solo.questions.length) * 100)
-      : 0;
+  const answered = solo.results.length;
+  const pct = answered > 0 ? Math.round((solo.correct / answered) * 100) : 0;
 
+  // Endless: the run is measured by how far it went, not by a percentage —
+  // three wrong answers is the floor of every game, whatever its length.
   const medal =
-    pct >= 90 ? '🥇' : pct >= 70 ? '🥈' : pct >= 50 ? '🥉' : '💪';
+    solo.correct >= 30 ? '🥇' : solo.correct >= 20 ? '🥈' : solo.correct >= 10 ? '🥉' : '💪';
 
   return (
     <Screen>
       <Header
-        title="Résultat"
+        title="Partie terminée"
         subtitle={`${DIFFICULTY_LABELS[solo.config.difficulty]} · ${CATEGORY_LABELS[solo.config.category]}`}
         onBack={() => {
           solo.restart();
@@ -372,27 +403,27 @@ export function SoloScreen() {
         <MotiView {...fadeInUp}>
           <Card glow style={styles.finishedHero}>
             <Txt style={styles.medal}>{medal}</Txt>
+            <Hearts lives={0} max={MAX_LIVES} size={22} />
             <Txt variant="caption" tone="muted" center>
               SCORE FINAL
             </Txt>
             <Txt style={[styles.bigScore, { color: theme.colors.primary }]}>{solo.score}</Txt>
             <Txt variant="body" center tone="muted">
-              points
+              {solo.correct} bonne{solo.correct > 1 ? 's' : ''} réponse
+              {solo.correct > 1 ? 's' : ''} avant les 3 cœurs
             </Txt>
           </Card>
         </MotiView>
 
         <View style={styles.statRow}>
           <Card style={styles.statCard}>
-            <Txt style={[styles.statValue, { color: theme.colors.success }]}>
-              {solo.correct}
-            </Txt>
+            <Txt style={styles.statValue}>{answered}</Txt>
             <Txt variant="caption" tone="muted" center>
-              Bonnes{'\n'}réponses
+              Questions{'\n'}jouées
             </Txt>
           </Card>
           <Card style={styles.statCard}>
-            <Txt style={styles.statValue}>{pct}%</Txt>
+            <Txt style={[styles.statValue, { color: theme.colors.success }]}>{pct}%</Txt>
             <Txt variant="caption" tone="muted" center>
               Taux de{'\n'}réussite
             </Txt>
@@ -426,6 +457,7 @@ export function SoloScreen() {
 const styles = StyleSheet.create({
   scroll: { paddingBottom: SPACING.xxl, gap: SPACING.md },
   section: { gap: SPACING.md },
+  rulesCard: { gap: SPACING.sm, alignItems: 'center', padding: SPACING.lg },
   // Question phase: fixed layout (no scroll), options fill remaining height.
   questionWrap: { flex: 1, gap: SPACING.md, paddingBottom: SPACING.md },
   optionsFill: { flex: 1, gap: SPACING.sm },
@@ -435,6 +467,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   // Reveal phase
+  revealTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
   resultCard: { gap: SPACING.sm, alignItems: 'center', padding: SPACING.lg },
   options: { gap: SPACING.sm },
   // Finished phase

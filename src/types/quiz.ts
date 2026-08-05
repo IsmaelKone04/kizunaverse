@@ -81,15 +81,22 @@ export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   extreme: 'Extrême',
 };
 
-/** Per-difficulty timer (seconds) and base score. Difficulty influences timer + scoring. */
+/**
+ * Per-difficulty timer (seconds) and base score. Difficulty influences timer + scoring.
+ *
+ * The clock still shortens as the difficulty rises — that pressure is the point —
+ * but every level now clears its own reading time. A prompt plus four options runs
+ * to about 140 characters at `extreme`, roughly eight seconds of careful reading,
+ * so the previous ten seconds left almost nothing for actually thinking.
+ */
 export const DIFFICULTY_CONFIG: Record<
   Difficulty,
   { durationSec: number; baseScore: number; color: string }
 > = {
-  easy: { durationSec: 25, baseScore: 100, color: '#3DDC97' },
-  medium: { durationSec: 20, baseScore: 150, color: '#F2C14E' },
-  hard: { durationSec: 15, baseScore: 220, color: '#F2784B' },
-  extreme: { durationSec: 10, baseScore: 320, color: '#FF4D6D' },
+  easy: { durationSec: 30, baseScore: 100, color: '#3DDC97' },
+  medium: { durationSec: 26, baseScore: 150, color: '#F2C14E' },
+  hard: { durationSec: 23, baseScore: 220, color: '#F2784B' },
+  extreme: { durationSec: 20, baseScore: 320, color: '#FF4D6D' },
 };
 
 export function toPublicQuestion(q: Question): PublicQuestion {

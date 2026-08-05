@@ -17,6 +17,7 @@ export * from './QuestionView';
 export * from './Header';
 export * from './StatTile';
 export * from './Confetti';
+export * from './Hearts';
 export * from './GameExtras';
 export * from './EmptyState';
 export * from './Score';

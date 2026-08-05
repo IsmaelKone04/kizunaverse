@@ -10,7 +10,8 @@ import { Txt } from './Txt';
 interface QuestionViewProps {
   question: PublicQuestion;
   index: number;
-  total: number;
+  /** Omitted in endless solo, where there is no last question to count towards. */
+  total?: number;
   /**
    * Fit a fixed layout: tighter spacing, a prompt sized to its own length and
    * clamped in height, and a card that gives way rather than pushing the
@@ -34,7 +35,8 @@ export function QuestionView({ question, index, total, compact }: QuestionViewPr
             are in the match — is actually consulted mid-round. */}
         <View style={styles.meta}>
           <Txt variant="label" tone="primary">
-            Q{index + 1}/{total}
+            Q{index + 1}
+            {total != null ? `/${total}` : ''}
           </Txt>
           <View
             style={[
