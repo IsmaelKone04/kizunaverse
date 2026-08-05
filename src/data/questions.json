@@ -5,12 +5,12 @@
     "difficulty": "easy",
     "prompt": "Quel est le rêve de Naruto Uzumaki ?",
     "options": [
-      "Quitter le village",
       "Devenir Hokage",
+      "Quitter le village",
       "Devenir médecin",
       "Détruire Konoha"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "naruto",
     "explanation": "Naruto veut devenir Hokage pour être reconnu de tous."
   },
@@ -50,11 +50,11 @@
     "prompt": "Qui est le sensei de l'équipe 7 ?",
     "options": [
       "Iruka",
-      "Kakashi Hatake",
+      "Guy",
       "Asuma",
-      "Guy"
+      "Kakashi Hatake"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "naruto"
   },
   {
@@ -63,12 +63,12 @@
     "difficulty": "medium",
     "prompt": "Quel est le nom du village caché de la feuille ?",
     "options": [
-      "Suna",
+      "Konoha",
       "Kiri",
       "Iwa",
-      "Konoha"
+      "Suna"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "naruto"
   },
   {
@@ -77,12 +77,12 @@
     "difficulty": "medium",
     "prompt": "Quel Sannin est le maître de Naruto ?",
     "options": [
-      "Jiraiya",
+      "Hiruzen",
       "Tsunade",
       "Orochimaru",
-      "Hiruzen"
+      "Jiraiya"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "naruto"
   },
   {
@@ -105,12 +105,12 @@
     "difficulty": "hard",
     "prompt": "Quelle technique interdite Naruto apprend-il du parchemin au début ?",
     "options": [
-      "Chidori",
-      "Rasengan",
       "Multiclonage",
+      "Rasengan",
+      "Chidori",
       "Kamui"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "naruto"
   },
   {
@@ -119,12 +119,12 @@
     "difficulty": "extreme",
     "prompt": "Qui a créé le Rasengan ?",
     "options": [
-      "Minato Namikaze",
+      "Jiraiya",
       "Hashirama",
       "Tobirama",
-      "Jiraiya"
+      "Minato Namikaze"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "naruto",
     "explanation": "Minato, le 4e Hokage, a créé le Rasengan."
   },
@@ -136,10 +136,10 @@
     "options": [
       "Empereur de la Marine",
       "Maître sabreur",
-      "Le Roi des Pirates",
-      "Amiral"
+      "Amiral",
+      "Le Roi des Pirates"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "onepiece"
   },
   {
@@ -148,12 +148,12 @@
     "difficulty": "easy",
     "prompt": "Quel fruit du démon Luffy a-t-il mangé ?",
     "options": [
-      "Gomu Gomu (caoutchouc)",
+      "Gura Gura",
       "Hito Hito",
       "Mera Mera",
-      "Gura Gura"
+      "Gomu Gomu (caoutchouc)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "onepiece"
   },
   {
@@ -164,10 +164,10 @@
     "options": [
       "Un",
       "Quatre",
-      "Trois",
-      "Deux"
+      "Deux",
+      "Trois"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "onepiece",
     "explanation": "Le style Santoryu : trois sabres."
   },
@@ -177,12 +177,12 @@
     "difficulty": "medium",
     "prompt": "Comment s'appelle l'équipage de Luffy ?",
     "options": [
-      "Les Chapeaux de Paille",
       "Les Barbe Blanche",
+      "Les Chapeaux de Paille",
       "Les Roux",
       "Les Big Mom"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "onepiece"
   },
   {
@@ -219,12 +219,12 @@
     "difficulty": "hard",
     "prompt": "Qui a offert son chapeau de paille à Luffy ?",
     "options": [
-      "Shanks le Roux",
       "Garp",
+      "Shanks le Roux",
       "Rayleigh",
       "Gold Roger"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "onepiece"
   },
   {
@@ -234,11 +234,11 @@
     "prompt": "Quel est le vrai nom de l'arme antique 'Pluton' évoquée à Water Seven ?",
     "options": [
       "Une épée",
-      "Un fruit",
+      "Un cuirassé",
       "Une île",
-      "Un cuirassé"
+      "Un fruit"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "onepiece",
     "explanation": "Pluton est une arme antique de type cuirassé."
   },
@@ -248,12 +248,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le nom complet du dernier Roi des Pirates ?",
     "options": [
-      "Silvers Rayleigh",
       "Gol D. Roger",
+      "Silvers Rayleigh",
       "Edward Newgate",
       "Monkey D. Dragon"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "onepiece"
   },
   {
@@ -263,11 +263,11 @@
     "prompt": "Quelle est l'attaque signature de Son Goku ?",
     "options": [
       "Genkidama",
-      "Kamehameha",
       "Galick Gun",
+      "Kamehameha",
       "Final Flash"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "dragonball"
   },
   {
@@ -276,12 +276,12 @@
     "difficulty": "easy",
     "prompt": "Que faut-il réunir pour invoquer Shenron ?",
     "options": [
-      "7 Dragon Balls",
-      "5 cristaux",
+      "3 anneaux",
       "4 sceaux",
-      "3 anneaux"
+      "5 cristaux",
+      "7 Dragon Balls"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "dragonball"
   },
   {
@@ -292,10 +292,10 @@
     "options": [
       "Namek",
       "Humain",
-      "Majin",
-      "Saiyan"
+      "Saiyan",
+      "Majin"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "dragonball"
   },
   {
@@ -304,12 +304,12 @@
     "difficulty": "medium",
     "prompt": "Qui est le prince des Saiyans ?",
     "options": [
-      "Raditz",
+      "Vegeta",
       "Broly",
       "Nappa",
-      "Vegeta"
+      "Raditz"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "dragonball"
   },
   {
@@ -318,12 +318,12 @@
     "difficulty": "medium",
     "prompt": "Comment s'appelle la fusion de Goku et Vegeta via les Potara ?",
     "options": [
-      "Vegeto",
-      "Gogeta",
       "Gotenks",
+      "Gogeta",
+      "Vegeto",
       "Gohan"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "dragonball"
   },
   {
@@ -333,11 +333,11 @@
     "prompt": "Quel est le nom de la planète d'origine des Saiyans ?",
     "options": [
       "Kaio",
-      "Vegeta",
       "Namek",
+      "Vegeta",
       "Terre"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "dragonball"
   },
   {
@@ -346,12 +346,12 @@
     "difficulty": "extreme",
     "prompt": "Dans Dragon Ball Super, quel ange entraîne Goku et Vegeta ?",
     "options": [
-      "Whis",
-      "Champa",
       "Vados",
+      "Champa",
+      "Whis",
       "Beerus"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "dragonball"
   },
   {
@@ -361,11 +361,11 @@
     "prompt": "Quel est le métier surnaturel d'Ichigo Kurosaki ?",
     "options": [
       "Arrancar",
-      "Espada",
       "Shinigami",
+      "Espada",
       "Quincy"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "bleach"
   },
   {
@@ -417,11 +417,11 @@
     "prompt": "Quel objet Yuji Itadori avale-t-il au début ?",
     "options": [
       "Un talisman",
-      "Une dent",
+      "Un doigt de Sukuna",
       "Une perle",
-      "Un doigt de Sukuna"
+      "Une dent"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "jjk"
   },
   {
@@ -431,11 +431,11 @@
     "prompt": "Qui est le professeur surpuissant aux yeux bandés ?",
     "options": [
       "Yaga",
-      "Nanami",
       "Satoru Gojo",
+      "Nanami",
       "Suguru Geto"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "jjk"
   },
   {
@@ -474,11 +474,11 @@
     "prompt": "Quel est le but de Tanjiro ?",
     "options": [
       "Devenir pilier",
-      "Rendre sa soeur humaine",
+      "Quitter le corps",
       "Tuer Muzan d'abord",
-      "Quitter le corps"
+      "Rendre sa soeur humaine"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "demonslayer"
   },
   {
@@ -489,10 +489,10 @@
     "options": [
       "Souffle du Tonnerre",
       "Souffle du Vent",
-      "Souffle de l'Eau",
-      "Souffle du Feu"
+      "Souffle du Feu",
+      "Souffle de l'Eau"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "demonslayer"
   },
   {
@@ -503,10 +503,10 @@
     "options": [
       "Mitsuri",
       "Shinobu",
-      "Kanao",
-      "Nezuko"
+      "Nezuko",
+      "Kanao"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "demonslayer"
   },
   {
@@ -517,10 +517,10 @@
     "options": [
       "Akaza",
       "Gyutaro",
-      "Daki",
-      "Enmu"
+      "Enmu",
+      "Daki"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "demonslayer"
   },
   {
@@ -530,11 +530,11 @@
     "prompt": "Quel est le nom du démon originel, ennemi juré des pourfendeurs ?",
     "options": [
       "Kokushibo",
-      "Kaigaku",
       "Muzan Kibutsuji",
+      "Kaigaku",
       "Doma"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "demonslayer"
   },
   {
@@ -558,11 +558,11 @@
     "prompt": "Comment s'appelle le héros qui peut se transformer en Titan ?",
     "options": [
       "Connie",
-      "Armin",
       "Eren Jäger",
+      "Armin",
       "Jean"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "snk"
   },
   {
@@ -573,10 +573,10 @@
     "options": [
       "Mur Utopia",
       "Mur Sina",
-      "Mur Maria",
-      "Mur Rose"
+      "Mur Rose",
+      "Mur Maria"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "snk"
   },
   {
@@ -613,12 +613,12 @@
     "difficulty": "easy",
     "prompt": "Que cherche Gon dans Hunter x Hunter ?",
     "options": [
-      "Son père Ging",
-      "Un trésor",
       "La vengeance",
+      "Un trésor",
+      "Son père Ging",
       "Le pouvoir absolu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -627,12 +627,12 @@
     "difficulty": "medium",
     "prompt": "Quel est le meilleur ami de Gon ?",
     "options": [
-      "Kurapika",
-      "Leorio",
       "Killua",
+      "Leorio",
+      "Kurapika",
       "Hisoka"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -655,12 +655,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le nom du roi des Fourmis Chimères ?",
     "options": [
-      "Shaiapouf",
       "Meruem",
+      "Shaiapouf",
       "Neferpitou",
       "Youpi"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -683,12 +683,12 @@
     "difficulty": "medium",
     "prompt": "Quel est le but du projet Blue Lock ?",
     "options": [
-      "Créer le meilleur attaquant du monde",
       "Former des gardiens",
+      "Créer le meilleur attaquant du monde",
       "Gagner la Coupe",
       "Recruter des arbitres"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -697,12 +697,12 @@
     "difficulty": "hard",
     "prompt": "Qui est le protagoniste de Blue Lock ?",
     "options": [
-      "Seishiro Nagi",
       "Yoichi Isagi",
+      "Seishiro Nagi",
       "Rensuke Kunigami",
       "Meguru Bachira"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -711,12 +711,12 @@
     "difficulty": "easy",
     "prompt": "Quel pouvoir possède Takemichi dans Tokyo Revengers ?",
     "options": [
-      "Voyager dans le temps",
+      "Se téléporter",
       "Lire les pensées",
       "Voler",
-      "Se téléporter"
+      "Voyager dans le temps"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -725,12 +725,12 @@
     "difficulty": "medium",
     "prompt": "Comment s'appelle le gang dirigé par Mikey ?",
     "options": [
-      "Black Dragon",
+      "Tokyo Manji (Toman)",
       "Tenjiku",
       "Valhalla",
-      "Tokyo Manji (Toman)"
+      "Black Dragon"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -739,12 +739,12 @@
     "difficulty": "hard",
     "prompt": "Qui est le bras droit de Mikey, surnommé 'Draken' ?",
     "options": [
-      "Chifuyu",
+      "Ken Ryuguji",
       "Baji",
       "Kazutora",
-      "Ken Ryuguji"
+      "Chifuyu"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -754,11 +754,11 @@
     "prompt": "Quel est le rang initial du chasseur Sung Jinwoo ?",
     "options": [
       "B",
-      "E (le plus faible)",
+      "S",
       "A",
-      "S"
+      "E (le plus faible)"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "sololeveling"
   },
   {
@@ -768,11 +768,11 @@
     "prompt": "Quel pouvoir unique obtient Sung Jinwoo ?",
     "options": [
       "Le feu",
-      "La glace",
       "Invoquer une armée d'ombres",
+      "La glace",
       "La téléportation seule"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "sololeveling"
   },
   {
@@ -781,12 +781,12 @@
     "difficulty": "hard",
     "prompt": "Comment s'appelle le système qui fait progresser Jinwoo ?",
     "options": [
-      "Le Système (Joueur)",
-      "La Tour",
       "Le Donjon",
+      "La Tour",
+      "Le Système (Joueur)",
       "La Guilde"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "sololeveling"
   },
   {
@@ -795,12 +795,12 @@
     "difficulty": "easy",
     "prompt": "Quel est le rêve d'Asta dans Black Clover ?",
     "options": [
-      "Devenir roi pirate",
+      "Devenir Empereur-Mage",
       "Détruire la magie",
       "Quitter le royaume",
-      "Devenir Empereur-Mage"
+      "Devenir roi pirate"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -838,11 +838,11 @@
     "prompt": "Quel est le métier secret de Loid Forger ?",
     "options": [
       "Professeur",
-      "Médecin uniquement",
+      "Espion",
       "Policier",
-      "Espion"
+      "Médecin uniquement"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -907,12 +907,12 @@
     "difficulty": "hard",
     "prompt": "Quel Stand peut arrêter le temps dans Stardust Crusaders ?",
     "options": [
-      "Gold Experience",
+      "The World (DIO)",
       "Star Platinum aussi",
       "Killer Queen",
-      "The World (DIO)"
+      "Gold Experience"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -921,12 +921,12 @@
     "difficulty": "easy",
     "prompt": "Que se passe-t-il si on écrit un nom dans le Death Note ?",
     "options": [
-      "La personne meurt",
-      "Elle disparaît",
       "Elle s'endort",
+      "Elle disparaît",
+      "La personne meurt",
       "Elle oublie tout"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "deathnote"
   },
   {
@@ -935,12 +935,12 @@
     "difficulty": "easy",
     "prompt": "Quel est le pseudo du détective qui traque Kira ?",
     "options": [
-      "Near",
+      "L",
       "Watari",
       "Mello",
-      "L"
+      "Near"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "deathnote"
   },
   {
@@ -965,10 +965,10 @@
     "options": [
       "Les fraises",
       "Les raisins",
-      "Les pommes",
-      "Les cerises"
+      "Les cerises",
+      "Les pommes"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "deathnote"
   },
   {
@@ -978,11 +978,11 @@
     "prompt": "Que mangent les goules dans Tokyo Ghoul ?",
     "options": [
       "Des légumes",
-      "Du métal",
       "De la chair humaine",
+      "Du métal",
       "Rien"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -993,10 +993,10 @@
     "options": [
       "Amon",
       "Touka",
-      "Ken Kaneki",
-      "Tsukiyama"
+      "Tsukiyama",
+      "Ken Kaneki"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -1007,10 +1007,10 @@
     "options": [
       "Le nen",
       "Le stand",
-      "Le kagune",
-      "Le zanpakuto"
+      "Le zanpakuto",
+      "Le kagune"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -1020,11 +1020,11 @@
     "prompt": "Dans Sword Art Online, que risquent les joueurs piégés ?",
     "options": [
       "Perdre des points",
-      "Mourir en vrai",
+      "Rien",
       "Être bannis",
-      "Rien"
+      "Mourir en vrai"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -1034,11 +1034,11 @@
     "prompt": "Quel est le pseudo du héros de SAO ?",
     "options": [
       "Asuna",
-      "Klein",
+      "Kirito",
       "Agil",
-      "Kirito"
+      "Klein"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -1062,11 +1062,11 @@
     "prompt": "Dans Mashle, qu'est-ce qui rend Mash différent dans un monde de magie ?",
     "options": [
       "Il lit l'esprit",
-      "Il vole",
+      "Il n'a aucune magie (que des muscles)",
       "Il a trop de magie",
-      "Il n'a aucune magie (que des muscles)"
+      "Il vole"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -1075,12 +1075,12 @@
     "difficulty": "hard",
     "prompt": "Dans Fate/stay night, comment appelle-t-on les invocateurs des Servants ?",
     "options": [
-      "Les Rulers",
+      "Les Masters",
       "Les Casters",
       "Les Magus",
-      "Les Masters"
+      "Les Rulers"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -1091,10 +1091,10 @@
     "options": [
       "Toon",
       "Cartoon",
-      "Anime",
-      "Comics"
+      "Comics",
+      "Anime"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -1103,12 +1103,12 @@
     "difficulty": "easy",
     "prompt": "Comment appelle-t-on une bande dessinée japonaise ?",
     "options": [
-      "Manga",
-      "Webtoon",
       "Strip",
+      "Webtoon",
+      "Manga",
       "Comics"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -1117,12 +1117,12 @@
     "difficulty": "medium",
     "prompt": "Quel studio a produit l'anime Demon Slayer ?",
     "options": [
-      "Toei",
       "Ufotable",
+      "Toei",
       "MAPPA",
       "Bones"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -1161,10 +1161,10 @@
     "options": [
       "Yoshihiro Togashi",
       "Eiichiro Oda",
-      "Kentaro Miura",
-      "Akira Toriyama"
+      "Akira Toriyama",
+      "Kentaro Miura"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -1173,12 +1173,12 @@
     "difficulty": "extreme",
     "prompt": "Quel mangaka a créé Berserk ?",
     "options": [
-      "Hajime Isayama",
       "Kentaro Miura",
+      "Hajime Isayama",
       "Gege Akutami",
       "Sui Ishida"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -1188,11 +1188,11 @@
     "prompt": "Dans My Hero Academia, comment appelle-t-on les super-pouvoirs ?",
     "options": [
       "Les Haki",
-      "Les Nen",
+      "Les Alters (Quirks)",
       "Les Stands",
-      "Les Alters (Quirks)"
+      "Les Nen"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -1243,12 +1243,12 @@
     "difficulty": "easy",
     "prompt": "Dans Pokémon (anime), quel est le Pokémon fétiche de Sacha ?",
     "options": [
-      "Bulbizarre",
+      "Pikachu",
       "Carapuce",
       "Salamèche",
-      "Pikachu"
+      "Bulbizarre"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -1258,11 +1258,11 @@
     "prompt": "Dans Fairy Tail, à quelle guilde appartient Natsu ?",
     "options": [
       "Lamia Scale",
-      "Phantom Lord",
       "Fairy Tail",
+      "Phantom Lord",
       "Sabertooth"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -1271,12 +1271,12 @@
     "difficulty": "medium",
     "prompt": "Dans Fullmetal Alchemist, que cherchent les frères Elric ?",
     "options": [
-      "L'Eden",
       "La Pierre Philosophale",
+      "L'Eden",
       "Les Dragon Balls",
       "Le One Piece"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -1287,10 +1287,10 @@
     "options": [
       "La glace",
       "Voler",
-      "La force",
-      "Le Geass (donner un ordre absolu)"
+      "Le Geass (donner un ordre absolu)",
+      "La force"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -1300,11 +1300,11 @@
     "prompt": "Quelle est la couleur de la tenue emblématique de Naruto adulte ?",
     "options": [
       "Vert",
-      "Bleu et blanc",
       "Orange et noir",
+      "Bleu et blanc",
       "Rouge et noir"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "naruto"
   },
   {
@@ -1313,12 +1313,12 @@
     "difficulty": "medium",
     "prompt": "Comment s'appelle le médecin renne de l'équipage de Luffy ?",
     "options": [
-      "Jinbe",
+      "Chopper",
       "Brook",
       "Franky",
-      "Chopper"
+      "Jinbe"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "onepiece"
   },
   {
@@ -1327,12 +1327,12 @@
     "difficulty": "hard",
     "prompt": "Qui est le meilleur ami décédé de Gojo, devenu antagoniste ?",
     "options": [
-      "Mahito",
+      "Suguru Geto",
       "Toji",
       "Kenjaku",
-      "Suguru Geto"
+      "Mahito"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "jjk"
   },
   {
@@ -1343,10 +1343,10 @@
     "options": [
       "Pan",
       "Trunks",
-      "Goten",
-      "Gohan"
+      "Gohan",
+      "Goten"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "dragonball"
   },
   {
@@ -1356,11 +1356,11 @@
     "prompt": "Quel groupe d'élite Levi dirige-t-il ?",
     "options": [
       "La Garnison",
-      "La Police Militaire",
+      "Le Bataillon d'exploration",
       "La Brigade Spéciale",
-      "Le Bataillon d'exploration"
+      "La Police Militaire"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "snk"
   },
   {
@@ -1384,11 +1384,11 @@
     "prompt": "Dans Bob l'éponge, où habite Bob ?",
     "options": [
       "Dans un château",
-      "Dans une coquille",
       "Dans un ananas",
+      "Dans une coquille",
       "Dans un rocher"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "childhood"
   },
   {
@@ -1411,12 +1411,12 @@
     "difficulty": "easy",
     "prompt": "Dans Oggy et les cafards, contre qui Oggy se bat-il ?",
     "options": [
-      "Des cafards",
       "Des souris",
+      "Des cafards",
       "Des oiseaux",
       "Des chiens"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "childhood"
   },
   {
@@ -1425,12 +1425,12 @@
     "difficulty": "medium",
     "prompt": "Dans La Vie de palace de Zack et Cody, où vivent les jumeaux ?",
     "options": [
-      "Dans un hôtel",
-      "Dans un bateau",
       "Dans un manoir",
+      "Dans un bateau",
+      "Dans un hôtel",
       "Dans une école"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "childhood",
     "explanation": "L'hôtel Tipton."
   },
@@ -1440,12 +1440,12 @@
     "difficulty": "medium",
     "prompt": "Dans Camp Kikiwaka, où se déroule la série ?",
     "options": [
-      "À l'école",
-      "Sur une île déserte",
       "Dans un camp de vacances",
+      "Sur une île déserte",
+      "À l'école",
       "En ville"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "childhood"
   },
   {
@@ -1470,10 +1470,10 @@
     "options": [
       "La Team Plasma",
       "La Team Aqua",
-      "La Team Rocket",
-      "La Team Magma"
+      "La Team Magma",
+      "La Team Rocket"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "pokemon"
   },
   {
@@ -1498,10 +1498,10 @@
     "options": [
       "Quatre",
       "Cinq",
-      "Trois",
-      "Deux"
+      "Deux",
+      "Trois"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "childhood",
     "explanation": "Sam, Clover et Alex."
   },
@@ -1512,11 +1512,11 @@
     "prompt": "Dans Yu-Gi-Oh!, quel est le monstre fétiche de Yûgi ?",
     "options": [
       "Kuriboh",
-      "Le Magicien Sombre",
       "Exodia seul",
+      "Le Magicien Sombre",
       "Le Dragon Blanc aux Yeux Bleus"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "childhood"
   },
   {
@@ -1525,12 +1525,12 @@
     "difficulty": "hard",
     "prompt": "Dans Code Lyoko, comment s'appelle l'IA ennemie ?",
     "options": [
-      "SkyNet",
       "XANA",
+      "SkyNet",
       "HAL",
       "GLaDOS"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "childhood"
   },
   {
@@ -1539,12 +1539,12 @@
     "difficulty": "medium",
     "prompt": "Dans Code Lyoko, comment s'appelle l'amie virtuelle vivant dans Lyoko ?",
     "options": [
-      "Sissi",
+      "Aelita",
       "Emily",
       "Yumi",
-      "Aelita"
+      "Sissi"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "childhood"
   },
   {
@@ -1553,12 +1553,12 @@
     "difficulty": "easy",
     "prompt": "Dans Teen Titans, qui est le chef de l'équipe ?",
     "options": [
-      "Robin",
-      "Beast Boy",
       "Cyborg",
+      "Beast Boy",
+      "Robin",
       "Starfire"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "childhood"
   },
   {
@@ -1567,12 +1567,12 @@
     "difficulty": "medium",
     "prompt": "Dans Adventure Time, quels sont les deux héros principaux ?",
     "options": [
-      "Finn et Jake",
-      "Phineas et Ferb",
       "Tom et Jerry",
+      "Phineas et Ferb",
+      "Finn et Jake",
       "Mordecai et Rigby"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "childhood"
   },
   {
@@ -1581,12 +1581,12 @@
     "difficulty": "easy",
     "prompt": "Dans Adventure Time, quel animal est Jake ?",
     "options": [
-      "Un chien",
       "Un lapin",
+      "Un chien",
       "Un chat",
       "Un ours"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "childhood"
   },
   {
@@ -1609,12 +1609,12 @@
     "difficulty": "hard",
     "prompt": "Quel est le nom de famille de Hannah Montana dans la série ?",
     "options": [
-      "Stewart",
-      "Truscott",
       "Cyrus",
+      "Truscott",
+      "Stewart",
       "Montana"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "childhood",
     "explanation": "Miley Stewart."
   },
@@ -1624,12 +1624,12 @@
     "difficulty": "easy",
     "prompt": "Dans Bob l'éponge, qui est le meilleur ami (étoile de mer) ?",
     "options": [
-      "Patrick",
-      "Carlo",
       "Sandy",
+      "Carlo",
+      "Patrick",
       "M. Krabs"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "childhood"
   },
   {
@@ -1638,12 +1638,12 @@
     "difficulty": "medium",
     "prompt": "Dans Bob l'éponge, quel est le nom du fast-food où il travaille ?",
     "options": [
-      "Le Phare",
       "Le Crabe Croustillant",
+      "Le Phare",
       "Chez Plankton",
       "Le Seau Sale"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "childhood"
   },
   {
@@ -1652,12 +1652,12 @@
     "difficulty": "hard",
     "prompt": "Dans Bob l'éponge, quel est le secret que Plankton convoite ?",
     "options": [
-      "La spatule dorée",
       "La formule du pâté de crabe",
+      "La spatule dorée",
       "La recette du jus",
       "Le coffre-fort"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "childhood"
   },
   {
@@ -1681,11 +1681,11 @@
     "prompt": "Dans Pokémon, quel objet sert à capturer les Pokémon ?",
     "options": [
       "Le lasso",
-      "La Poké Ball",
+      "Le filet",
       "La cage",
-      "Le filet"
+      "La Poké Ball"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "childhood"
   },
   {
@@ -1722,12 +1722,12 @@
     "difficulty": "easy",
     "prompt": "Quel personnage vert et grognon vit à côté de Bob l'éponge ?",
     "options": [
-      "Patrick",
-      "M. Krabs",
       "Carlo",
+      "M. Krabs",
+      "Patrick",
       "Gary"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "childhood"
   },
   {
@@ -1738,10 +1738,10 @@
     "options": [
       "Un chat",
       "Un poisson",
-      "Un crabe",
-      "Gary l'escargot"
+      "Gary l'escargot",
+      "Un crabe"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "childhood"
   },
   {
@@ -1764,12 +1764,12 @@
     "difficulty": "medium",
     "prompt": "Quelle série Disney suit deux jumeaux dans un hôtel de luxe ?",
     "options": [
-      "Zack et Cody",
-      "Les Sorciers de Waverly Place",
       "Jessie",
+      "Les Sorciers de Waverly Place",
+      "Zack et Cody",
       "Hannah Montana"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "childhood"
   },
   {
@@ -1779,11 +1779,11 @@
     "prompt": "Dans Code Lyoko, comment les héros entrent-ils dans le monde virtuel ?",
     "options": [
       "Par un portail magique",
-      "En dormant",
       "Par le scanner du supercalculateur",
+      "En dormant",
       "Par un livre"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "childhood"
   },
   {
@@ -1792,12 +1792,12 @@
     "difficulty": "easy",
     "prompt": "Dans Stranger Things, comment s'appelle la jeune fille aux pouvoirs ?",
     "options": [
-      "Eleven (Onze)",
+      "Nancy",
       "Max",
       "Robin",
-      "Nancy"
+      "Eleven (Onze)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "movies"
   },
   {
@@ -1807,11 +1807,11 @@
     "prompt": "Dans Stranger Things, comment s'appelle la dimension parallèle ?",
     "options": [
       "Le Néant",
-      "Le Vide",
+      "Le Monde à l'Envers",
       "L'Autre Côté",
-      "Le Monde à l'Envers"
+      "Le Vide"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "movies"
   },
   {
@@ -1820,12 +1820,12 @@
     "difficulty": "easy",
     "prompt": "Dans Harry Potter, quelle est l'école de sorcellerie ?",
     "options": [
-      "Poudlard",
       "Durmstrang",
+      "Poudlard",
       "Ilvermorny",
       "Beauxbâtons"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "harrypotter"
   },
   {
@@ -1834,12 +1834,12 @@
     "difficulty": "easy",
     "prompt": "Quel est le sport sur balais dans Harry Potter ?",
     "options": [
-      "Le Quidditch",
       "Le Cognard",
+      "Le Quidditch",
       "Le Quaffle",
       "Le Vif"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "harrypotter"
   },
   {
@@ -1849,11 +1849,11 @@
     "prompt": "Comment s'appelle l'ennemi juré de Harry Potter ?",
     "options": [
       "Malefoy",
-      "Rogue",
       "Voldemort",
+      "Rogue",
       "Ombrage"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "harrypotter"
   },
   {
@@ -1863,11 +1863,11 @@
     "prompt": "Dans quelle maison Harry est-il réparti ?",
     "options": [
       "Poufsouffle",
-      "Serdaigle",
+      "Gryffondor",
       "Serpentard",
-      "Gryffondor"
+      "Serdaigle"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "harrypotter"
   },
   {
@@ -1876,12 +1876,12 @@
     "difficulty": "hard",
     "prompt": "Combien d'Horcruxes Voldemort a-t-il créés (volontairement) ?",
     "options": [
-      "Sept",
       "Six",
+      "Sept",
       "Huit",
       "Cinq"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "harrypotter",
     "explanation": "Six volontaires + Harry par accident."
   },
@@ -1891,12 +1891,12 @@
     "difficulty": "easy",
     "prompt": "Quel est le vrai nom d'Iron Man ?",
     "options": [
-      "Tony Stark",
-      "Peter Parker",
       "Steve Rogers",
+      "Peter Parker",
+      "Tony Stark",
       "Bruce Banner"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "marvel"
   },
   {
@@ -1906,11 +1906,11 @@
     "prompt": "Quel super-héros devient vert quand il est en colère ?",
     "options": [
       "Hawkeye",
-      "Thor",
       "Hulk",
+      "Thor",
       "Vision"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "marvel"
   },
   {
@@ -1919,12 +1919,12 @@
     "difficulty": "medium",
     "prompt": "Comment s'appelle l'équipe de super-héros de Marvel ?",
     "options": [
-      "Les Avengers",
+      "La Justice League",
       "Les X-Men seuls",
       "Les Eternels",
-      "La Justice League"
+      "Les Avengers"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "marvel"
   },
   {
@@ -1934,11 +1934,11 @@
     "prompt": "Quel méchant cherche les Pierres d'Infinité ?",
     "options": [
       "Dormammu",
-      "Thanos",
       "Loki",
+      "Thanos",
       "Ultron"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "marvel"
   },
   {
@@ -1947,12 +1947,12 @@
     "difficulty": "hard",
     "prompt": "Dans Avengers Endgame, quelle phrase Tony Stark prononce-t-il en claquant des doigts ?",
     "options": [
-      "Wakanda forever",
+      "I am Iron Man",
       "Avengers assemble",
       "I love you 3000",
-      "I am Iron Man"
+      "Wakanda forever"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "marvel"
   },
   {
@@ -1962,11 +1962,11 @@
     "prompt": "Dans DC, qui est l'homme chauve-souris ?",
     "options": [
       "Flash",
-      "Batman",
       "Aquaman",
+      "Batman",
       "Superman"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "movies"
   },
   {
@@ -1975,12 +1975,12 @@
     "difficulty": "medium",
     "prompt": "Quelle est la ville protégée par Batman ?",
     "options": [
-      "Central City",
       "Gotham",
+      "Central City",
       "Metropolis",
       "Star City"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "movies"
   },
   {
@@ -2004,11 +2004,11 @@
     "prompt": "Qui est le père de Luke Skywalker ?",
     "options": [
       "Palpatine",
-      "Obi-Wan",
+      "Dark Vador",
       "Yoda",
-      "Dark Vador"
+      "Obi-Wan"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "starwars"
   },
   {
@@ -2031,12 +2031,12 @@
     "difficulty": "easy",
     "prompt": "Dans Squid Game, que gagnent les survivants des jeux ?",
     "options": [
-      "De l'argent",
-      "Une île",
       "La liberté seule",
+      "Une île",
+      "De l'argent",
       "Un trône"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "movies"
   },
   {
@@ -2045,12 +2045,12 @@
     "difficulty": "medium",
     "prompt": "Quel jeu d'enfants ouvre la série Squid Game ?",
     "options": [
-      "1, 2, 3 Soleil",
-      "La marelle",
       "Cache-cache",
+      "La marelle",
+      "1, 2, 3 Soleil",
       "Le billes"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "movies"
   },
   {
@@ -2059,12 +2059,12 @@
     "difficulty": "easy",
     "prompt": "Dans Wednesday (Netflix), de quelle famille vient Wednesday ?",
     "options": [
-      "Les Munster",
       "La famille Addams",
+      "Les Munster",
       "Les Cullen",
       "Les Stark"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "movies"
   },
   {
@@ -2088,11 +2088,11 @@
     "prompt": "Dans Descendants (Disney), de qui descendent les héros ?",
     "options": [
       "Des fées",
-      "Des méchants Disney",
+      "Des princesses",
       "Des rois",
-      "Des princesses"
+      "Des méchants Disney"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "movies"
   },
   {
@@ -2101,12 +2101,12 @@
     "difficulty": "medium",
     "prompt": "Dans Jurassic World/Park, quels animaux sont l'attraction ?",
     "options": [
-      "Des dinosaures",
-      "Des dragons",
       "Des mammouths",
+      "Des dragons",
+      "Des dinosaures",
       "Des aliens"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "movies"
   },
   {
@@ -2115,12 +2115,12 @@
     "difficulty": "easy",
     "prompt": "Dans Chucky, qu'est-ce que Chucky ?",
     "options": [
-      "Une poupée tueuse",
-      "Un fantôme",
       "Un clown",
+      "Un fantôme",
+      "Une poupée tueuse",
       "Un loup-garou"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "horror"
   },
   {
@@ -2129,12 +2129,12 @@
     "difficulty": "medium",
     "prompt": "Dans Conjuring, quel est le métier du couple Warren ?",
     "options": [
-      "Enquêteurs du paranormal",
       "Prêtres",
+      "Enquêteurs du paranormal",
       "Policiers",
       "Médecins"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "horror"
   },
   {
@@ -2145,10 +2145,10 @@
     "options": [
       "Chucky",
       "Brahms",
-      "Annabelle",
-      "Slappy"
+      "Slappy",
+      "Annabelle"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "horror"
   },
   {
@@ -2159,10 +2159,10 @@
     "options": [
       "La rue",
       "L'honneur",
-      "La famille",
-      "La vitesse"
+      "La vitesse",
+      "La famille"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "movies"
   },
   {
@@ -2199,12 +2199,12 @@
     "difficulty": "medium",
     "prompt": "Comment s'appellent les meilleurs amis de Harry ?",
     "options": [
-      "Ron et Hermione",
+      "Fred et George",
       "Dean et Seamus",
       "Drago et Neville",
-      "Fred et George"
+      "Ron et Hermione"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "harrypotter"
   },
   {
@@ -2213,12 +2213,12 @@
     "difficulty": "hard",
     "prompt": "Quel est le nom du chasseur de primes père de Boba Fett ?",
     "options": [
-      "Cad Bane",
       "Jango Fett",
+      "Cad Bane",
       "Greedo",
       "Din Djarin"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "starwars"
   },
   {
@@ -2227,12 +2227,12 @@
     "difficulty": "easy",
     "prompt": "Dans Spider-Man, quelle ville Peter Parker protège-t-il ?",
     "options": [
-      "New York",
       "Los Angeles",
+      "New York",
       "Gotham",
       "Chicago"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "movies"
   },
   {
@@ -2241,12 +2241,12 @@
     "difficulty": "medium",
     "prompt": "Quelle plateforme a produit la série Squid Game ?",
     "options": [
-      "Netflix",
       "HBO",
+      "Netflix",
       "Amazon",
       "Disney+"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "movies"
   },
   {
@@ -2255,12 +2255,12 @@
     "difficulty": "medium",
     "prompt": "L'opening 'Guren no Yumiya' (Flèche cramoisie) appartient à quel anime ?",
     "options": [
-      "L'Attaque des Titans",
-      "Naruto",
       "One Piece",
+      "Naruto",
+      "L'Attaque des Titans",
       "Bleach"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "snk"
   },
   {
@@ -2271,10 +2271,10 @@
     "options": [
       "One Piece",
       "Bleach",
-      "Fairy Tail",
-      "Naruto Shippuden"
+      "Naruto Shippuden",
+      "Fairy Tail"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "naruto"
   },
   {
@@ -2283,12 +2283,12 @@
     "difficulty": "easy",
     "prompt": "'We Are!' est le tout premier opening de quel anime ?",
     "options": [
-      "Dragon Ball",
+      "One Piece",
       "Naruto",
       "Bleach",
-      "One Piece"
+      "Dragon Ball"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "onepiece"
   },
   {
@@ -2297,12 +2297,12 @@
     "difficulty": "hard",
     "prompt": "'Kaikai Kitan' de Eve est l'opening de quel anime ?",
     "options": [
-      "Tokyo Revengers",
-      "Demon Slayer",
       "Jujutsu Kaisen",
+      "Demon Slayer",
+      "Tokyo Revengers",
       "Chainsaw Man"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "jjk"
   },
   {
@@ -2311,12 +2311,12 @@
     "difficulty": "medium",
     "prompt": "'Gurenge' de LiSA accompagne quel anime ?",
     "options": [
-      "Demon Slayer",
-      "Bleach",
       "Fate",
+      "Bleach",
+      "Demon Slayer",
       "SAO"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "demonslayer"
   },
   {
@@ -2325,12 +2325,12 @@
     "difficulty": "hard",
     "prompt": "'Cha-La Head-Cha-La' est le générique mythique de quelle série ?",
     "options": [
-      "Dragon Ball Super",
-      "Saint Seiya",
       "Dragon Ball Z",
+      "Saint Seiya",
+      "Dragon Ball Super",
       "Naruto"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -2340,11 +2340,11 @@
     "prompt": "'*~Asterisk~' de Orange Range est le 1er opening de quel anime ?",
     "options": [
       "Naruto",
-      "One Piece",
       "Bleach",
+      "One Piece",
       "Death Note"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "bleach"
   },
   {
@@ -2353,12 +2353,12 @@
     "difficulty": "hard",
     "prompt": "'The Rumbling' de SiM est l'opening final de quel anime ?",
     "options": [
-      "Jujutsu Kaisen",
+      "L'Attaque des Titans",
       "Vinland Saga",
       "Chainsaw Man",
-      "L'Attaque des Titans"
+      "Jujutsu Kaisen"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -2369,10 +2369,10 @@
     "options": [
       "Bleach",
       "Fairy Tail",
-      "One Piece",
-      "Naruto Shippuden"
+      "Naruto Shippuden",
+      "One Piece"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -2382,11 +2382,11 @@
     "prompt": "'Unravel' de TK est l'opening culte de quel anime ?",
     "options": [
       "Psycho-Pass",
-      "Death Note",
       "Tokyo Ghoul",
+      "Death Note",
       "Steins;Gate"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -2395,12 +2395,12 @@
     "difficulty": "medium",
     "prompt": "'Tank!' est le générique jazzy de quel anime culte ?",
     "options": [
-      "Trigun",
       "Cowboy Bebop",
+      "Trigun",
       "Akira",
       "Samurai Champloo"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -2409,12 +2409,12 @@
     "difficulty": "hard",
     "prompt": "Quel groupe interprète 'The WORLD', opening de Death Note ?",
     "options": [
-      "Nightmare",
-      "LiSA",
       "FLOW",
+      "LiSA",
+      "Nightmare",
       "Aqua Timez"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "deathnote"
   },
   {
@@ -2424,11 +2424,11 @@
     "prompt": "'Again' de YUI ouvre quel anime ?",
     "options": [
       "Bleach",
-      "Fullmetal Alchemist Brotherhood",
+      "One Piece",
       "Naruto",
-      "One Piece"
+      "Fullmetal Alchemist Brotherhood"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -2438,11 +2438,11 @@
     "prompt": "'Crossing Field' de LiSA est l'opening de quel anime ?",
     "options": [
       "Your Lie in April",
-      "Sword Art Online",
+      "Angel Beats",
       "Fate/Zero",
-      "Angel Beats"
+      "Sword Art Online"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -2451,12 +2451,12 @@
     "difficulty": "medium",
     "prompt": "'Sign' de FLOW est un opening de quel anime ?",
     "options": [
-      "Naruto Shippuden",
+      "Bleach",
       "One Piece",
       "Dragon Ball",
-      "Bleach"
+      "Naruto Shippuden"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -2465,12 +2465,12 @@
     "difficulty": "easy",
     "prompt": "Le générique 'Attrapez-les tous !' appartient à quel univers ?",
     "options": [
-      "Digimon",
-      "Beyblade",
       "Pokémon",
+      "Beyblade",
+      "Digimon",
       "Yu-Gi-Oh"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "pokemon"
   },
   {
@@ -2480,11 +2480,11 @@
     "prompt": "'Peace Sign' de Kenshi Yonezu est l'opening de quel anime ?",
     "options": [
       "Black Clover",
-      "Fire Force",
       "My Hero Academia",
+      "Fire Force",
       "Haikyuu"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -2493,12 +2493,12 @@
     "difficulty": "hard",
     "prompt": "'Kiss of Death' de Mika Nakashima x Hyde est l'opening de quel anime ?",
     "options": [
-      "Aldnoah Zero",
+      "Darling in the Franxx",
       "Code Geass",
       "Guilty Crown",
-      "Darling in the Franxx"
+      "Aldnoah Zero"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -2508,11 +2508,11 @@
     "prompt": "'Fighting Gold' est l'opening de quelle partie de JoJo ?",
     "options": [
       "Stardust Crusaders",
-      "Diamond is Unbreakable",
       "Golden Wind (Partie 5)",
+      "Diamond is Unbreakable",
       "Stone Ocean"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -2537,10 +2537,10 @@
     "options": [
       "Susanoo",
       "Amaterasu",
-      "Rasengan",
-      "Chidori"
+      "Chidori",
+      "Rasengan"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "naruto"
   },
   {
@@ -2549,12 +2549,12 @@
     "difficulty": "medium",
     "prompt": "Quel clan possède le Byakugan ?",
     "options": [
-      "Hyuga",
       "Senju",
+      "Hyuga",
       "Nara",
       "Uchiha"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "naruto"
   },
   {
@@ -2577,12 +2577,12 @@
     "difficulty": "easy",
     "prompt": "Quelle prime Luffy obtient-il après Arlong Park (première grosse prime) ?",
     "options": [
-      "100 millions",
-      "500 millions",
       "1 milliard",
-      "30 millions"
+      "30 millions",
+      "100 millions",
+      "500 millions"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "onepiece"
   },
   {
@@ -2593,10 +2593,10 @@
     "options": [
       "Brook",
       "Jinbe",
-      "Usopp",
-      "Franky"
+      "Franky",
+      "Usopp"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "onepiece"
   },
   {
@@ -2621,10 +2621,10 @@
     "options": [
       "Une moto",
       "Un tapis volant",
-      "Le nuage magique (Kinto-Un)",
-      "Des ailes"
+      "Des ailes",
+      "Le nuage magique (Kinto-Un)"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "dragonball"
   },
   {
@@ -2633,12 +2633,12 @@
     "difficulty": "hard",
     "prompt": "Quel personnage absorbe les autres pour évoluer (saga Cell) ?",
     "options": [
-      "Cell",
-      "Cooler",
       "Buu",
+      "Cooler",
+      "Cell",
       "Freezer"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "dragonball"
   },
   {
@@ -2661,12 +2661,12 @@
     "difficulty": "medium",
     "prompt": "Combien y a-t-il de Piliers (Hashira) dans le corps des pourfendeurs ?",
     "options": [
-      "Neuf",
+      "Cinq",
       "Sept",
       "Douze",
-      "Cinq"
+      "Neuf"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "demonslayer"
   },
   {
@@ -2689,12 +2689,12 @@
     "difficulty": "hard",
     "prompt": "Dans HxH, comment s'appelle l'examen que passent Gon et ses amis au début ?",
     "options": [
-      "L'examen Chunin",
+      "L'examen Hunter",
       "La sélection Blue Lock",
       "Le tournoi Tenkaichi",
-      "L'examen Hunter"
+      "L'examen Chunin"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -2703,12 +2703,12 @@
     "difficulty": "medium",
     "prompt": "Dans My Hero Academia, quel est l'Alter hérité par Deku ?",
     "options": [
-      "One For All",
+      "All For One",
       "Explosion",
       "Half-Cold Half-Hot",
-      "All For One"
+      "One For All"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -2718,11 +2718,11 @@
     "prompt": "Dans Chainsaw Man, comment s'appelle le chien-démon tronçonneuse de Denji ?",
     "options": [
       "Aki",
-      "Pochita",
+      "Power",
       "Makima",
-      "Power"
+      "Pochita"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -2733,10 +2733,10 @@
     "options": [
       "Le Chakra",
       "Le Haki",
-      "Le Nen",
-      "Le Reiatsu"
+      "Le Reiatsu",
+      "Le Nen"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -2745,12 +2745,12 @@
     "difficulty": "hard",
     "prompt": "Quel est le vrai prénom du détective L ?",
     "options": [
-      "L Lawliet",
+      "Mihael",
       "Near River",
       "Light Yagami",
-      "Mihael"
+      "L Lawliet"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "deathnote"
   },
   {
@@ -2760,11 +2760,11 @@
     "prompt": "Quel est le nom de l'épée maudite de Zoro héritée de Kuina ?",
     "options": [
       "Shusui",
-      "Wado Ichimonji",
+      "Sandai Kitetsu",
       "Enma",
-      "Sandai Kitetsu"
+      "Wado Ichimonji"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "onepiece"
   },
   {
@@ -2773,12 +2773,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le nom du mode obtenu par Naruto grâce à Kurama, aux flammes dorées ?",
     "options": [
-      "Mode Sennin simple",
       "Mode Kyubi / Mode Ermite des Six Chemins",
+      "Mode Sennin simple",
       "Susanoo",
       "Mangekyo"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "naruto"
   },
   {
@@ -2787,12 +2787,12 @@
     "difficulty": "easy",
     "prompt": "Dans Oggy et les cafards, de quelle couleur est Oggy ?",
     "options": [
-      "Bleu",
-      "Jaune",
       "Rouge",
+      "Jaune",
+      "Bleu",
       "Vert"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "childhood"
   },
   {
@@ -2801,12 +2801,12 @@
     "difficulty": "medium",
     "prompt": "Quelle série met en scène l'agence WOOHP et trois espionnes ?",
     "options": [
-      "Totally Spies",
-      "Winx",
       "Kim Possible",
+      "Winx",
+      "Totally Spies",
       "Code Lyoko"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "childhood"
   },
   {
@@ -2817,10 +2817,10 @@
     "options": [
       "Insecte",
       "Plante",
-      "Eau",
-      "Électrik"
+      "Électrik",
+      "Eau"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "pokemon"
   },
   {
@@ -2843,12 +2843,12 @@
     "difficulty": "medium",
     "prompt": "Dans Teen Titans, quelle héroïne vient de la planète Tamaran ?",
     "options": [
-      "Starfire",
       "Raven",
+      "Starfire",
       "Jinx",
       "Terra"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "childhood"
   },
   {
@@ -2857,12 +2857,12 @@
     "difficulty": "easy",
     "prompt": "Dans Bob l'éponge, qui est le patron radin du Crabe Croustillant ?",
     "options": [
-      "Larry",
-      "Carlo",
       "M. Krabs",
+      "Carlo",
+      "Larry",
       "Plankton"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "childhood"
   },
   {
@@ -2887,10 +2887,10 @@
     "options": [
       "Croûtard",
       "Coquecigrue",
-      "Hedwige",
-      "Pattenrond"
+      "Pattenrond",
+      "Hedwige"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "harrypotter"
   },
   {
@@ -2900,11 +2900,11 @@
     "prompt": "Quel est le royaume de Thor ?",
     "options": [
       "Sokovie",
-      "Wakanda",
       "Asgard",
+      "Wakanda",
       "Xandar"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "marvel"
   },
   {
@@ -2913,12 +2913,12 @@
     "difficulty": "hard",
     "prompt": "Dans Squid Game, quel numéro porte le héros Seong Gi-hun ?",
     "options": [
-      "456",
-      "067",
       "001",
-      "218"
+      "067",
+      "218",
+      "456"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "movies"
   },
   {
@@ -2928,11 +2928,11 @@
     "prompt": "Quel petit personnage vert et sage entraîne Luke ?",
     "options": [
       "Chewbacca",
-      "R2-D2",
+      "Yoda",
       "C-3PO",
-      "Yoda"
+      "R2-D2"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "starwars"
   },
   {
@@ -2942,11 +2942,11 @@
     "prompt": "Dans Stranger Things, quel jeu de société les enfants adorent ?",
     "options": [
       "Monopoly",
-      "Donjons & Dragons",
       "Échecs",
+      "Donjons & Dragons",
       "Cluedo"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "movies"
   },
   {
@@ -2956,11 +2956,11 @@
     "prompt": "Dans la saga The Conjuring, quels noms portent les enquêteurs ?",
     "options": [
       "John et Mary",
-      "Mulder et Scully",
+      "Ed et Lorraine Warren",
       "Sam et Dean",
-      "Ed et Lorraine Warren"
+      "Mulder et Scully"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "horror"
   },
   {
@@ -2970,11 +2970,11 @@
     "prompt": "Quel marteau seul Thor peut soulever (avant Endgame) ?",
     "options": [
       "Stormbreaker",
-      "Mjolnir",
       "Gungnir",
+      "Mjolnir",
       "Excalibur"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "marvel"
   },
   {
@@ -2984,11 +2984,11 @@
     "prompt": "Dans Harry Potter, quelle créature garde la Chambre des Secrets ?",
     "options": [
       "Un loup-garou",
-      "Un Basilic",
+      "Un dragon",
       "Un troll",
-      "Un dragon"
+      "Un Basilic"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "movies"
   },
   {
@@ -2997,12 +2997,12 @@
     "difficulty": "medium",
     "prompt": "'Hikaru Nara' de Goose house est l'opening de quel anime musical ?",
     "options": [
-      "K-On",
       "Your Lie in April",
+      "K-On",
       "Given",
       "Nodame Cantabile"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -3026,11 +3026,11 @@
     "prompt": "'Colors' de FLOW est l'opening culte de quel anime mecha ?",
     "options": [
       "Gundam",
-      "Code Geass",
       "Eureka Seven",
+      "Code Geass",
       "Darling in the Franxx"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -3039,12 +3039,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le nom du jutsu de téléportation instantanée inventé par Minato Namikaze ?",
     "options": [
-      "Hiraishin no Jutsu",
       "Amenotejikara",
+      "Hiraishin no Jutsu",
       "Kamui",
       "Shunshin no Jutsu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "naruto",
     "explanation": "Le 'Flash Doré' (Hiraishin) téléporte Minato vers tout kunai marqué de son sceau personnel."
   },
@@ -3054,12 +3054,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le nom de la technique de flammes noires inextinguibles de Sasuke Uchiha ?",
     "options": [
-      "Amaterasu",
+      "Enton Kagatsuchi",
       "Katon : Grand Souffle de Feu",
       "Inferno : Style Flammes de l'Enfer",
-      "Enton Kagatsuchi"
+      "Amaterasu"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "naruto",
     "explanation": "L'Amaterasu invoque des flammes noires brûlant tout sans s'éteindre pendant 7 jours, impossibles à éteindre."
   },
@@ -3099,12 +3099,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le grade de l'épée Enma que Zoro reçoit à Wano ?",
     "options": [
-      "Ō Wazamono (21 grandes épées)",
-      "Wazamono (50 épées nettes)",
       "Non classée",
+      "Wazamono (50 épées nettes)",
+      "Ō Wazamono (21 grandes épées)",
       "Saijō Ō Wazamono (12 épées suprêmes)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "onepiece",
     "explanation": "Enma, forgée par Shimotsuki Kozaburo, fait partie des 21 grandes épées légendaires (Ō Wazamono)."
   },
@@ -3114,12 +3114,12 @@
     "difficulty": "extreme",
     "prompt": "Comment s'appelle l'île finale au bout de la Grand Line où se trouve le One Piece ?",
     "options": [
-      "Skypiea",
-      "Marineford",
       "Laugh Tale",
+      "Marineford",
+      "Skypiea",
       "Wano Kuni"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "onepiece",
     "explanation": "'Laugh Tale' (et non 'Raftel', ancienne traduction) est l'île au bout du monde où Gold Roger a caché le One Piece."
   },
@@ -3129,12 +3129,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le niveau de puissance (power level) de Goku Super Saiyan lors du combat final contre Freezer sur Namek ?",
     "options": [
-      "50 000 000",
-      "150 000 000",
       "1 000 000 000",
-      "3 000 000"
+      "3 000 000",
+      "50 000 000",
+      "150 000 000"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "dragonball",
     "explanation": "Selon le Daizenshuu, Goku Super Saiyan atteint un niveau de puissance de 150 millions lors de son combat contre Freezer."
   },
@@ -3159,12 +3159,12 @@
     "difficulty": "extreme",
     "prompt": "Quelle est la condition principale pour réussir la fusion par la Danse de Metamoru ?",
     "options": [
-      "Puissance quasi-égale et gestuelle parfaite",
-      "Même sang uniquement",
       "Fraternité de sang juré",
+      "Même sang uniquement",
+      "Puissance quasi-égale et gestuelle parfaite",
       "Même niveau de ki uniquement"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "dragonball",
     "explanation": "La fusion par la Danse de Metamoru échoue si les niveaux de puissance sont trop différents ou si la gestuelle n'est pas exécutée à la perfection."
   },
@@ -3174,12 +3174,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le nom complet du Bankai de Byakuya Kuchiki dans Bleach ?",
     "options": [
-      "Senbonzakura Kai",
       "Senbonzakura Kageyoshi",
+      "Senbonzakura Kai",
       "Daiguren Hyōrinmaru",
       "Kamishini no Yari"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "bleach",
     "explanation": "Senbonzakura Kageyoshi (Mille cerisiers fantomatiques) crée un tsunami de lames microscopiques de sakura."
   },
@@ -3204,12 +3204,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le nom de la technique de domaine de Gojo Satoru dans Jujutsu Kaisen ?",
     "options": [
-      "Infini Vide",
+      "Cercle de l'Infinité",
       "Prison de la Pourpre",
       "Forêt des Flammes Bleues",
-      "Cercle de l'Infinité"
+      "Infini Vide"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "jjk",
     "explanation": "L'Infini Vide (Unlimited Void) submerge l'adversaire d'une quantité infinie d'informations simultanées, le paralysant totalement."
   },
@@ -3220,11 +3220,11 @@
     "prompt": "Quel est le nom de la technique innée de Megumi Fushiguro dans Jujutsu Kaisen ?",
     "options": [
       "Propagation des Esprits",
-      "Expansion Territoriale des Fantômes",
       "Technique des Dix Ombres",
+      "Expansion Territoriale des Fantômes",
       "Technique de la Domination"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "jjk",
     "explanation": "La Technique des Dix Ombres permet à Megumi d'invoquer jusqu'à dix types de shikigamis différents via des ombres portées."
   },
@@ -3234,12 +3234,12 @@
     "difficulty": "extreme",
     "prompt": "Combien de formes compte la Respiration de la Lune de Kokushibo dans Demon Slayer ?",
     "options": [
-      "12 formes",
-      "16 formes",
+      "7 formes",
       "10 formes",
-      "7 formes"
+      "12 formes",
+      "16 formes"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "demonslayer",
     "explanation": "Kokushibo a développé 16 formes de la Respiration de la Lune au cours de ses siècles d'existence en tant que Démon Supérieur."
   },
@@ -3249,12 +3249,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le vrai nom humain d'Akaza, le Démon Supérieur de rang 3, dans Demon Slayer ?",
     "options": [
-      "Hakuji",
+      "Doma",
       "Michikatsu",
       "Yoriichi",
-      "Doma"
+      "Hakuji"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "demonslayer",
     "explanation": "Avant sa transformation par Muzan, Akaza s'appelait Hakuji. Il était un combattant à mains nues d'exception, dont la vie tragique est révélée lors de son ultime combat."
   },
@@ -3265,11 +3265,11 @@
     "prompt": "Dans L'Attaque des Titans, comment se nomme le plan d'Eren pour libérer les Titans des murs et dévaster le continent ?",
     "options": [
       "Le Tremblement Primordial",
-      "Le Grondement de la Terre",
       "La Marche des Colosses",
+      "Le Grondement de la Terre",
       "L'Assaut Final"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "snk",
     "explanation": "Le Grondement de la Terre (The Rumbling) libère les millions de Titans Colossaux enfermés dans les murs pour anéantir toute vie hors de Paradis."
   },
@@ -3295,11 +3295,11 @@
     "prompt": "Quel est le nom du guerrier ombre le plus puissant de Sung Jin-woo dans Solo Leveling ?",
     "options": [
       "Iron",
-      "Bellion",
+      "Igris",
       "Beru",
-      "Igris"
+      "Bellion"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "sololeveling",
     "explanation": "Bellion, le Grand Maréchal des Ombres, est le serviteur le plus puissant de Jin-woo, surpassant même Beru en rang et en force."
   },
@@ -3311,10 +3311,10 @@
     "options": [
       "Seigneur de l'Obscurité",
       "Souverain des Ténèbres",
-      "Monarque des Ombres",
-      "Roi des Morts-Vivants"
+      "Roi des Morts-Vivants",
+      "Monarque des Ombres"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "sololeveling",
     "explanation": "Sung Jin-woo devient le Monarque des Ombres (Shadow Monarch), héritant du pouvoir du dernier détenteur de ce titre."
   },
@@ -3324,12 +3324,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le vrai nom complet de L dans Death Note ?",
     "options": [
-      "Mihael Keehl",
+      "L Lawliet",
       "Beyond Birthday",
       "Nate River",
-      "L Lawliet"
+      "Mihael Keehl"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "deathnote",
     "explanation": "Le vrai nom de L est L Lawliet, révélé uniquement dans le guide officiel 'How to Read 13' du manga de Tsugumi Ohba."
   },
@@ -3340,11 +3340,11 @@
     "prompt": "Quel est le vrai prénom de Near, le successeur de L dans Death Note ?",
     "options": [
       "Andrew",
-      "Nate",
       "Yuki",
+      "Nate",
       "Mihael"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "deathnote",
     "explanation": "Le vrai nom de Near est Nate River. Son rival Mello s'appelle en réalité Mihael Keehl — les deux ont grandi à l'orphelinat Wammy's House."
   },
@@ -3369,12 +3369,12 @@
     "difficulty": "extreme",
     "prompt": "Quel est le nom du groupe de renseignement d'élite directement sous les ordres du Gouvernement Mondial dans One Piece ?",
     "options": [
-      "CP9",
-      "Les Gorosei",
       "CP-0",
+      "Les Gorosei",
+      "CP9",
       "SWORD"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "onepiece",
     "explanation": "CP-0 (Cipher Pol Aigis 0) est la branche secrète la plus puissante du Gouvernement Mondial, au-dessus même du CP9."
   },
@@ -3385,11 +3385,11 @@
     "prompt": "Quel est le nom de l'objet maudit qui scelle Gojo Satoru lors de l'incident de Shibuya ?",
     "options": [
       "Cage Maudite de Sukuna",
-      "Malédiction de Mahito",
+      "Prison Realm (Gokumonsho)",
       "Cristal des Âmes Perdues",
-      "Prison Realm (Gokumonsho)"
+      "Malédiction de Mahito"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "jjk",
     "explanation": "La Prison Realm (獄門疆) est une Malédiction spéciale de niveau S+ capable de sceller n'importe qui — même Gojo Satoru — dans un état de mort suspendue."
   },
@@ -3414,12 +3414,12 @@
     "difficulty": "extreme",
     "prompt": "Quelle est la date de naissance de Harry Potter ?",
     "options": [
-      "31 juillet 1980",
+      "1er août 1980",
       "25 décembre 1981",
-      "31 octobre 1980",
-      "1er août 1980"
+      "31 juillet 1980",
+      "31 octobre 1980"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "harrypotter",
     "explanation": "Harry Potter est né le 31 juillet 1980 — même jour d'anniversaire que son autrice J.K. Rowling."
   },
@@ -3430,11 +3430,11 @@
     "prompt": "Quel est le nom du sortilège inventé personnellement par Rogue dans Harry Potter ?",
     "options": [
       "Morsmordre",
-      "Levicorpus",
       "Sectumsempra",
+      "Levicorpus",
       "Expelliarmus"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "harrypotter",
     "explanation": "Sectumsempra, qui inflige de profondes entailles, est une création personnelle de Rogue (Severus Snape), noté dans son vieux manuel de potions."
   },
@@ -3444,12 +3444,12 @@
     "difficulty": "extreme",
     "prompt": "Quelle est l'adresse exacte du quartier général de l'Ordre du Phénix dans Harry Potter ?",
     "options": [
-      "12, Grimmaurd Place",
       "4, Privet Drive",
-      "13, Knockturn Alley",
-      "7, Godric's Hollow"
+      "7, Godric's Hollow",
+      "12, Grimmaurd Place",
+      "13, Knockturn Alley"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "harrypotter",
     "explanation": "Le 12, Grimmaurd Place est la maison ancestrale des Black, protégée par le charme du Secret-Gardien — impossible à trouver sans y être invité."
   },
@@ -3459,12 +3459,12 @@
     "difficulty": "extreme",
     "prompt": "Dans quel film du MCU Thanos apparaît-il pour la toute première fois (scène post-générique) ?",
     "options": [
-      "The Avengers (2012)",
-      "Thor: Le Monde des Ténèbres (2013)",
       "Gardiens de la Galaxie (2014)",
+      "Thor: Le Monde des Ténèbres (2013)",
+      "The Avengers (2012)",
       "Avengers: Age of Ultron (2015)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "marvel",
     "explanation": "Thanos apparaît dans la scène post-générique de The Avengers (2012), souriant à son émissaire qui lui parle de la Terre et des humains."
   },
@@ -3476,10 +3476,10 @@
     "options": [
       "Gemme du Pouvoir (violette)",
       "Gemme du Temps — l'Œil d'Agamotto (verte)",
-      "Gemme de l'Espace — le Tesseract (bleue)",
-      "Gemme de la Réalité — l'Aether"
+      "Gemme de la Réalité — l'Aether",
+      "Gemme de l'Espace — le Tesseract (bleue)"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "marvel",
     "explanation": "La Gemme de la Réalité (l'Aether) est rouge et permet de modifier les lois physiques de la réalité. Elle apparaît d'abord dans Thor 2."
   },
@@ -3505,11 +3505,11 @@
     "prompt": "Quelle est la couleur du sabre laser de Mace Windu dans Star Wars ?",
     "options": [
       "Blanc",
-      "Bleu",
       "Violet",
+      "Bleu",
       "Vert"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "starwars",
     "explanation": "Mace Windu est le seul Jedi du canon à posséder un sabre violet — une demande personnelle de Samuel L. Jackson accordée par George Lucas."
   },
@@ -3519,12 +3519,12 @@
     "difficulty": "extreme",
     "prompt": "Comment s'appelle la lune forestière où est cachée la base rebelle dans 'Un Nouvel Espoir' (Star Wars) ?",
     "options": [
-      "Yavin 4",
       "Hoth",
+      "Yavin 4",
       "Endor",
       "Dantooine"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "starwars",
     "explanation": "La base d'opérations de l'Alliance rebelle est sur Yavin 4 — c'est de là que les X-Wings décollent pour détruire la première Étoile de la Mort."
   },
@@ -3534,12 +3534,12 @@
     "difficulty": "extreme",
     "prompt": "Dans 'Inception', combien de niveaux de rêve l'équipe planifie-t-elle au départ pour l'opération Fischer ?",
     "options": [
-      "4 niveaux",
       "2 niveaux",
-      "5 niveaux",
-      "3 niveaux"
+      "3 niveaux",
+      "4 niveaux",
+      "5 niveaux"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "default",
     "explanation": "L'équipe conçoit 3 niveaux de rêve imbriqués. Le Limbo est un 4e niveau non planifié où Cobb et Ariadne doivent descendre pour sauver Fischer."
   },
@@ -3549,12 +3549,12 @@
     "difficulty": "extreme",
     "prompt": "Dans quel film Freddy Krueger apparaît-il pour la toute première fois au cinéma ?",
     "options": [
-      "Les Griffes de la Nuit (1984)",
+      "Freddy contre Jason (2003)",
       "Freddy 3 : Les Griffes du Cauchemar (1987)",
       "Freddy 2 : La Revanche (1985)",
-      "Freddy contre Jason (2003)"
+      "Les Griffes de la Nuit (1984)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "horror",
     "explanation": "'A Nightmare on Elm Street' (1984) de Wes Craven marque les débuts de Freddy Krueger et a lancé toute la franchise."
   },
@@ -3579,12 +3579,12 @@
     "difficulty": "extreme",
     "prompt": "Quel film détient le record mondial du box-office tous temps confondus avec plus de 2,9 milliards de dollars ?",
     "options": [
-      "Avatar (James Cameron, 2009)",
+      "Titanic (James Cameron, 1997)",
       "Avatar: La Voie de l'Eau (2022)",
       "Avengers: Endgame (2019)",
-      "Titanic (James Cameron, 1997)"
+      "Avatar (James Cameron, 2009)"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "default",
     "explanation": "Avatar (2009), rereleased en 2022, cumule ~2,923 milliards de dollars — il reste le film le plus rentable de l'histoire du cinéma."
   },
@@ -3610,11 +3610,11 @@
     "prompt": "Quel est le numéro du Pokédex national de Mewtwo ?",
     "options": [
       "#151",
-      "#152",
+      "#150",
       "#149",
-      "#150"
+      "#152"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "pokemon",
     "explanation": "Mewtwo est le Pokémon #150 dans le Pokédex national. Mew, dont il est un clone génétique artificiel, est le #151."
   },
@@ -3624,12 +3624,12 @@
     "difficulty": "extreme",
     "prompt": "Dans Digimon Adventure, quelle est la forme Mega (Ultimate) d'Agumon ?",
     "options": [
-      "WarGreymon",
+      "MetalGreymon",
       "Imperialdramon",
       "Omnimon",
-      "MetalGreymon"
+      "WarGreymon"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "childhood",
     "explanation": "WarGreymon est la forme Mega d'Agumon dans Digimon Adventure (1999). MetalGreymon est sa forme Champion (Ultimate en JP)."
   },
@@ -3640,11 +3640,11 @@
     "prompt": "Dans Totally Spies, comment s'appelle l'organisation secrète qui recrute Sam, Clover et Alex ?",
     "options": [
       "FOXHOUND",
-      "CIA Junior",
       "WOOHP",
+      "CIA Junior",
       "SHIELD"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "childhood",
     "explanation": "World Organization Of Human Protection (WOOHP), dirigée par Jerry Lewis, recrute les trois adolescentes de Beverly Hills comme agentes secrètes."
   },
@@ -3686,10 +3686,10 @@
     "options": [
       "Nathaniel Kurtzberg",
       "Felix Agreste",
-      "Adrien Agreste",
-      "Luka Couffaine"
+      "Luka Couffaine",
+      "Adrien Agreste"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "childhood",
     "explanation": "Adrien Agreste, fils du styliste Gabriel Agreste (alias Papillon), est Chat Noir grâce au Miraculous de la Bague Noire confiée par Maître Fu."
   },
@@ -3699,12 +3699,12 @@
     "difficulty": "extreme",
     "prompt": "Dans Captain Tsubasa (Olive et Tom), dans quel pays Tsubasa Oozora choisit-il de jouer en professionnel ?",
     "options": [
-      "France (Paris Saint-Germain)",
       "Brésil (São Paulo FC)",
+      "France (Paris Saint-Germain)",
       "Italie (AC Milan)",
       "Espagne (Real Madrid)"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "theme": "childhood",
     "explanation": "Tsubasa rejoint le São Paulo FC au Brésil pour son premier grand club professionnel, dans sa quête de remporter la Coupe du Monde."
   },
@@ -3714,12 +3714,12 @@
     "difficulty": "extreme",
     "prompt": "Combien d'openings différents a eu l'anime Naruto (série originale, sans Shippuden) ?",
     "options": [
-      "9",
       "5",
-      "12",
-      "6"
+      "6",
+      "9",
+      "12"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "naruto",
     "explanation": "Naruto (2002-2007) a eu exactement 9 openings, de 'R★O★C★K★S' de FLOW (éps. 1-25) jusqu'à 'Yura Yura' de Hearts Grow (éps. 203-220)."
   },
@@ -3731,10 +3731,10 @@
     "options": [
       "Kohei Tanaka",
       "TVXQ!",
-      "Hiroshi Kitadani",
-      "Koichi Yamadera"
+      "Koichi Yamadera",
+      "Hiroshi Kitadani"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "onepiece",
     "explanation": "'We Are!' interprété par Hiroshi Kitadani est le premier opening de One Piece, diffusé depuis le lancement de l'anime en octobre 1999."
   },
@@ -3745,11 +3745,11 @@
     "prompt": "Quel groupe interprète 'Guren no Yumiya', le premier opening de L'Attaque des Titans ?",
     "options": [
       "Hiroyuki Sawano",
-      "Kalafina",
       "Linked Horizon",
+      "Kalafina",
       "SiM"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "snk",
     "explanation": "'Guren no Yumiya' (2013) est composé et interprété par Linked Horizon (alias Revo), figure emblématique des openings épiques dans l'univers de l'anime."
   },
@@ -3776,10 +3776,10 @@
     "options": [
       "Rei Ayanami (personnage fictif)",
       "Megumi Hayashibara",
-      "Yoko Takahashi",
-      "Shiro Sagisu"
+      "Shiro Sagisu",
+      "Yoko Takahashi"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "default",
     "explanation": "'Cruel Angel's Thesis' est interprété par Yoko Takahashi depuis 1995. Megumi Hayashibara, elle, prête sa voix à Rei Ayanami et chante certaines insert songs."
   },
@@ -3789,12 +3789,12 @@
     "difficulty": "easy",
     "prompt": "'Dragon Soul' de Takayoshi Tanimoto est l'opening de quelle série ?",
     "options": [
-      "Dragon Ball Z Kai",
-      "Dragon Ball Super",
       "Dragon Ball Z",
+      "Dragon Ball Super",
+      "Dragon Ball Z Kai",
       "Dragon Ball GT"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "dragonball"
   },
   {
@@ -3804,11 +3804,11 @@
     "prompt": "'Moonlight Densetsu' est l'opening de quel anime magique des années 90 ?",
     "options": [
       "Cardcaptor Sakura",
-      "Sailor Moon",
       "Magical DoReMi",
+      "Sailor Moon",
       "Magic Knight Rayearth"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -3819,10 +3819,10 @@
     "options": [
       "Fairy Tail",
       "One Piece",
-      "Bleach",
-      "Naruto"
+      "Naruto",
+      "Bleach"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "naruto"
   },
   {
@@ -3845,12 +3845,12 @@
     "difficulty": "easy",
     "prompt": "'Butterfly' de Kouji Wada est l'opening emblématique de quel anime ?",
     "options": [
-      "Yu-Gi-Oh!",
+      "Digimon Adventure",
       "Pokémon",
       "Beyblade",
-      "Digimon Adventure"
+      "Yu-Gi-Oh!"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -3861,10 +3861,10 @@
     "options": [
       "High and Mighty Color",
       "DOES",
-      "Orange Range",
-      "UVERworld"
+      "UVERworld",
+      "Orange Range"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "bleach"
   },
   {
@@ -3874,11 +3874,11 @@
     "prompt": "Quel groupe interprète 'Bon Voyage!', le 4e opening de One Piece ?",
     "options": [
       "Folder5",
-      "D-51",
+      "Bon-Bon Blanco",
       "Hiroshi Kitadani",
-      "Bon-Bon Blanco"
+      "D-51"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "onepiece"
   },
   {
@@ -3887,12 +3887,12 @@
     "difficulty": "medium",
     "prompt": "'Haruka Kanata' de Asian Kung-Fu Generation est quel opening de Naruto (série originale) ?",
     "options": [
-      "4e",
       "1er",
       "2e",
-      "3e"
+      "3e",
+      "4e"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "naruto"
   },
   {
@@ -3903,10 +3903,10 @@
     "options": [
       "Eve",
       "King Gnu",
-      "ALI feat. AKLO",
-      "Tatsuya Kitani"
+      "Tatsuya Kitani",
+      "ALI feat. AKLO"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "jjk"
   },
   {
@@ -3917,10 +3917,10 @@
     "options": [
       "YOASOBI",
       "LiSA",
-      "Eir Aoi",
-      "Aimer"
+      "Aimer",
+      "Eir Aoi"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "demonslayer"
   },
   {
@@ -3931,10 +3931,10 @@
     "options": [
       "Linked Horizon",
       "SiM",
-      "Shinsei Kamattechan",
-      "YOSHIKI feat. HYDE"
+      "YOSHIKI feat. HYDE",
+      "Shinsei Kamattechan"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "snk"
   },
   {
@@ -3958,11 +3958,11 @@
     "prompt": "'My Dearest' de supercell est le 1er opening de quel anime mecha/résistance ?",
     "options": [
       "Aldnoah.Zero",
-      "Guilty Crown",
       "Code Geass",
+      "Guilty Crown",
       "Eureka Seven"
     ],
-    "correctIndex": 1,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -3972,11 +3972,11 @@
     "prompt": "Quel groupe interprète 'Sugar Song and Bitter Step', l'opening de Blood Blockade Battlefront ?",
     "options": [
       "Asian Kung-Fu Generation",
-      "UNISON SQUARE GARDEN",
+      "Bump of Chicken",
       "Radwimps",
-      "Bump of Chicken"
+      "UNISON SQUARE GARDEN"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -4000,11 +4000,11 @@
     "prompt": "'Dan Dan Kokoro Hikareteku' de Field of View est l'opening de quelle série Dragon Ball ?",
     "options": [
       "Dragon Ball Z Kai",
-      "Dragon Ball Z",
       "Dragon Ball GT",
+      "Dragon Ball Z",
       "Dragon Ball Super"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "dragonball"
   },
   {
@@ -4014,11 +4014,11 @@
     "prompt": "'Great Days' de Karen Aoki & Daisuke Hasegawa est le 2e opening de quelle partie de JoJo's Bizarre Adventure ?",
     "options": [
       "Golden Wind",
-      "Diamond is Unbreakable",
+      "Stone Ocean",
       "Battle Tendency",
-      "Stone Ocean"
+      "Diamond is Unbreakable"
     ],
-    "correctIndex": 1,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -4029,10 +4029,10 @@
     "options": [
       "Afro Samurai",
       "Samurai X",
-      "Rurouni Kenshin",
-      "Samurai Champloo"
+      "Samurai Champloo",
+      "Rurouni Kenshin"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -4041,12 +4041,12 @@
     "difficulty": "medium",
     "prompt": "'My Soul, Your Beats!' de Lia est l'opening de quel anime Key/Visual Arts ?",
     "options": [
-      "Angel Beats!",
+      "Charlotte",
       "Clannad",
       "Little Busters!",
-      "Charlotte"
+      "Angel Beats!"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -4070,11 +4070,11 @@
     "prompt": "Quel groupe interprète 'LOST IN PARADISE feat. AKLO', l'opening de Jujutsu Kaisen saison 1 partie 2 ?",
     "options": [
       "Tatsuya Kitani",
-      "King Gnu",
+      "ALI feat. AKLO",
       "Eve",
-      "ALI feat. AKLO"
+      "King Gnu"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "jjk"
   },
   {
@@ -4083,12 +4083,12 @@
     "difficulty": "medium",
     "prompt": "'Hologram' de NICO Touches the Walls est le 2e opening de quel anime alchimiste ?",
     "options": [
-      "Fullmetal Alchemist: Brotherhood",
+      "Fullmetal Alchemist (2003)",
       "Black Clover",
       "The Promised Neverland",
-      "Fullmetal Alchemist (2003)"
+      "Fullmetal Alchemist: Brotherhood"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -4097,12 +4097,12 @@
     "difficulty": "medium",
     "prompt": "'O2' de Orange Range est le 1er opening de quelle suite d'anime mecha ?",
     "options": [
-      "Gundam SEED Destiny",
-      "Guilty Crown",
       "Code Geass R2",
+      "Guilty Crown",
+      "Gundam SEED Destiny",
       "Eureka Seven AO"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "default"
   },
   {
@@ -4112,11 +4112,11 @@
     "prompt": "Quel groupe interprète 'Hero's Come Back!!', le tout premier opening de Naruto Shippuden ?",
     "options": [
       "NICO Touches the Walls",
-      "Asian Kung-Fu Generation",
+      "nobodyknows+",
       "FLOW",
-      "nobodyknows+"
+      "Asian Kung-Fu Generation"
     ],
-    "correctIndex": 3,
+    "correctIndex": 1,
     "theme": "naruto"
   },
   {
@@ -4153,12 +4153,12 @@
     "difficulty": "hard",
     "prompt": "Quel groupe interprète 'Tonight Tonight Tonight', le 4e opening de Bleach ?",
     "options": [
-      "High and Mighty Color",
-      "UVERworld",
       "BEAT CRUSADERS",
+      "UVERworld",
+      "High and Mighty Color",
       "Orange Range"
     ],
-    "correctIndex": 2,
+    "correctIndex": 0,
     "theme": "bleach"
   },
   {
@@ -4167,12 +4167,12 @@
     "difficulty": "hard",
     "prompt": "Quel groupe interprète 'What's Up, People?!', le 2e opening de Death Note ?",
     "options": [
-      "Maximum the Hormone",
+      "Nightmare",
       "ONE OK ROCK",
       "SiM",
-      "Nightmare"
+      "Maximum the Hormone"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "deathnote"
   },
   {
@@ -4183,10 +4183,10 @@
     "options": [
       "ClariS",
       "Yui Horie",
-      "Nagi Yanagi",
-      "Kanako Itou"
+      "Kanako Itou",
+      "Nagi Yanagi"
     ],
-    "correctIndex": 3,
+    "correctIndex": 2,
     "theme": "default"
   },
   {
@@ -4210,11 +4210,11 @@
     "prompt": "Quel groupe interprète 'Connect', l'opening de Puella Magi Madoka Magica ?",
     "options": [
       "Yui Horie",
-      "Nana Mizuki",
       "ClariS",
+      "Nana Mizuki",
       "Eir Aoi"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -4279,12 +4279,12 @@
     "difficulty": "hard",
     "prompt": "Quel groupe interprète 'Ready Steady Go', le 2e opening de Fullmetal Alchemist (2003) ?",
     "options": [
-      "L'Arc-en-Ciel",
+      "COOL JOKE",
       "Porno Graffitti",
       "Asian Kung-Fu Generation",
-      "COOL JOKE"
+      "L'Arc-en-Ciel"
     ],
-    "correctIndex": 0,
+    "correctIndex": 3,
     "theme": "default"
   },
   {
@@ -4307,12 +4307,12 @@
     "difficulty": "hard",
     "prompt": "Quel groupe interprète 'Believe', le 2e opening de One Piece ?",
     "options": [
-      "Folder5",
-      "Hiroshi Kitadani",
       "Bon-Bon Blanco",
+      "Hiroshi Kitadani",
+      "Folder5",
       "D-51"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "onepiece"
   },
   {
@@ -4321,12 +4321,12 @@
     "difficulty": "hard",
     "prompt": "Quel groupe interprète 'After Dark', le 7e opening de la série originale Bleach ?",
     "options": [
-      "Asian Kung-Fu Generation",
       "Orange Range",
+      "Asian Kung-Fu Generation",
       "BEAT CRUSADERS",
       "UVERworld"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "bleach"
   },
   {
@@ -4336,11 +4336,11 @@
     "prompt": "Quel groupe interprète 'SPARK-AGAIN', le 2e opening de Fire Force (Enen no Shouboutai) ?",
     "options": [
       "Eir Aoi",
-      "LiSA",
       "Aimer",
+      "LiSA",
       "BURNOUT SYNDROMES"
     ],
-    "correctIndex": 2,
+    "correctIndex": 1,
     "theme": "default"
   },
   {
@@ -4379,12 +4379,12 @@
     "difficulty": "extreme",
     "prompt": "Quel artiste interprète 'We Gotta Power', le 2e et dernier opening de Dragon Ball Z au Japon ?",
     "options": [
-      "Hironobu Kageyama",
       "Akira Kushida",
+      "Hironobu Kageyama",
       "Takayoshi Tanimoto",
       "Kenji Yamamoto"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "dragonball",
     "explanation": "Hironobu Kageyama chante les deux openings japonais de DBZ : 'Cha-La Head-Cha-La' (éps. 1-199) et 'We Gotta Power' (éps. 200-291). Il est la voix emblématique de la saga Z."
   },
@@ -4396,10 +4396,10 @@
     "options": [
       "Orange Range",
       "BEAT CRUSADERS",
-      "Aqua Timez",
-      "UVERworld"
+      "UVERworld",
+      "Aqua Timez"
     ],
-    "correctIndex": 2,
+    "correctIndex": 3,
     "theme": "bleach",
     "explanation": "'Velonica' d'Aqua Timez est le 8e opening de Bleach (éps. 190-214), arc Hueco Mundo. Aqua Timez a aussi réalisé le 6e opening 'ALONES' de la même série."
   },
@@ -4409,12 +4409,12 @@
     "difficulty": "extreme",
     "prompt": "Quel groupe interprète 'MOON PRIDE', l'opening de Sailor Moon Crystal (2014) ?",
     "options": [
-      "Momoiro Clover Z",
       "Yoko Ishida",
+      "Momoiro Clover Z",
       "ANIMETAL",
       "Kotono Mitsuishi"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "default",
     "explanation": "'MOON PRIDE' est interprété par Momoiro Clover Z pour Sailor Moon Crystal (2014). L'opening original des années 90 'Moonlight Densetsu' était chanté par DALI."
   },
@@ -4424,12 +4424,12 @@
     "difficulty": "extreme",
     "prompt": "Quel artiste interprète 'Vivid Vice', le 2e opening de Jujutsu Kaisen saison 1 ?",
     "options": [
-      "Who-ya Extended",
       "Tatsuya Kitani",
+      "Who-ya Extended",
       "ALI feat. AKLO",
       "Eve"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "jjk",
     "explanation": "'Vivid Vice' de Who-ya Extended couvre la 2e partie de la saison 1 de JJK (éps. 14-24, arc Kyoto Goodwill Event). Le 1er opening 'Kaikai Kitan' est d'Eve."
   },
@@ -4454,12 +4454,12 @@
     "difficulty": "extreme",
     "prompt": "Quel groupe interprète 'Monochrome no Kiss', le 1er opening de Kuroshitsuji (Black Butler) ?",
     "options": [
-      "SID",
-      "Buck-Tick",
       "Gackt",
+      "Buck-Tick",
+      "SID",
       "ALI Project"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "theme": "default",
     "explanation": "'Monochrome no Kiss' est interprété par SID, groupe rock japonais. Le titre colle à l'atmosphère gothique victorienne de la série, en contraste chromatique avec l'univers noir et blanc de Ciel Phantomhive."
   },
@@ -4484,12 +4484,12 @@
     "difficulty": "extreme",
     "prompt": "Quel groupe interprète 'Fly High!!', le 1er opening de Haikyuu!! saison 2 ?",
     "options": [
-      "BURNOUT SYNDROMES",
       "THE ORAL CIGARETTES",
+      "BURNOUT SYNDROMES",
       "Sukima Switch",
       "SPYAIR"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "theme": "default",
     "explanation": "'Fly High!!' de BURNOUT SYNDROMES est l'opening de la saison 2 de Haikyuu!! Le groupe interprétera ensuite 'Hikari Are' (S3) et 'Phoenix' (S4 Part 1)."
   },
@@ -4500,12 +4500,12 @@
     "theme": "onepunchman",
     "prompt": "Dans One Punch Man, combien de coups suffit à Saitama pour vaincre ses ennemis ?",
     "options": [
-      "Dix",
+      "Un seul",
       "Cent",
       "Zéro",
-      "Un seul"
+      "Dix"
     ],
-    "correctIndex": 3
+    "correctIndex": 0
   },
   {
     "id": "man-142",
@@ -4514,12 +4514,12 @@
     "theme": "onepunchman",
     "prompt": "Comment s'appelle le cyborg disciple de Saitama dans One Punch Man ?",
     "options": [
-      "Genos",
+      "Garou",
       "King",
       "Metal Bat",
-      "Garou"
+      "Genos"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "man-143",
@@ -4543,11 +4543,11 @@
     "prompt": "Dans One Punch Man, quel héros de classe S est surnommé 'Roi des Héros' malgré une réputation d'imposteur ?",
     "options": [
       "Bang",
-      "King",
+      "Tatsumaki",
       "Blast",
-      "Tatsumaki"
+      "King"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "man-145",
@@ -4572,10 +4572,10 @@
     "options": [
       "Ram",
       "Beatrice",
-      "Rem",
-      "Emilia"
+      "Emilia",
+      "Rem"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "man-147",
@@ -4585,11 +4585,11 @@
     "prompt": "Dans Fullmetal Alchemist, quelle est la règle fondamentale de l'alchimie ?",
     "options": [
       "La science des alchimistes",
-      "Le don des dieux",
       "L'échange équivalent",
+      "Le don des dieux",
       "La magie pure"
     ],
-    "correctIndex": 2
+    "correctIndex": 1
   },
   {
     "id": "man-148",
@@ -4599,11 +4599,11 @@
     "prompt": "Dans Fullmetal Alchemist Brotherhood, qui est le véritable antagoniste final ?",
     "options": [
       "Homunculus Pride",
-      "Roy Mustang",
+      "Father (le Grand Père)",
       "Scar",
-      "Father (le Grand Père)"
+      "Roy Mustang"
     ],
-    "correctIndex": 3
+    "correctIndex": 1
   },
   {
     "id": "man-149",
@@ -4612,12 +4612,12 @@
     "theme": "mha",
     "prompt": "Dans My Hero Academia, quel est l'Alter d'Eraser Head (Aizawa) ?",
     "options": [
-      "Zero Gravity",
-      "Hardening",
       "Erasure (annuler les Alters)",
+      "Hardening",
+      "Zero Gravity",
       "Creation"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "man-150",
@@ -4628,10 +4628,10 @@
     "options": [
       "Téléportation",
       "100% glace seulement",
-      "Mi-glace mi-feu des deux côtés du corps",
-      "100% feu seulement"
+      "100% feu seulement",
+      "Mi-glace mi-feu des deux côtés du corps"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "man-151",
@@ -4640,12 +4640,12 @@
     "theme": "overlord",
     "prompt": "Dans Overlord, quel est le nom du protagoniste squelette, Seigneur Suprême de Nazarick ?",
     "options": [
-      "Ainz Ooal Gown",
+      "Albedo",
       "Shalltear",
       "Demiurge",
-      "Albedo"
+      "Ainz Ooal Gown"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "man-152",
@@ -4654,12 +4654,12 @@
     "theme": "overlord",
     "prompt": "Dans Overlord, de quel MMORPG Ainz est-il coincé dans ce monde fantastique ?",
     "options": [
-      "Elder Tale",
+      "YGGDRASIL",
       "SAO",
       "Gun Gale Online",
-      "YGGDRASIL"
+      "Elder Tale"
     ],
-    "correctIndex": 3
+    "correctIndex": 0
   },
   {
     "id": "man-153",
@@ -4669,11 +4669,11 @@
     "prompt": "Dans Haikyuu !!, quel sport est au cœur de la série ?",
     "options": [
       "Tennis de table",
-      "Football américain",
+      "Volleyball",
       "Basketball",
-      "Volleyball"
+      "Football américain"
     ],
-    "correctIndex": 3
+    "correctIndex": 1
   },
   {
     "id": "man-154",
@@ -4711,11 +4711,11 @@
     "prompt": "Dans Evangelion, comment s'appelle le père de Shinji, directeur de NERV ?",
     "options": [
       "Kozo Fuyutsuki",
-      "Gendo Ikari",
       "Misato Katsuragi",
+      "Gendo Ikari",
       "Ryoji Kaji"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "man-157",
@@ -4738,12 +4738,12 @@
     "theme": "cowboybebop",
     "prompt": "Dans Cowboy Bebop, quel est le métier de l'équipage du vaisseau Bebop ?",
     "options": [
-      "Chasseurs de primes",
-      "Marchands de l'espace",
       "Policiers galactiques",
+      "Marchands de l'espace",
+      "Chasseurs de primes",
       "Pirates"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "man-159",
@@ -4753,11 +4753,11 @@
     "prompt": "Dans Cowboy Bebop, comment s'appelle le héros principal, ex-membre du syndicat criminel Red Dragon ?",
     "options": [
       "Vicious",
-      "Spike Spiegel",
       "Jet Black",
+      "Spike Spiegel",
       "Faye Valentine"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "man-160",
@@ -4766,12 +4766,12 @@
     "theme": "mobpsycho",
     "prompt": "Dans Mob Psycho 100, quel est le vrai prénom de 'Mob' ?",
     "options": [
-      "Reigen",
       "Shigeo",
+      "Reigen",
       "Dimple",
       "Ritsu"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "man-161",
@@ -4780,12 +4780,12 @@
     "theme": "mobpsycho",
     "prompt": "Dans Mob Psycho 100, qui est l'escroc/mentor de Mob se prétendant être un puissant esper ?",
     "options": [
-      "Reigen Arataka",
+      "Dimple",
       "Ritsu",
       "Serizawa",
-      "Dimple"
+      "Reigen Arataka"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "man-162",
@@ -4836,12 +4836,12 @@
     "theme": "fairytail",
     "prompt": "Dans Fairy Tail, comment s'appelle la partenaire céleste de Lucy Heartfilia ?",
     "options": [
-      "Wendy",
+      "Aquarius",
       "Erza",
       "Juvia",
-      "Aquarius"
+      "Wendy"
     ],
-    "correctIndex": 3
+    "correctIndex": 0
   },
   {
     "id": "man-166",
@@ -4864,12 +4864,12 @@
     "theme": "default",
     "prompt": "Dans The Rising of the Shield Hero, laquelle des quatre armes légendaires le héros Naofumi Iwatani reçoit-il ?",
     "options": [
-      "L'épée",
       "Le bouclier",
+      "L'épée",
       "L'arc",
       "La lance"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "man-168",
@@ -4879,11 +4879,11 @@
     "prompt": "Dans That Time I Got Reincarnated as a Slime, quelle forme prend le protagoniste Satoru Mikami dans son autre monde ?",
     "options": [
       "Un gobelin",
-      "Un slime",
+      "Un humain sans mana",
       "Un dragon",
-      "Un humain sans mana"
+      "Un slime"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "man-169",
@@ -4892,12 +4892,12 @@
     "theme": "default",
     "prompt": "Dans No Game No Life, quels sont les prénoms des deux protagonistes frère et sœur ?",
     "options": [
-      "Sora et Shiro",
+      "Ryner et Ferris",
       "Kirito et Asuna",
       "Kazuma et Aqua",
-      "Ryner et Ferris"
+      "Sora et Shiro"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "man-170",
@@ -4907,11 +4907,11 @@
     "prompt": "Dans KonoSuba, quelle déesse inutile accompagne Kazuma dans son aventure ?",
     "options": [
       "Megumin",
-      "Aqua",
+      "Darkness",
       "Eris",
-      "Darkness"
+      "Aqua"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "man-171",
@@ -4920,12 +4920,12 @@
     "theme": "default",
     "prompt": "Dans KonoSuba, quelle mage ne peut lancer qu'un seul sort par jour mais dévaste tout autour d'elle ?",
     "options": [
-      "Darkness",
       "Megumin",
+      "Darkness",
       "Aqua",
       "Wiz"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "man-172",
@@ -4948,12 +4948,12 @@
     "theme": "default",
     "prompt": "Dans The Promised Neverland, comment s'appelle l'enfant la plus intelligente qui découvre le secret en premier ?",
     "options": [
-      "Emma",
-      "Emma et Norman ensemble",
       "Norman",
+      "Emma et Norman ensemble",
+      "Emma",
       "Ray"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "man-174",
@@ -4963,11 +4963,11 @@
     "prompt": "Dans Demon Slayer, comment s'appellent les ennemis que combat Tanjiro ?",
     "options": [
       "Les créatures des ténèbres",
-      "Les démons (Oni)",
+      "Les goules",
       "Les Anges déchus",
-      "Les goules"
+      "Les démons (Oni)"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "man-175",
@@ -4991,11 +4991,11 @@
     "prompt": "Dans Dr. Stone, quelle substance permet de libérer les humains pétrifiés ?",
     "options": [
       "L'eau oxygénée",
-      "La nital (mélange alcool-nitrique)",
       "Le fluide de nitric acid",
+      "La nital (mélange alcool-nitrique)",
       "L'acide nitrique"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "man-177",
@@ -5005,11 +5005,11 @@
     "prompt": "Dans Ao Ashi, quel sport pratique le protagoniste Ashito Aoi ?",
     "options": [
       "Rugby",
-      "Football",
+      "Baseball",
       "Natation",
-      "Baseball"
+      "Football"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "man-178",
@@ -5019,11 +5019,11 @@
     "prompt": "Dans Assassination Classroom, comment surnomme-t-on le professeur tentaculaire que les élèves doivent tuer ?",
     "options": [
       "Sensei Koro",
-      "Koro-sensei",
+      "Prof Octopus",
       "Monstre-sensei",
-      "Prof Octopus"
+      "Koro-sensei"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "man-179",
@@ -5033,11 +5033,11 @@
     "prompt": "Dans Assassination Classroom, quelle est la vitesse maximale de déplacement de Koro-sensei ?",
     "options": [
       "Mach 10",
-      "Mach 20",
       "Mach 50",
+      "Mach 20",
       "Mach 5"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "man-180",
@@ -5046,12 +5046,12 @@
     "theme": "default",
     "prompt": "Dans Sailor Moon, quel est le vrai prénom de la protagoniste qui se transforme en Sailor Moon ?",
     "options": [
-      "Makoto",
+      "Usagi",
       "Rei",
       "Ami",
-      "Usagi"
+      "Makoto"
     ],
-    "correctIndex": 3
+    "correctIndex": 0
   },
   {
     "id": "man-181",
@@ -5060,12 +5060,12 @@
     "theme": "default",
     "prompt": "Dans Sailor Moon, quel est le groupe de guerrières protégeant le Système Solaire ?",
     "options": [
-      "Les Sailor Warriors",
-      "Les Guerrières Lunaires",
       "Les Sailor Scouts (Sailor Guardians)",
+      "Les Guerrières Lunaires",
+      "Les Sailor Warriors",
       "Les Senshi Stellaires"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "man-182",
@@ -5075,11 +5075,11 @@
     "prompt": "Dans Dragon Ball Z, quel personnage dit souvent 'C'est ça être un Saiyan !' et s'entraîne en permanence ?",
     "options": [
       "Gohan",
-      "Vegeta",
+      "Goku",
       "Trunks",
-      "Goku"
+      "Vegeta"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "man-183",
@@ -5102,12 +5102,12 @@
     "theme": "default",
     "prompt": "Dans One Piece, comment s'appelle l'île flottante où vivent les Célestes (God Valley mis à part) ?",
     "options": [
-      "Skypiea",
       "Marineford",
+      "Skypiea",
       "Dressrosa",
       "Enies Lobby"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "man-185",
@@ -5116,12 +5116,12 @@
     "theme": "default",
     "prompt": "Dans Naruto, comment se nomme la technique de clonage de Naruto qu'il maîtrise parfaitement ?",
     "options": [
-      "Kage Bunshin no Jutsu",
+      "Rasengan",
       "Byakugan",
       "Chidori",
-      "Rasengan"
+      "Kage Bunshin no Jutsu"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "man-186",
@@ -5132,10 +5132,10 @@
     "options": [
       "ZA WARUDO",
       "ORA ORA ORA",
-      "MUDA MUDA MUDA",
-      "WRRYYY"
+      "WRRYYY",
+      "MUDA MUDA MUDA"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "man-187",
@@ -5144,12 +5144,12 @@
     "theme": "default",
     "prompt": "Dans JoJo's Bizarre Adventure Partie 4, dans quelle ville fictive se déroule l'intrigue ?",
     "options": [
-      "Passione",
       "Morioh-cho",
+      "Passione",
       "Venise",
       "Napoli"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "man-188",
@@ -5172,10 +5172,10 @@
     "theme": "default",
     "prompt": "Dans Dragon Ball, quel est le nombre de boules qu'il faut réunir pour invoquer Shenron ?",
     "options": [
-      "8",
       "5",
+      "6",
       "7",
-      "6"
+      "8"
     ],
     "correctIndex": 2
   },
@@ -5230,10 +5230,10 @@
     "options": [
       "Grade 2",
       "Grade 1",
-      "Semi-Grade 1",
-      "Grade spécial 1"
+      "Grade spécial 1",
+      "Semi-Grade 1"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "man-194",
@@ -5257,11 +5257,11 @@
     "prompt": "Dans L'Attaque des Titans, quel Titan possède le pouvoir de durcissement qui permet de construire les murs ?",
     "options": [
       "Le Titan Féminin",
-      "Le Titan Cuirassé",
       "Le Titan Bestial",
+      "Le Titan Cuirassé",
       "Le Titan Dansant"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "man-196",
@@ -5270,12 +5270,12 @@
     "theme": "onepunchman",
     "prompt": "Dans One Punch Man, quel est le vrai nom de Blast, le héros de classe S rang 1 ?",
     "options": [
-      "Metal Knight",
       "Son nom n'est pas révélé dans le manga principal",
+      "Metal Knight",
       "Sitch",
       "Agoni"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanation": "Dans le manga, le vrai nom de Blast n'est jamais révélé explicitement. Son identité reste mystérieuse. Dans le webcomic, des indices existent mais aucun nom officiel n'est confirmé dans le manga."
   },
   {
@@ -5285,12 +5285,12 @@
     "theme": "rezero",
     "prompt": "Dans Re:Zero, comment s'appelle la 'Sorcière de l'Envie' dont l'odeur imprègne Subaru ?",
     "options": [
-      "Daphne",
+      "Satella",
       "Echidna",
       "Sekhmet",
-      "Satella"
+      "Daphne"
     ],
-    "correctIndex": 3,
+    "correctIndex": 0,
     "explanation": "Satella, la Sorcière de l'Envie, est aussi connue sous le nom de Witch of Envy. C'est elle qui a accordé le pouvoir de 'Retour par la Mort' à Subaru, et son odeur l'entoure constamment."
   },
   {
@@ -5300,12 +5300,12 @@
     "theme": "evangelion",
     "prompt": "Dans Evangelion, quel est le numéro de l'unité EVA pilotée par Rei Ayanami ?",
     "options": [
-      "EVA-00",
-      "EVA-03",
       "EVA-02",
+      "EVA-03",
+      "EVA-00",
       "EVA-01"
     ],
-    "correctIndex": 0,
+    "correctIndex": 2,
     "explanation": "Rei Ayanami pilote l'unité prototype EVA-00 (couleur bleue dans la version originale, puis orange après modifications). Shinji pilote l'EVA-01 et Asuka l'EVA-02."
   },
   {
@@ -5315,12 +5315,12 @@
     "theme": "fma",
     "prompt": "Dans Fullmetal Alchemist Brotherhood, quel est le nom de la création de Father, un homonculus à son image mais pur ?",
     "options": [
-      "Pride",
       "Wrath",
+      "Pride",
       "Greed",
       "Envy"
     ],
-    "correctIndex": 0,
+    "correctIndex": 1,
     "explanation": "Pride est le premier homonculus créé par Father, son fils aîné. Il prend la forme d'un jeune garçon nommé Selim Bradley, fils adoptif du Führer King Bradley."
   },
   {
@@ -5330,12 +5330,12 @@
     "theme": "haikyuu",
     "prompt": "Dans Haikyuu !!, quel est le surnom donné à Kageyama Tobio en raison de sa domination sur le terrain ?",
     "options": [
-      "Le Dieu du Volleyball",
       "Le Roi du Terrain",
+      "Le Dieu du Volleyball",
       "Le Roi des Rois",
       "L'As de Karasuno"
     ],
-    "correctIndex": 1,
+    "correctIndex": 0,
     "explanation": "Kageyama est surnommé 'Le Roi du Court' (Ou-sama / King of the Court) pour sa tendance à dominer ses coéquipiers et adversaires. Ce surnom lui est donné dès ses années au collège de Kitagawa Daiichi."
   },
   {
@@ -5345,12 +5345,12 @@
     "theme": "default",
     "prompt": "Dans Pokémon (1re génération), quel est le nom du premier pokémon de la liste nationale du Pokédex ?",
     "options": [
-      "Bulbasaur",
       "Pikachu",
+      "Bulbasaur",
       "Évoli",
       "Mewtwo"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "chi-047",
@@ -5359,12 +5359,12 @@
     "theme": "default",
     "prompt": "Dans Dragon Ball Z, quel est le niveau de transformation ultime de Goku qui fait passer ses cheveux blonds ?",
     "options": [
-      "Super Saiyan",
-      "Kaioken",
       "Oozaru",
+      "Kaioken",
+      "Super Saiyan",
       "Ultra Instinct"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "chi-048",
@@ -5373,12 +5373,12 @@
     "theme": "default",
     "prompt": "Dans Yu-Gi-Oh!, comment s'appelle le protagoniste qui porte le Puzzle du Millénaire ?",
     "options": [
-      "Yugi Muto",
-      "Seto Kaiba",
       "Joey Wheeler",
+      "Seto Kaiba",
+      "Yugi Muto",
       "Bakura"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "chi-049",
@@ -5387,12 +5387,12 @@
     "theme": "default",
     "prompt": "Dans Digimon Adventure, comment s'appelle le Digimon partenaire de Tai (Taichi) ?",
     "options": [
-      "Agumon",
+      "Gabumon",
       "Biyomon",
       "Patamon",
-      "Gabumon"
+      "Agumon"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "chi-050",
@@ -5401,12 +5401,12 @@
     "theme": "default",
     "prompt": "Dans Les Totally Spies, combien de filles composent le groupe principal ?",
     "options": [
-      "Quatre",
       "Trois",
+      "Quatre",
       "Deux",
       "Cinq"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "chi-051",
@@ -5417,10 +5417,10 @@
     "options": [
       "CIA",
       "S.P.Y.",
-      "G.L.E.E.",
-      "WOOHP"
+      "WOOHP",
+      "G.L.E.E."
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "chi-052",
@@ -5458,11 +5458,11 @@
     "prompt": "Dans Pokémon, quel est le nom du Pokémon le plus célèbre, mascotte de la franchise ?",
     "options": [
       "Mewtwo",
-      "Pikachu",
+      "Carapuce",
       "Ronflex",
-      "Carapuce"
+      "Pikachu"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "chi-055",
@@ -5472,11 +5472,11 @@
     "prompt": "Dans Code Lyoko, comment s'appelle le programme maléfique qui habite dans le supercalculateur ?",
     "options": [
       "Franz Hopper",
-      "XANA",
+      "Aelita",
       "William",
-      "Aelita"
+      "XANA"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "chi-056",
@@ -5500,11 +5500,11 @@
     "prompt": "Dans Hey Arnold!, dans quel type de logement vit Arnold avec ses grands-parents ?",
     "options": [
       "Une maison de ville",
-      "Une pension de famille",
+      "Un immeuble de luxe",
       "Un sous-sol",
-      "Un immeuble de luxe"
+      "Une pension de famille"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "chi-058",
@@ -5514,11 +5514,11 @@
     "prompt": "Dans Scooby-Doo, comment s'appelle le meilleur ami couard de Scooby ?",
     "options": [
       "Fred",
-      "Daphne",
       "Shaggy",
+      "Daphne",
       "Velma"
     ],
-    "correctIndex": 2
+    "correctIndex": 1
   },
   {
     "id": "chi-059",
@@ -5541,12 +5541,12 @@
     "theme": "default",
     "prompt": "Dans Bob l'Éponge, quelle est la profession de Bob l'Éponge au Crabe Croustillant ?",
     "options": [
-      "Caissier",
+      "Cuisinier de burgers",
       "Serveur",
       "Plongeur",
-      "Cuisinier de burgers"
+      "Caissier"
     ],
-    "correctIndex": 3
+    "correctIndex": 0
   },
   {
     "id": "chi-061",
@@ -5571,10 +5571,10 @@
     "options": [
       "Townsville",
       "Endsville",
-      "Nowhere",
-      "Ozone"
+      "Ozone",
+      "Nowhere"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "chi-063",
@@ -5583,12 +5583,12 @@
     "theme": "default",
     "prompt": "Dans Les Indestructibles, quel est le super-pouvoir principal de Violette (Violet) ?",
     "options": [
-      "Les champs de force et invisibilité",
-      "Le feu",
       "La super-force",
+      "Le feu",
+      "Les champs de force et invisibilité",
       "La vitesse"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "chi-064",
@@ -5597,12 +5597,12 @@
     "theme": "default",
     "prompt": "Dans Toy Story, comment s'appelle le cow-boy jouet, meneur du groupe ?",
     "options": [
-      "Ham",
-      "Buzz",
       "Woody",
+      "Buzz",
+      "Ham",
       "Rex"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "chi-065",
@@ -5640,11 +5640,11 @@
     "prompt": "Dans Pokémon, à quel âge Sacha (Ash) commence-t-il son aventure ?",
     "options": [
       "8 ans",
-      "14 ans",
       "10 ans",
-      "12 ans"
+      "12 ans",
+      "14 ans"
     ],
-    "correctIndex": 2
+    "correctIndex": 1
   },
   {
     "id": "chi-068",
@@ -5653,12 +5653,12 @@
     "theme": "default",
     "prompt": "Dans Yu-Gi-Oh!, quel est le nom du duel le plus redouté, où les perdants subissent un 'Jeu des Ténèbres' ?",
     "options": [
-      "Duel des Ombres",
       "Duel Suprême",
+      "Duel des Ombres",
       "Duel Final",
       "Duel des Rois"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "chi-069",
@@ -5667,12 +5667,12 @@
     "theme": "default",
     "prompt": "Dans Les Chevaliers du Zodiaque, quel est le prénom du héros principal, chevalier de Pégase ?",
     "options": [
-      "Shun",
       "Seiya",
+      "Shun",
       "Hyoga",
       "Shiryu"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "chi-070",
@@ -5682,11 +5682,11 @@
     "prompt": "Dans Les Chevaliers du Zodiaque, quelle déesse les chevaliers Bronze protègent-ils ?",
     "options": [
       "Artémis",
-      "Athéna",
       "Perséphone",
+      "Athéna",
       "Aphrodite"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "chi-071",
@@ -5697,10 +5697,10 @@
     "options": [
       "Le démon",
       "L'orphelin",
-      "Le hokage",
-      "Le jinchûriki"
+      "Le jinchûriki",
+      "Le hokage"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "chi-072",
@@ -5709,12 +5709,12 @@
     "theme": "default",
     "prompt": "Dans Dragon Ball (original, pas Z), comment s'appelle la petite fille qui rencontre Goku en premier et possède les boules de cristal ?",
     "options": [
-      "Chi-Chi",
       "Bulma",
+      "Chi-Chi",
       "Android 18",
       "Launch"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "chi-073",
@@ -5724,11 +5724,11 @@
     "prompt": "Dans Sailor Moon, quelle planète représente Sailor Mars ?",
     "options": [
       "Jupiter",
-      "Mars",
       "Mercure",
+      "Mars",
       "Vénus"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "chi-074",
@@ -5738,11 +5738,11 @@
     "prompt": "Dans Code Lyoko, comment s'appelle le monde virtuel où vivent les personnages numériques ?",
     "options": [
       "Le Réseau",
-      "Le Secteur Virtuel",
+      "Lyoko",
       "Le Cybermonde",
-      "Lyoko"
+      "Le Secteur Virtuel"
     ],
-    "correctIndex": 3
+    "correctIndex": 1
   },
   {
     "id": "chi-075",
@@ -5752,11 +5752,11 @@
     "prompt": "Dans Les Tortues Ninja, comment s'appelle le rat humanoïde, maître et père adoptif des tortues ?",
     "options": [
       "Shredder",
-      "April",
+      "Splinter",
       "Leonardo",
-      "Splinter"
+      "April"
     ],
-    "correctIndex": 3
+    "correctIndex": 1
   },
   {
     "id": "chi-076",
@@ -5765,12 +5765,12 @@
     "theme": "default",
     "prompt": "Dans Les Tortues Ninja, quelle tortue porte le masque bleu et est le leader ?",
     "options": [
-      "Leonardo",
+      "Michelangelo",
       "Donatello",
       "Raphael",
-      "Michelangelo"
+      "Leonardo"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "chi-077",
@@ -5794,11 +5794,11 @@
     "prompt": "Dans Dexter's Laboratory, quelle est la passion secrète de Dexter cachée à ses parents ?",
     "options": [
       "La musique",
-      "La danse ballet",
       "Son laboratoire de génie",
+      "La danse ballet",
       "La cuisine"
     ],
-    "correctIndex": 2
+    "correctIndex": 1
   },
   {
     "id": "chi-079",
@@ -5807,12 +5807,12 @@
     "theme": "default",
     "prompt": "Dans Les Filles de Powerpuff (Powerpuff Girls), combien de filles composent l'équipe ?",
     "options": [
-      "Trois",
       "Quatre",
+      "Trois",
       "Cinq",
       "Deux"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "chi-080",
@@ -5822,11 +5822,11 @@
     "prompt": "Dans Les Filles de Powerpuff, quel scientifique a créé les filles par accident en ajoutant l'élément X ?",
     "options": [
       "Professeur Uranium",
-      "Professeur Utonium",
       "Professeur Utérus",
+      "Professeur Utonium",
       "Docteur Plutonium"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "chi-081",
@@ -5849,12 +5849,12 @@
     "theme": "default",
     "prompt": "Dans Les Zapping de Sup', quelle chaîne française diffusait ce programme de courts métrages parodiques en soirée ?",
     "options": [
-      "France 3",
       "Canal+",
+      "France 3",
       "TF1",
       "M6"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "chi-083",
@@ -5865,10 +5865,10 @@
     "options": [
       "Un renard",
       "Un lapin",
-      "Un cerf (faon)",
-      "Un ours"
+      "Un ours",
+      "Un cerf (faon)"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "chi-084",
@@ -5878,11 +5878,11 @@
     "prompt": "Dans La Belle et la Bête (Disney), comment s'appelle le serviteur-pendule amoureux de la plumeau ?",
     "options": [
       "Lumière",
-      "Cogsworth",
+      "Sultan",
       "Big Ben",
-      "Sultan"
+      "Cogsworth"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "chi-085",
@@ -5891,12 +5891,12 @@
     "theme": "default",
     "prompt": "Dans Aladdin (Disney), comment s'appelle le génie de la lampe ?",
     "options": [
-      "Le Génie",
       "Iago",
+      "Le Génie",
       "Jafar",
       "Abu"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "chi-086",
@@ -5905,12 +5905,12 @@
     "theme": "default",
     "prompt": "Dans Le Roi Lion, comment s'appelle le père de Simba qui est tué par Scar ?",
     "options": [
-      "Zazu",
       "Mufasa",
+      "Zazu",
       "Timon",
       "Rafiki"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "chi-087",
@@ -5920,11 +5920,11 @@
     "prompt": "Dans Mulan (Disney), quel est le nom du dragon miniature rouge qui accompagne Mulan ?",
     "options": [
       "Shang",
-      "Mushu",
       "Khan",
+      "Mushu",
       "Yao"
     ],
-    "correctIndex": 2
+    "correctIndex": 1
   },
   {
     "id": "chi-088",
@@ -5948,11 +5948,11 @@
     "prompt": "Dans Blanche-Neige (Disney), combien de nains y a-t-il dans la maison où se réfugie Blanche-Neige ?",
     "options": [
       "5",
+      "6",
       "7",
-      "8",
-      "6"
+      "8"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "chi-090",
@@ -5963,10 +5963,10 @@
     "options": [
       "Le Renard",
       "La Fée Bleue",
-      "Gepetto",
-      "Jiminy Cricket"
+      "Jiminy Cricket",
+      "Gepetto"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "chi-091",
@@ -5977,10 +5977,10 @@
     "options": [
       "La Valse des flocons de Tchaïkovski",
       "La Symphonie du Nouveau Monde",
-      "Le Sacre du Printemps de Stravinski",
-      "L'Apprenti Sorcier de Paul Dukas"
+      "L'Apprenti Sorcier de Paul Dukas",
+      "Le Sacre du Printemps de Stravinski"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "chi-092",
@@ -5991,10 +5991,10 @@
     "options": [
       "Bagheera",
       "King Louie",
-      "Shere Khan",
-      "Baloo"
+      "Baloo",
+      "Shere Khan"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "chi-093",
@@ -6005,10 +6005,10 @@
     "options": [
       "Ursula",
       "Lady Tremaine",
-      "Cruella d'Enfer",
-      "La Reine Sorcière"
+      "La Reine Sorcière",
+      "Cruella d'Enfer"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "chi-094",
@@ -6017,12 +6017,12 @@
     "theme": "default",
     "prompt": "Dans Peter Pan (Disney), comment s'appelle la fée lumineuse amie de Peter Pan ?",
     "options": [
-      "Clochette",
       "Wendy",
+      "Clochette",
       "La Fée Bleue",
       "Perle"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "chi-095",
@@ -6060,11 +6060,11 @@
     "prompt": "Dans Lilo & Stitch, quel est le numéro d'expérience de Stitch ?",
     "options": [
       "621",
-      "628",
       "624",
-      "626"
+      "626",
+      "628"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "chi-098",
@@ -6088,11 +6088,11 @@
     "prompt": "Dans Les Mystérieuses Cités d'Or, quel est le nom du jeune garçon espagnol fils du navigateur ?",
     "options": [
       "Mendoza",
-      "Zia",
       "Esteban",
+      "Zia",
       "Tao"
     ],
-    "correctIndex": 2
+    "correctIndex": 1
   },
   {
     "id": "chi-100",
@@ -6101,12 +6101,12 @@
     "theme": "default",
     "prompt": "Dans Capitaine Flam, quel robot accompagne le capitaine dans ses aventures spatiales ?",
     "options": [
-      "Jolly Joker",
-      "Dorémi",
       "C3PO",
+      "Dorémi",
+      "Jolly Joker",
       "Bip-Bip"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "chi-101",
@@ -6144,11 +6144,11 @@
     "prompt": "Dans Inspecteur Gadget, comment s'appelle la nièce intelligente qui aide le héros maladroit ?",
     "options": [
       "Sophie",
-      "Marie",
       "Penny",
+      "Marie",
       "Irma"
     ],
-    "correctIndex": 2
+    "correctIndex": 1
   },
   {
     "id": "chi-104",
@@ -6158,11 +6158,11 @@
     "prompt": "Dans Ulysses 31, dans quel espace mythologique Ulysse est-il perdu avec ses compagnons ?",
     "options": [
       "La Nébuleuse d'Orion",
-      "Le Vide Absolu",
       "Le Cosmos des Dieux (Olympe galactique)",
+      "Le Vide Absolu",
       "La Galaxie d'Andromède"
     ],
-    "correctIndex": 2
+    "correctIndex": 1
   },
   {
     "id": "chi-105",
@@ -6185,12 +6185,12 @@
     "theme": "default",
     "prompt": "Dans Bugs Bunny (Looney Tunes), quelle est la réplique culte que Bugs dit à la fin de chaque épisode ?",
     "options": [
-      "C'est tout les amis !",
-      "Je t'aurai, lapin !",
       "That's all folks !",
+      "Je t'aurai, lapin !",
+      "C'est tout les amis !",
       "Eh, doc !"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "chi-107",
@@ -6200,11 +6200,11 @@
     "prompt": "Dans Le Petit Prince (dessin animé), sur quelle planète vit le Petit Prince dans l'histoire originale d'Antoine de Saint-Exupéry ?",
     "options": [
       "La planète A-1",
-      "La planète B-612",
+      "La planète X-9",
       "La planète Z-400",
-      "La planète X-9"
+      "La planète B-612"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "mov-054",
@@ -6213,12 +6213,12 @@
     "theme": "default",
     "prompt": "Dans Titanic (1997), quel objet symbolique Rose jette-t-elle à l'océan à la fin du film ?",
     "options": [
-      "Le collier Heart of the Ocean",
+      "Une photo de Jack",
       "Son châle",
       "Une bague en or",
-      "Une photo de Jack"
+      "Le collier Heart of the Ocean"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "mov-055",
@@ -6227,12 +6227,12 @@
     "theme": "default",
     "prompt": "Dans Forrest Gump, quelle célèbre phrase Forrest répète-t-il souvent sur la vie ?",
     "options": [
-      "La vie continue",
-      "La vie est belle",
       "La vie est comme une boîte de chocolats",
+      "La vie est belle",
+      "La vie continue",
       "La vie est une aventure"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "mov-056",
@@ -6241,12 +6241,12 @@
     "theme": "default",
     "prompt": "Dans The Dark Knight (2008), qui joue le Joker dans le film de Christopher Nolan ?",
     "options": [
-      "Joaquin Phoenix",
       "Heath Ledger",
+      "Joaquin Phoenix",
       "Jack Nicholson",
       "Jared Leto"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "mov-057",
@@ -6255,12 +6255,12 @@
     "theme": "default",
     "prompt": "Dans La Guerre des Étoiles (Star Wars Épisode IV), comment s'appelle le méchant masqué en armure noire ?",
     "options": [
-      "Dark Vador (Darth Vader)",
       "Kylo Ren",
+      "Dark Vador (Darth Vader)",
       "Darth Maul",
       "Palpatine"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "mov-058",
@@ -6269,12 +6269,12 @@
     "theme": "default",
     "prompt": "Dans Inception (2010), quel objet Cobb utilise-t-il comme 'totem' pour distinguer rêve et réalité ?",
     "options": [
-      "Une toupie",
+      "Une pièce de monnaie",
       "Une bague",
       "Un dé",
-      "Une pièce de monnaie"
+      "Une toupie"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "mov-059",
@@ -6283,12 +6283,12 @@
     "theme": "default",
     "prompt": "Dans Le Seigneur des Anneaux, comment s'appelle le hobbit porteur de l'Anneau Unique ?",
     "options": [
-      "Frodon",
       "Samwise",
+      "Frodon",
       "Bilbo",
       "Merry"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "mov-060",
@@ -6298,11 +6298,11 @@
     "prompt": "Dans Le Seigneur des Anneaux, dans quelle montagne le Grand Anneau doit-il être détruit ?",
     "options": [
       "Le Mont Caradhras",
-      "Les Mines de la Moria",
+      "Mont Doom (Orodruin)",
       "Mordor Peak",
-      "Mont Doom (Orodruin)"
+      "Les Mines de la Moria"
     ],
-    "correctIndex": 3
+    "correctIndex": 1
   },
   {
     "id": "mov-061",
@@ -6311,12 +6311,12 @@
     "theme": "default",
     "prompt": "Dans Harry Potter, dans quelle maison Poudlard est trié Harry à son arrivée ?",
     "options": [
-      "Serpentard",
+      "Gryffondor",
       "Serdaigle",
       "Poufsouffle",
-      "Gryffondor"
+      "Serpentard"
     ],
-    "correctIndex": 3
+    "correctIndex": 0
   },
   {
     "id": "mov-062",
@@ -6327,10 +6327,10 @@
     "options": [
       "Gellert Grindelwald",
       "Albus Dumbledore",
-      "Tom Jedusor",
-      "Salazar Serpentard"
+      "Salazar Serpentard",
+      "Tom Jedusor"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "mov-063",
@@ -6340,11 +6340,11 @@
     "prompt": "Dans Harry Potter et la Chambre des Secrets, comment s'appelle le basilic endormi dans la chambre ?",
     "options": [
       "Nagini",
-      "Le Basilic de Salazar",
+      "Il n'a pas de nom",
       "Serpentard's Heir",
-      "Il n'a pas de nom"
+      "Le Basilic de Salazar"
     ],
-    "correctIndex": 3
+    "correctIndex": 1
   },
   {
     "id": "mov-064",
@@ -6353,12 +6353,12 @@
     "theme": "default",
     "prompt": "Dans Jurassic Park (1993), qui a créé les dinosaures grâce à l'ADN extrait d'insectes fossiles ?",
     "options": [
-      "Dr Grant",
       "John Hammond",
+      "Dr Grant",
       "Dr Malcolm",
       "Dennis Nedry"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "mov-065",
@@ -6395,12 +6395,12 @@
     "theme": "default",
     "prompt": "Dans Iron Man (2008), quel est le nom de l'assistant IA d'Iron Man dans sa version originale ?",
     "options": [
-      "Vision",
       "JARVIS",
+      "Vision",
       "Friday",
       "Edith"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "mov-068",
@@ -6410,11 +6410,11 @@
     "prompt": "Dans Avengers: Endgame, qui prononce la phrase 'I am Iron Man' avant le claquement de doigts final ?",
     "options": [
       "Thanos",
-      "Tony Stark",
+      "Thor",
       "Captain America",
-      "Thor"
+      "Tony Stark"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "mov-069",
@@ -6423,12 +6423,12 @@
     "theme": "default",
     "prompt": "Dans Interstellar (2014), combien d'années s'écoulent sur Terre lors d'une heure passée sur la planète Miller ?",
     "options": [
-      "23 ans",
+      "7 ans",
       "14 ans",
-      "100 ans",
-      "7 ans"
+      "23 ans",
+      "100 ans"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "mov-070",
@@ -6439,10 +6439,10 @@
     "options": [
       "Groot est là",
       "Nous sommes Groot",
-      "I am Groot",
-      "Je suis Groot"
+      "Je suis Groot",
+      "I am Groot"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "mov-071",
@@ -6451,12 +6451,12 @@
     "theme": "default",
     "prompt": "Dans Deadpool, quelle est la particularité narrative unique de ce super-héros dans les films Marvel ?",
     "options": [
-      "Il brise le 4e mur (s'adresse au spectateur)",
-      "Il parle aux animaux",
       "Il change de forme",
+      "Il parle aux animaux",
+      "Il brise le 4e mur (s'adresse au spectateur)",
       "Il voyage dans le temps"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "mov-072",
@@ -6467,10 +6467,10 @@
     "options": [
       "Les avions",
       "Les super-pouvoirs",
-      "La famille et les voitures",
-      "Les robots"
+      "Les robots",
+      "La famille et les voitures"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "mov-073",
@@ -6479,12 +6479,12 @@
     "theme": "default",
     "prompt": "Dans John Wick, pourquoi John Wick reprend-il les armes après sa retraite dans le premier film ?",
     "options": [
-      "On lui a volé sa maison",
-      "On a détruit son dojo",
       "On a tué son chien et volé sa voiture",
+      "On a détruit son dojo",
+      "On lui a volé sa maison",
       "On a kidnappé sa fille"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "mov-074",
@@ -6521,12 +6521,12 @@
     "theme": "default",
     "prompt": "Dans Fight Club (1999), quel est le twist majeur de la fin du film ?",
     "options": [
-      "Le narrateur est mort depuis le début",
+      "Tyler Durden est une personnalité du narrateur",
       "Marla est une projection mentale",
       "Fight Club n'a jamais existé",
-      "Tyler Durden est une personnalité du narrateur"
+      "Le narrateur est mort depuis le début"
     ],
-    "correctIndex": 3
+    "correctIndex": 0
   },
   {
     "id": "mov-077",
@@ -6537,10 +6537,10 @@
     "options": [
       "Jack Crawford",
       "Le Boucher",
-      "Hannibal Lecter",
-      "Buffalo Bill"
+      "Buffalo Bill",
+      "Hannibal Lecter"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "mov-078",
@@ -6550,11 +6550,11 @@
     "prompt": "Dans Oldboy (2003, Park Chan-wook), combien d'années Oh Dae-su est-il emprisonné sans raison connue ?",
     "options": [
       "10 ans",
-      "20 ans",
       "12 ans",
-      "15 ans"
+      "15 ans",
+      "20 ans"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "mov-079",
@@ -6564,11 +6564,11 @@
     "prompt": "Dans Toy Story 2, quel est le nom de la cow-girl jouet que l'on découvre dans ce volet ?",
     "options": [
       "Bo Peep",
-      "Jessie",
+      "Dale",
       "Barbie",
-      "Dale"
+      "Jessie"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "mov-080",
@@ -6592,11 +6592,11 @@
     "prompt": "Dans Monstres & Cie, comment les monstres génèrent-ils leur énergie dans le film ?",
     "options": [
       "Avec l'électricité",
-      "Avec les cris des enfants",
+      "Avec la chaleur",
       "Avec les rêves",
-      "Avec la chaleur"
+      "Avec les cris des enfants"
     ],
-    "correctIndex": 1
+    "correctIndex": 3
   },
   {
     "id": "mov-082",
@@ -6605,12 +6605,12 @@
     "theme": "default",
     "prompt": "Dans Ratatouille, dans quelle ville se passe l'histoire du rat cuisinier Rémy ?",
     "options": [
-      "Lyon",
-      "Rome",
       "Paris",
+      "Rome",
+      "Lyon",
       "New York"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "mov-083",
@@ -6663,10 +6663,10 @@
     "options": [
       "Foudre",
       "Éclair",
-      "Ombre",
-      "Krokmou (Toothless)"
+      "Krokmou (Toothless)",
+      "Ombre"
     ],
-    "correctIndex": 2
+    "correctIndex": 3
   },
   {
     "id": "mov-087",
@@ -6675,12 +6675,12 @@
     "theme": "default",
     "prompt": "Dans Zootopie, dans quelle ville anthropomorphe se déroule l'histoire de la lapine Judy Hopps ?",
     "options": [
-      "Bestiopolis",
-      "Animalia",
       "Zootopie",
+      "Animalia",
+      "Bestiopolis",
       "Savannia"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "mov-088",
@@ -6689,12 +6689,12 @@
     "theme": "default",
     "prompt": "Dans Moana (Vaiana), quel demi-dieu facétieux accompagne la protagoniste dans sa quête ?",
     "options": [
-      "Maui",
-      "Tala",
       "Te Kā",
+      "Tala",
+      "Maui",
       "Tamatoa"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "mov-089",
@@ -6703,12 +6703,12 @@
     "theme": "default",
     "prompt": "Dans Frozen (La Reine des Neiges), quel est le prénom de la sœur aux pouvoirs de glace ?",
     "options": [
-      "Elsa",
+      "Kristoff",
       "Olaf",
       "Anna",
-      "Kristoff"
+      "Elsa"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "mov-090",
@@ -6719,10 +6719,10 @@
     "options": [
       "Deux",
       "Un",
-      "Quatre",
-      "Trois"
+      "Trois",
+      "Quatre"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "mov-091",
@@ -6733,10 +6733,10 @@
     "options": [
       "Reed Richards (Mr Fantastic)",
       "Captain Marvel (Maria Rambeau)",
-      "Black Bolt",
-      "Les trois à la fois"
+      "Les trois à la fois",
+      "Black Bolt"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "mov-092",
@@ -6745,12 +6745,12 @@
     "theme": "default",
     "prompt": "Dans Black Panther, comment s'appelle le pays africain fictif riche en Vibranium ?",
     "options": [
-      "Wakanda",
-      "Genosha",
       "Madripoor",
+      "Genosha",
+      "Wakanda",
       "Sokovia"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "mov-093",
@@ -6759,12 +6759,12 @@
     "theme": "default",
     "prompt": "Dans Thor: Ragnarok, quel personnage coloré joué par Jeff Goldblum est le Grand Maître de l'arène ?",
     "options": [
-      "Fenris",
-      "Skurge",
       "Le Grandmaster",
+      "Skurge",
+      "Fenris",
       "Surtur"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "mov-094",
@@ -6801,12 +6801,12 @@
     "theme": "default",
     "prompt": "Dans The Avengers (2012), quelle arme Thor utilise-t-il pour combattre ?",
     "options": [
-      "Mjolnir (son marteau)",
       "Une épée dorée",
+      "Mjolnir (son marteau)",
       "Un bouclier",
       "Des éclairs sans arme"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "mov-097",
@@ -6815,12 +6815,12 @@
     "theme": "default",
     "prompt": "Dans Joker (2019), quel est le vrai nom d'Arthur Fleck avant de devenir le Joker ?",
     "options": [
-      "Thomas Wayne Jr.",
       "Arthur Fleck",
+      "Thomas Wayne Jr.",
       "Jerome Valeska",
       "Jack Napier"
     ],
-    "correctIndex": 1
+    "correctIndex": 0
   },
   {
     "id": "mov-098",
@@ -6829,12 +6829,12 @@
     "theme": "default",
     "prompt": "Dans Batman Begins (2005), quel acteur joue Batman/Bruce Wayne ?",
     "options": [
-      "Christian Bale",
+      "Ben Affleck",
       "Michael Keaton",
       "Val Kilmer",
-      "Ben Affleck"
+      "Christian Bale"
     ],
-    "correctIndex": 0
+    "correctIndex": 3
   },
   {
     "id": "mov-099",
@@ -6844,11 +6844,11 @@
     "prompt": "Dans Man of Steel (2013), quel général kryptonien est le grand méchant du film ?",
     "options": [
       "Brainiac",
-      "Zod",
       "Lex Luthor",
+      "Zod",
       "Darkseid"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "mov-100",
@@ -6885,10 +6885,10 @@
     "theme": "default",
     "prompt": "Dans James Bond, quel numéro d'agent secret est James Bond ?",
     "options": [
-      "009",
-      "007",
       "006",
-      "008"
+      "007",
+      "008",
+      "009"
     ],
     "correctIndex": 1
   },
@@ -6899,12 +6899,12 @@
     "theme": "default",
     "prompt": "Dans Pulp Fiction (1994), qui réalise ce film culte au style non-linéaire ?",
     "options": [
-      "Stanley Kubrick",
-      "Martin Scorsese",
       "Quentin Tarantino",
+      "Martin Scorsese",
+      "Stanley Kubrick",
       "David Fincher"
     ],
-    "correctIndex": 2
+    "correctIndex": 0
   },
   {
     "id": "mov-104",
@@ -6913,12 +6913,12 @@
     "theme": "default",
     "prompt": "Dans Scarface (1983), quel est le prénom du protagoniste cubain Tony ?",
     "options": [
-      "Tony Montana",
       "Montana",
+      "Tony Montana",
       "Carlos",
       "Miguel"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "mov-105",
@@ -6928,11 +6928,11 @@
     "prompt": "Dans 2001 : L'Odyssée de l'espace (Kubrick), quel est le nom de l'IA qui tue les membres d'équipage ?",
     "options": [
       "VIKI",
-      "HAL 9000",
       "GLaDOS",
+      "HAL 9000",
       "Skynet"
     ],
-    "correctIndex": 1
+    "correctIndex": 2
   },
   {
     "id": "mov-106",
@@ -6941,12 +6941,12 @@
     "theme": "default",
     "prompt": "Dans Retour vers le Futur, dans quelle voiture Doc et Marty voyagent-ils dans le temps ?",
     "options": [
-      "Une Ferrari",
+      "Une DeLorean",
       "Une Chevrolet",
       "Une Lamborghini",
-      "Une DeLorean"
+      "Une Ferrari"
     ],
-    "correctIndex": 3
+    "correctIndex": 0
   },
   {
     "id": "mov-107",
@@ -6957,10 +6957,10 @@
     "options": [
       "Marshmallow Man",
       "Gozer",
-      "Zuul",
-      "Slimer"
+      "Slimer",
+      "Zuul"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "mov-108",
@@ -6983,12 +6983,12 @@
     "theme": "default",
     "prompt": "Dans Terminator 2, quel modèle de Terminator est l'ennemi principal (le T-1000) ?",
     "options": [
-      "T-1000",
-      "T-X",
       "T-800",
+      "T-X",
+      "T-1000",
       "T-850"
     ],
-    "correctIndex": 0
+    "correctIndex": 2
   },
   {
     "id": "mov-110",
@@ -7027,10 +7027,10 @@
     "options": [
       "Sonny Corleone",
       "Fredo Corleone",
-      "Michael Corleone",
-      "Vito Corleone"
+      "Vito Corleone",
+      "Michael Corleone"
     ],
-    "correctIndex": 3
+    "correctIndex": 2
   },
   {
     "id": "mov-113",
@@ -7039,12 +7039,12 @@
     "theme": "default",
     "prompt": "Dans Goodfellas (Les Affranchis), quel acteur joue Henry Hill, le protagoniste gangster ?",
     "options": [
-      "Ray Liotta",
       "Joe Pesci",
+      "Ray Liotta",
       "Al Pacino",
       "Robert De Niro"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
   },
   {
     "id": "mov-114",
@@ -7067,11 +7067,1009 @@
     "theme": "default",
     "prompt": "Dans Dune (2021, Denis Villeneuve), quel est le nom de la substance précieuse convoitée sur Arrakis ?",
     "options": [
-      "Le Mélange (Épice)",
       "L'Eau de Vie",
+      "Le Mélange (Épice)",
       "Le Carbone bleu",
       "Le Germe de Faiseur"
     ],
-    "correctIndex": 0
+    "correctIndex": 1
+  },
+  {
+    "id": "man-201",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "naruto",
+    "prompt": "Quel est le nom de l'épée récupérée par Suigetsu Hozuki ?",
+    "options": [
+      "Samehada",
+      "Kiba",
+      "Hiramekarei",
+      "Kubikiribocho"
+    ],
+    "correctIndex": 3,
+    "explanation": "Suigetsu récupère Kubikiribocho, le Hachoir de Kiri ayant appartenu à Zabuza Momochi."
+  },
+  {
+    "id": "man-202",
+    "category": "manga",
+    "difficulty": "extreme",
+    "theme": "naruto",
+    "prompt": "Qui est le créateur de la technique du Multiclonage ?",
+    "options": [
+      "Hashirama Senju",
+      "Minato Namikaze",
+      "Hiruzen Sarutobi",
+      "Tobirama Senju"
+    ],
+    "correctIndex": 3,
+    "explanation": "Tobirama Senju, le deuxième Hokage, est à l'origine du Multiclonage et du Vol du Dieu du Tonnerre."
+  },
+  {
+    "id": "man-203",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "naruto",
+    "prompt": "Quel est le nom du démon à six queues, le Rokubi ?",
+    "options": [
+      "Chomei",
+      "Kokuo",
+      "Saiken",
+      "Isobu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Saiken est la limace géante qui manie un chakra corrosif fait de poison et de bulles."
+  },
+  {
+    "id": "man-204",
+    "category": "manga",
+    "difficulty": "extreme",
+    "theme": "naruto",
+    "prompt": "Quelle technique Tsunade a-t-elle créée pour régénérer son corps en plein combat ?",
+    "options": [
+      "Mystique",
+      "Shosen Jutsu",
+      "Création Suprême",
+      "Paume de Guérison"
+    ],
+    "correctIndex": 2,
+    "explanation": "La Création Suprême (Byakugou) libère le chakra accumulé pendant des années pour forcer la régénération cellulaire."
+  },
+  {
+    "id": "man-205",
+    "category": "manga",
+    "difficulty": "extreme",
+    "theme": "onepiece",
+    "prompt": "Quel membre du CP9 a mangé le Ushi Ushi no Mi, modèle Girafe ?",
+    "options": [
+      "Kaku",
+      "Jabura",
+      "Rob Lucci",
+      "Kalifa"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kaku avale ce fruit du démon juste avant d'affronter Zoro à Enies Lobby."
+  },
+  {
+    "id": "man-206",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "onepiece",
+    "prompt": "Quel garde royal d'Alabasta a mangé le Fruit du Canidé, modèle Chacal ?",
+    "options": [
+      "Chaka",
+      "Jabura",
+      "Pell",
+      "Rob Lucci"
+    ],
+    "correctIndex": 0,
+    "explanation": "Chaka et Pell commandent la garde royale d'Alabasta : le premier se change en chacal, le second en faucon."
+  },
+  {
+    "id": "man-207",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "onepiece",
+    "prompt": "Quel sabre de Roronoa Zoro appartenait à Kuina ?",
+    "options": [
+      "Wado Ichimonji",
+      "Sandai Kitetsu",
+      "Shusui",
+      "Enma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le Wado Ichimonji est le sabre de Kuina, confié à Zoro à sa mort : son bien le plus précieux."
+  },
+  {
+    "id": "man-208",
+    "category": "manga",
+    "difficulty": "extreme",
+    "theme": "onepiece",
+    "prompt": "Sur quelle île Franky passe-t-il les deux ans de l'ellipse ?",
+    "options": [
+      "Kuraigana",
+      "Momoiro",
+      "Karakuri",
+      "Boin"
+    ],
+    "correctIndex": 2,
+    "explanation": "Franky est projeté sur l'île futuriste de Karakuri, le pays natal du docteur Vegapunk."
+  },
+  {
+    "id": "man-209",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "dragonball",
+    "prompt": "Qui entraîne Trunks au combat dans le futur ravagé par les cyborgs ?",
+    "options": [
+      "Gohan",
+      "Tapion",
+      "Korin",
+      "Mutaito"
+    ],
+    "correctIndex": 0,
+    "explanation": "Son Gohan, dernier guerrier Z encore debout, forme Trunks avant de tomber face à C-17 et C-18."
+  },
+  {
+    "id": "man-210",
+    "category": "manga",
+    "difficulty": "medium",
+    "theme": "dragonball",
+    "prompt": "De quelle planète Piccolo est-il originaire ?",
+    "options": [
+      "Vegeta",
+      "Yardrat",
+      "Namek",
+      "Cereal"
+    ],
+    "correctIndex": 2,
+    "explanation": "Piccolo descend des Nameks : son père a été envoyé sur Terre enfant pour échapper à un cataclysme."
+  },
+  {
+    "id": "man-211",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "bleach",
+    "prompt": "De quelle division Kenpachi Zaraki est-il le capitaine ?",
+    "options": [
+      "5e division",
+      "8e division",
+      "11e division",
+      "12e division"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kenpachi dirige la 11e division, celle du combat au sabre pur, qui refuse le kido."
+  },
+  {
+    "id": "man-212",
+    "category": "manga",
+    "difficulty": "extreme",
+    "theme": "bleach",
+    "prompt": "Quel est le nom de la Resurrección de Ulquiorra Cifer ?",
+    "options": [
+      "Los Lobos",
+      "Murciélago",
+      "Tiburón",
+      "Arrogante"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ulquiorra est le seul Espada connu à posséder une seconde libération, la Segunda Etapa."
+  },
+  {
+    "id": "man-213",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "bleach",
+    "prompt": "Quel est le nom du Zanpakuto de Toshiro Hitsugaya ?",
+    "options": [
+      "Wabisuke",
+      "Senbonzakura",
+      "Hyorinmaru",
+      "Kazeshini"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hyorinmaru est le plus puissant Zanpakuto de glace de toute la Soul Society."
+  },
+  {
+    "id": "man-214",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "bleach",
+    "prompt": "Quel numéro d'Espada porte Grimmjow Jaggerjack ?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "correctIndex": 2,
+    "explanation": "Grimmjow est le 6e Espada, son numéro tatoué dans le bas du dos."
+  },
+  {
+    "id": "man-215",
+    "category": "manga",
+    "difficulty": "medium",
+    "theme": "jjk",
+    "prompt": "Qui devient le réceptacle de Sukuna après avoir avalé l'un de ses doigts ?",
+    "options": [
+      "Yuji Itadori",
+      "Megumi Fushiguro",
+      "Yuta Okkotsu",
+      "Kenjaku"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yuji avale le doigt pour sauver ses camarades et devient le vaisseau du roi des fléaux."
+  },
+  {
+    "id": "man-216",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "jjk",
+    "prompt": "Quelle arme maudite Toji Fushiguro utilise-t-il contre Gojo ?",
+    "options": [
+      "Nuage Incertain",
+      "Lance Céleste",
+      "Inventaire",
+      "Sabre des Âmes"
+    ],
+    "correctIndex": 1,
+    "explanation": "La Lance Céleste Inversée annule les sorts maudits qu'elle touche, y compris l'Infini de Gojo."
+  },
+  {
+    "id": "man-217",
+    "category": "manga",
+    "difficulty": "extreme",
+    "theme": "jjk",
+    "prompt": "Quel est le nom de l'extension du territoire de Kenjaku ?",
+    "options": [
+      "Autel de Poisse",
+      "Matrice Utérine",
+      "Jardin d'Ombres",
+      "Sphère d'Espace"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kenjaku déploie une extension ouverte, la Matrice Utérine (Womb Profusion), qui libère des fléaux."
+  },
+  {
+    "id": "man-218",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "demonslayer",
+    "prompt": "Quel rang précède immédiatement celui de Pilier chez les pourfendeurs ?",
+    "options": [
+      "Kinoto",
+      "Mizunoto",
+      "Kinoe",
+      "Hinoe"
+    ],
+    "correctIndex": 2,
+    "explanation": "Les dix rangs vont de Mizunoto, le plus bas, à Kinoe, juste sous le statut de Pilier."
+  },
+  {
+    "id": "man-219",
+    "category": "manga",
+    "difficulty": "extreme",
+    "theme": "demonslayer",
+    "prompt": "Qui décapite la Lune Supérieure numéro 6, Daki ?",
+    "options": [
+      "Tengen Uzui",
+      "Tanjiro Kamado",
+      "Inosuke Hashibira",
+      "Zenitsu Agatsuma"
+    ],
+    "correctIndex": 1,
+    "explanation": "Les deux démons devant tomber en même temps, Tanjiro tranche Daki pendant qu'Inosuke s'occupe de Gyutaro."
+  },
+  {
+    "id": "man-220",
+    "category": "manga",
+    "difficulty": "medium",
+    "theme": "demonslayer",
+    "prompt": "Quel souffle Sanemi Shinazugawa pratique-t-il ?",
+    "options": [
+      "Brume",
+      "Roche",
+      "Vent",
+      "Serpent"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sanemi est le Pilier du Vent : ses lames dentelées projettent des rafales tranchantes."
+  },
+  {
+    "id": "man-221",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "demonslayer",
+    "prompt": "Quel démon occupe le rang de Lune Supérieure numéro 3 ?",
+    "options": [
+      "Gyokko",
+      "Doma",
+      "Kokushibo",
+      "Akaza"
+    ],
+    "correctIndex": 3,
+    "explanation": "Akaza, adepte des arts martiaux et hostile au sang humain, affronte Kyojuro Rengoku."
+  },
+  {
+    "id": "man-222",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "snk",
+    "prompt": "Quel Titan Grisha Jaeger détenait-il avant de dévorer Frieda Reiss ?",
+    "options": [
+      "Titan Assaillant",
+      "Titan Colossal",
+      "Titan Cuirassé",
+      "Titan Marteau"
+    ],
+    "correctIndex": 0,
+    "explanation": "Grisha reçoit le Titan Assaillant des mains de Eren Kruger avant de prendre le Titan Originel."
+  },
+  {
+    "id": "man-223",
+    "category": "manga",
+    "difficulty": "hard",
+    "theme": "snk",
+    "prompt": "Qui prend la tête du Bataillon d'exploration après Erwin Smith ?",
+    "options": [
+      "Hansi Zoe",
+      "Levi Ackerman",
+      "Armin Arlert",
+      "Jean Kirschtein"
+    ],
+    "correctIndex": 0,
+    "explanation": "Erwin désigne Hansi Zoe comme 14e commandant juste avant la bataille de Shiganshina."
+  },
+  {
+    "id": "man-224",
+    "category": "manga",
+    "difficulty": "medium",
+    "theme": "snk",
+    "prompt": "Dans quel district s'ouvre une brèche dans le Mur Maria ?",
+    "options": [
+      "Trost",
+      "Shiganshina",
+      "Karanese",
+      "Utopie"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le Titan Colossal enfonce la porte du district de Shiganshina, au sud, où vivent Eren et Mikasa."
+  },
+  {
+    "id": "man-225",
+    "category": "manga",
+    "difficulty": "extreme",
+    "prompt": "Dans Hunter x Hunter, quel type de Nen Kurapika adopte-t-il les yeux rouges ?",
+    "options": [
+      "Matérialisation",
+      "Manipulation",
+      "Renforcement",
+      "Spécificité"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les yeux écarlates font basculer Kurapika de la Matérialisation à la Spécificité, aptitude parfaite."
+  },
+  {
+    "id": "man-226",
+    "category": "manga",
+    "difficulty": "hard",
+    "prompt": "Dans Hunter x Hunter, quel membre de la Brigade Fantôme porte le n°8 ?",
+    "options": [
+      "Shizuku",
+      "Nobunaga",
+      "Feitan",
+      "Kalluto"
+    ],
+    "correctIndex": 0,
+    "explanation": "Shizuku remplace l'ancien n°8, tué par Silva Zoldik avant le début de la série."
+  },
+  {
+    "id": "man-227",
+    "category": "manga",
+    "difficulty": "hard",
+    "prompt": "Dans Code Geass, qui pilote le Knightmare Frame Lancelot ?",
+    "options": [
+      "Lelouch Lamperouge",
+      "Suzaku Kururugi",
+      "Jeremiah Gottwald",
+      "Gilbert Guilford"
+    ],
+    "correctIndex": 1,
+    "explanation": "Suzaku Kururugi est le pilote attitré du prototype conçu par Lloyd Asplund."
+  },
+  {
+    "id": "man-228",
+    "category": "manga",
+    "difficulty": "extreme",
+    "prompt": "Dans Vinland Saga, qui abat le chef viking Askeladd ?",
+    "options": [
+      "Canute",
+      "Thorkell",
+      "Thorfinn",
+      "Floki"
+    ],
+    "correctIndex": 0,
+    "explanation": "Askeladd tue le roi Sveyn puis se laisse abattre par Canute pour asseoir son autorité et sauver le pays de Galles."
+  },
+  {
+    "id": "man-229",
+    "category": "manga",
+    "difficulty": "medium",
+    "prompt": "Qui est le personnage principal du manga Monster ?",
+    "options": [
+      "Wolfgang Grimmer",
+      "Johan Liebert",
+      "Heinrich Lunge",
+      "Kenzo Tenma"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le neurochirurgien Kenzo Tenma sauve un enfant qui devient un tueur, puis passe le manga à le traquer."
+  },
+  {
+    "id": "man-230",
+    "category": "manga",
+    "difficulty": "extreme",
+    "prompt": "Dans Gintama, quel nom porte le sabre en bois de Gintoki ?",
+    "options": [
+      "Masamune",
+      "Bokken",
+      "Muramasa",
+      "Lake Toya"
+    ],
+    "correctIndex": 3,
+    "explanation": "Gintoki prétend que son sabre gravé Lake Toya vient du bois d'un arbre millénaire."
+  },
+  {
+    "id": "man-231",
+    "category": "manga",
+    "difficulty": "extreme",
+    "prompt": "Dans Yu Yu Hakusho, quelle technique de flammes noires Hiei maîtrise-t-il ?",
+    "options": [
+      "Jaou Ensatsu Ken",
+      "Épée d'Énergie",
+      "Onde Astrale",
+      "Poing Spirituel"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le Jaou Ensatsu Ken invoque les flammes du Dragon Noir des enfers, qui consument aussi leur porteur."
+  },
+  {
+    "id": "chi-108",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "pokemon",
+    "prompt": "Quel Pokémon le professeur Chen confie-t-il à Régis au début de la série ?",
+    "options": [
+      "Bulbizarre",
+      "Carapuce",
+      "Salamèche",
+      "Evoli"
+    ],
+    "correctIndex": 1,
+    "explanation": "Régis part avec Carapuce, alors que Sacha, arrivé en retard, hérite du seul Pikachu restant."
+  },
+  {
+    "id": "chi-109",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "pokemon",
+    "prompt": "Quel est le premier Pokémon capturé par Sacha à Kanto ?",
+    "options": [
+      "Roucoups",
+      "Pikachu",
+      "Chenipan",
+      "Bulbizarre"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sacha attrape Chenipan dans la forêt de Jade, sans le moindre combat préalable."
+  },
+  {
+    "id": "chi-110",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "pokemon",
+    "prompt": "Quel champion de Kanto remet le Badge Marais ?",
+    "options": [
+      "Erika",
+      "Morgane",
+      "Koga",
+      "Auguste"
+    ],
+    "correctIndex": 1,
+    "explanation": "Morgane, spécialiste du type Psy, tient l'arène de Safrania."
+  },
+  {
+    "id": "chi-111",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Code Lyoko, quel véhicule Jérémie programme-t-il pour Yumi ?",
+    "options": [
+      "Overwing",
+      "Overbike",
+      "Overboard",
+      "Skidbladnir"
+    ],
+    "correctIndex": 0,
+    "explanation": "Yumi se déplace sur l'Overwing, un monowheel volant à deux places."
+  },
+  {
+    "id": "chi-112",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Yu-Gi-Oh!, quelle magie détruit tous les monstres de l'adversaire seulement ?",
+    "options": [
+      "Trou Noir",
+      "Miroir de Force",
+      "Plumeau de Dame Harpie",
+      "Raigeki"
+    ],
+    "correctIndex": 3,
+    "explanation": "Raigeki épargne son propre terrain, là où le Trou Noir balaie les deux camps."
+  },
+  {
+    "id": "chi-113",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Avatar, qui enseigne la maîtrise du feu à Aang durant la saison 3 ?",
+    "options": [
+      "Jeong Jeong",
+      "Iroh",
+      "Roku",
+      "Zuko"
+    ],
+    "correctIndex": 3,
+    "explanation": "Zuko rejoint le groupe après avoir trahi son père et devient le maître de feu d'Aang."
+  },
+  {
+    "id": "chi-114",
+    "category": "childhood",
+    "difficulty": "medium",
+    "theme": "childhood",
+    "prompt": "Dans Totally Spies, quelle organisation emploie Sam, Clover et Alex ?",
+    "options": [
+      "FBI",
+      "WOOHP",
+      "C.O.R.E.",
+      "S.H.I.E.L.D."
+    ],
+    "correctIndex": 1,
+    "explanation": "Le WOOHP, dirigé par Jerry Lewis, aspire les trois espionnes en pleine journée de lycée."
+  },
+  {
+    "id": "chi-115",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Martin Mystère, quel personnage sert d'homme de main à l'agence ?",
+    "options": [
+      "Java",
+      "Billy",
+      "M. White",
+      "MOM"
+    ],
+    "correctIndex": 0,
+    "explanation": "Java est un homme des cavernes décongelé, doté d'une force et d'un flair hors normes."
+  },
+  {
+    "id": "chi-116",
+    "category": "childhood",
+    "difficulty": "extreme",
+    "theme": "childhood",
+    "prompt": "Dans Oban, Star-Racers, quel est le vrai nom de la pilote Molly ?",
+    "options": [
+      "Sora Wei",
+      "Maya Wei",
+      "Aicha Wei",
+      "Eva Wei"
+    ],
+    "correctIndex": 3,
+    "explanation": "Eva prend le pseudonyme de Molly pour s'engager en cachette dans l'écurie de son père."
+  },
+  {
+    "id": "chi-117",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Foot 2 Rue, qui est le capitaine de l'équipe des Bleus ?",
+    "options": [
+      "Tarik",
+      "Tag",
+      "Éloïse",
+      "Gabriel"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sébastien Tagano, dit Tag, fonde et mène les Bleus du Port."
+  },
+  {
+    "id": "chi-118",
+    "category": "childhood",
+    "difficulty": "extreme",
+    "theme": "childhood",
+    "prompt": "Dans Galactik Football, quel Fluide les Snow Kids maîtrisent-ils ?",
+    "options": [
+      "La Vague",
+      "Le Souffle",
+      "Le Chargeur",
+      "L'Ombre"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le Souffle d'Akillian réapparaît chez les Snow Kids entraînés par Aarch, ancien joueur de la planète."
+  },
+  {
+    "id": "chi-119",
+    "category": "childhood",
+    "difficulty": "medium",
+    "theme": "childhood",
+    "prompt": "Dans Les Super Nanas, quel ennemi est un ancien assistant du professeur Utonium ?",
+    "options": [
+      "Princesse Morbucks",
+      "Lui",
+      "Mojo Jojo",
+      "Fuzzy Lumpkins"
+    ],
+    "correctIndex": 2,
+    "explanation": "Mojo Jojo est le singe de laboratoire du professeur, muté par la substance X lors de la création des filles."
+  },
+  {
+    "id": "chi-120",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Wakfu, à quelle classe appartient Tristepin de Percedal ?",
+    "options": [
+      "Cra",
+      "Iop",
+      "Eniripsa",
+      "Eliatrope"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tristepin est un Iop, la classe des guerriers au courage inversement proportionnel à la réflexion."
+  },
+  {
+    "id": "mov-116",
+    "category": "movies",
+    "difficulty": "medium",
+    "theme": "harrypotter",
+    "prompt": "Comment se nomme la maison de la famille Weasley ?",
+    "options": [
+      "Le Tasseroule",
+      "Le Terrier",
+      "Poudlard",
+      "Square Grimmaurd"
+    ],
+    "correctIndex": 1,
+    "explanation": "Le Terrier est la maison biscornue des Weasley, près du village de Loutry Ste Chaspoule."
+  },
+  {
+    "id": "mov-117",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "harrypotter",
+    "prompt": "Quel ingrédient doit infuser 21 jours dans la potion de Polynectar ?",
+    "options": [
+      "Peau de serpent du Cap",
+      "Chrysopes",
+      "Crins de Licorne",
+      "Mandragore"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hermione prépare la potion dans les toilettes de Mimi Geignarde, ce qui lui coûte un mois de travail."
+  },
+  {
+    "id": "mov-118",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "harrypotter",
+    "prompt": "Avec quoi Dumbledore détruit-il la bague des Gaunt ?",
+    "options": [
+      "Crochet de Basilic",
+      "Feudeymon",
+      "Épée de Gryffondor",
+      "Sortilège de Mort"
+    ],
+    "correctIndex": 2,
+    "explanation": "L'épée, imprégnée du venin du Basilic depuis la Chambre des Secrets, brise l'Horcruxe et maudit sa main."
+  },
+  {
+    "id": "mov-119",
+    "category": "movies",
+    "difficulty": "hard",
+    "theme": "starwars",
+    "prompt": "Quel seigneur Sith a instauré la Règle des Deux ?",
+    "options": [
+      "Dark Sidious",
+      "Dark Plagueis",
+      "Dark Bane",
+      "Dark Vador"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dark Bane limite l'ordre Sith à un maître et un apprenti pour empêcher les guerres intestines."
+  },
+  {
+    "id": "mov-120",
+    "category": "movies",
+    "difficulty": "medium",
+    "theme": "starwars",
+    "prompt": "Sur quelle planète Luke Skywalker rejoint-il Yoda pour son entraînement ?",
+    "options": [
+      "Hoth",
+      "Tatooine",
+      "Endor",
+      "Dagobah"
+    ],
+    "correctIndex": 3,
+    "explanation": "Yoda vit en exil dans les marécages de Dagobah depuis la chute de l'Ordre Jedi."
+  },
+  {
+    "id": "mov-121",
+    "category": "movies",
+    "difficulty": "medium",
+    "theme": "starwars",
+    "prompt": "Quel chasseur de primes livre Han Solo à Jabba dans L'Empire contre-attaque ?",
+    "options": [
+      "IG-88",
+      "Jango Fett",
+      "Boba Fett",
+      "Cad Bane"
+    ],
+    "correctIndex": 2,
+    "explanation": "Boba Fett piste le Faucon Millenium jusqu'à Bespin et repart avec Han figé dans la carbonite."
+  },
+  {
+    "id": "mov-122",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "starwars",
+    "prompt": "Sur quelle planète le Premier Ordre a-t-il bâti la base Starkiller ?",
+    "options": [
+      "Cantonica",
+      "Exegol",
+      "Ilum",
+      "Jakku"
+    ],
+    "correctIndex": 2,
+    "explanation": "Ilum, la planète glacée où les Jedi taillaient leurs cristaux, est éventrée pour devenir une arme."
+  },
+  {
+    "id": "mov-123",
+    "category": "movies",
+    "difficulty": "medium",
+    "theme": "marvel",
+    "prompt": "Quel métal compose le bouclier de Captain America ?",
+    "options": [
+      "Vibranium",
+      "Adamantium",
+      "Mithril",
+      "Carbonadium"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le bouclier est coulé dans un alliage de vibranium wakandais, capable d'absorber toute vibration."
+  },
+  {
+    "id": "mov-124",
+    "category": "movies",
+    "difficulty": "hard",
+    "theme": "marvel",
+    "prompt": "Quelle gemme exige un sacrifice sur Vormir ?",
+    "options": [
+      "Réalité",
+      "Espace",
+      "Âme",
+      "Esprit"
+    ],
+    "correctIndex": 2,
+    "explanation": "La Pierre de l'Âme réclame la perte d'un être cher : Thanos y jette Gamora, Clint y perd Natasha."
+  },
+  {
+    "id": "mov-125",
+    "category": "movies",
+    "difficulty": "medium",
+    "theme": "marvel",
+    "prompt": "Qui a conçu l'intelligence artificielle Jarvis ?",
+    "options": [
+      "Howard Stark",
+      "Tony Stark",
+      "Hank Pym",
+      "Bruce Banner"
+    ],
+    "correctIndex": 1,
+    "explanation": "Tony la nomme en hommage à Edwin Jarvis, le majordome de son enfance."
+  },
+  {
+    "id": "mov-126",
+    "category": "movies",
+    "difficulty": "hard",
+    "theme": "marvel",
+    "prompt": "Qui règne sur le royaume sous-marin de Talokan ?",
+    "options": [
+      "Namor",
+      "Attuma",
+      "M'Baku",
+      "Klaue"
+    ],
+    "correctIndex": 0,
+    "explanation": "Namor, appelé K'uk'ulkan par son peuple, dirige la cité maya engloutie de Talokan."
+  },
+  {
+    "id": "mov-127",
+    "category": "movies",
+    "difficulty": "hard",
+    "theme": "horror",
+    "prompt": "Quel démon possède Regan MacNeil dans L'Exorciste ?",
+    "options": [
+      "Bael",
+      "Valak",
+      "Azazel",
+      "Pazuzu"
+    ],
+    "correctIndex": 3,
+    "explanation": "Pazuzu est un démon mésopotamien du vent, dont la statuette apparaît dès la scène d'ouverture en Irak."
+  },
+  {
+    "id": "mov-128",
+    "category": "movies",
+    "difficulty": "easy",
+    "theme": "horror",
+    "prompt": "Quelle poupée hantée donne son nom à un spin-off de Conjuring ?",
+    "options": [
+      "Brahms",
+      "Tiffany",
+      "Annabelle",
+      "Chucky"
+    ],
+    "correctIndex": 2,
+    "explanation": "Annabelle est enfermée dans le musée occulte des époux Warren, derrière une vitre bénie."
+  },
+  {
+    "id": "mov-129",
+    "category": "movies",
+    "difficulty": "easy",
+    "theme": "movies",
+    "prompt": "Dans Matrix, quelle pilule Morpheus tend-il à Neo pour lui montrer la vérité ?",
+    "options": [
+      "Bleue",
+      "Rouge",
+      "Verte",
+      "Jaune"
+    ],
+    "correctIndex": 1,
+    "explanation": "La bleue le renvoie à son lit et à son ignorance ; la rouge le sort de la Matrice."
+  },
+  {
+    "id": "mov-130",
+    "category": "movies",
+    "difficulty": "hard",
+    "theme": "movies",
+    "prompt": "Dans Interstellar, quel est le nom du trou noir supermassif exploré par l'équipage ?",
+    "options": [
+      "Pantagruel",
+      "Gargantua",
+      "Cygnus",
+      "Endurance"
+    ],
+    "correctIndex": 1,
+    "explanation": "Gargantua déforme le temps au point qu'une heure sur Miller coûte sept ans à l'équipage resté en orbite."
+  },
+  {
+    "id": "ope-079",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "openings",
+    "prompt": "Qui interprète Gurenge, le premier générique de Demon Slayer ?",
+    "options": [
+      "KANA-BOON",
+      "LiSA",
+      "FLOW",
+      "Aimer"
+    ],
+    "correctIndex": 1,
+    "explanation": "LiSA signe aussi Homura, le thème du film Le Train de l'Infini."
+  },
+  {
+    "id": "ope-080",
+    "category": "openings",
+    "difficulty": "extreme",
+    "theme": "openings",
+    "prompt": "Quel est le titre du premier opening de L'Attaque des Titans ?",
+    "options": [
+      "Jiyuu no Tsubasa",
+      "Shinzou wo Sasageyo!",
+      "Guren no Yumiya",
+      "Red Swan"
+    ],
+    "correctIndex": 2,
+    "explanation": "Guren no Yumiya est composé par Linked Horizon, qui signera aussi les trois openings suivants."
+  },
+  {
+    "id": "ope-081",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "openings",
+    "prompt": "Quel anime utilise le morceau A Cruel Angel's Thesis en générique ?",
+    "options": [
+      "Code Geass",
+      "Neon Genesis Evangelion",
+      "Gundam Wing",
+      "Gurren Lagann"
+    ],
+    "correctIndex": 1,
+    "explanation": "Interprété par Yoko Takahashi, il reste l'un des génériques les plus repris de l'animation japonaise."
+  },
+  {
+    "id": "ope-082",
+    "category": "openings",
+    "difficulty": "extreme",
+    "theme": "openings",
+    "prompt": "Qui interprète Unravel, le générique de Tokyo Ghoul ?",
+    "options": [
+      "TK from Ling Tosite Sigure",
+      "Asian Kung-Fu Generation",
+      "Survive Said The Prophet",
+      "ORANGE RANGE"
+    ],
+    "correctIndex": 0,
+    "explanation": "TK compose et chante Unravel, devenu indissociable de la première saison."
+  },
+  {
+    "id": "ope-083",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "openings",
+    "prompt": "Qui interprète Again, le premier opening de Fullmetal Alchemist Brotherhood ?",
+    "options": [
+      "SID",
+      "YUI",
+      "NICO Touches the Walls",
+      "ASIAN KUNG-FU GENERATION"
+    ],
+    "correctIndex": 1,
+    "explanation": "YUI enregistre Again juste avant sa pause musicale ; SID signera le deuxième opening."
+  },
+  {
+    "id": "ope-084",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "openings",
+    "prompt": "Quel titre sert de premier opening à Jujutsu Kaisen ?",
+    "options": [
+      "Where Our Blue Is",
+      "Kaikai Kitan",
+      "SPECIALZ",
+      "VIVID VICE"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kaikai Kitan est interprété par Eve, dont le nom apparaît en kanji dans la vidéo d'ouverture."
+  },
+  {
+    "id": "ope-085",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "openings",
+    "prompt": "Quel groupe interprète The Hero!! pour One Punch Man ?",
+    "options": [
+      "JAM Project",
+      "FLOW",
+      "MAN WITH A MISSION",
+      "SPYAIR"
+    ],
+    "correctIndex": 0,
+    "explanation": "JAM Project est un collectif spécialisé dans les génériques de super-héros et de mecha."
+  },
+  {
+    "id": "ope-086",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "openings",
+    "prompt": "Quel titre de Kenshi Yonezu ouvre Chainsaw Man ?",
+    "options": [
+      "Peace Sign",
+      "Lemon",
+      "Kick Back",
+      "Flamingo"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kick Back reprend un sample de Morning Musume et devient le premier disque de diamant de Yonezu."
   }
 ]
