@@ -26,6 +26,8 @@ interface AnswerOptionProps {
    * the same trap is the most social moment of a quiz.
    */
   share?: { count: number; total: number };
+  /** MC screen turned landscape for a TV: bigger letter pill and text. */
+  large?: boolean;
 }
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
@@ -46,6 +48,7 @@ export function AnswerOption({
   disabled,
   fill,
   share,
+  large,
 }: AnswerOptionProps) {
   const theme = useTheme();
   const still = useReduceMotion();
@@ -125,32 +128,36 @@ export function AnswerOption({
           <View
             style={[
               styles.letter,
+              large && styles.letterLarge,
               {
                 backgroundColor: painted ? 'rgba(255,255,255,0.22)' : theme.colors.surfaceAlt,
                 borderColor: painted ? 'transparent' : theme.colors.border,
               },
             ]}
           >
-            <Txt variant="label" style={{ color: painted ? fg : theme.colors.text }}>
+            <Txt
+              variant="label"
+              style={{ color: painted ? fg : theme.colors.text, ...(large ? { fontSize: 20 } : null) }}
+            >
               {LETTERS[index] ?? '?'}
             </Txt>
           </View>
           <Txt
             variant="body"
             numberOfLines={fill ? 3 : undefined}
-            style={{ flex: 1, color: fg, fontWeight: '700' }}
+            style={{ flex: 1, color: fg, fontWeight: '700', ...(large ? { fontSize: 26 } : null) }}
           >
             {text}
           </Txt>
           {share ? (
-            <Txt variant="label" style={{ color: fg }}>
+            <Txt variant="label" style={{ color: fg, ...(large ? { fontSize: 20 } : null) }}>
               {share.count}
             </Txt>
           ) : null}
           {state === 'correct' ? (
-            <Ionicons name="checkmark-circle" size={22} color="#04140D" />
+            <Ionicons name="checkmark-circle" size={large ? 30 : 22} color="#04140D" />
           ) : state === 'wrong' ? (
-            <Ionicons name="close-circle" size={22} color="#FFFFFF" />
+            <Ionicons name="close-circle" size={large ? 30 : 22} color="#FFFFFF" />
           ) : null}
         </Pressable>
       </MotiView>
@@ -188,4 +195,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  letterLarge: { width: 44, height: 44 },
 });

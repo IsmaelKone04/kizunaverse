@@ -46,3 +46,5 @@ claude.txt
 # sont versionnes et embarques.
 assets-sources/openings/*
 !assets-sources/openings/README.md
+# Dossier de depots bruts (equivalent a assets-sources/openings/ mais a la racine)
+opening/

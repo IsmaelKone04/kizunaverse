@@ -16,6 +16,7 @@ import {
   ConnectionPill,
   CountdownOverlay,
   GageBanner,
+  Hearts,
   Leaderboard,
   MatchSummary,
   PlayerList,
@@ -40,6 +41,7 @@ import { fadeInUp } from '@/animations';
 import { useAmbient, useApplyTheme, useTheme } from '@/hooks';
 import { themeForQuestion } from '@/themes';
 import { useClient, useProfile } from '@/store';
+import { audioManager } from '@/services';
 import { computeAwards, computeTeamStandings } from '@/utils';
 import type { TeamStanding } from '@/utils';
 import { SPACING } from '@/themes';
@@ -142,6 +144,9 @@ export function PlayRoomScreen() {
               <ScoreCounter score={me?.score ?? 0} />
               <StreakBadge streak={me?.streak ?? 0} />
             </View>
+            {me != null && state.config != null ? (
+              <Hearts lives={me.lives} max={state.config.lives} size={18} />
+            ) : null}
           </View>
         </View>
         <ConnectionPill status={status} />
@@ -292,7 +297,6 @@ function QuestionFlow() {
       <QuestionView
         question={question}
         index={questionIndex}
-        total={questionTotal}
         compact={!isReveal}
       />
 
@@ -456,7 +460,7 @@ function GageView() {
 }
 
 function FinishedView({ onQuit }: { onQuit: () => void }) {
-  const { leaderboard, playerId, mvpPlayerId, config, questionTotal, players, setReady } =
+  const { leaderboard, playerId, mvpPlayerId, config, questionIndex, players, setReady } =
     useClient();
   const recordGame = useProfile((s) => s.recordGame);
   const recorded = useRef(false);
@@ -464,18 +468,20 @@ function FinishedView({ onQuit }: { onQuit: () => void }) {
   const me = leaderboard.find((e) => e.playerId === playerId);
   const mePlayer = players.find((p) => p.id === playerId);
   const mvp = leaderboard.find((e) => e.playerId === mvpPlayerId);
+  // Total questions actually played = last index + 1.
+  const totalPlayed = questionIndex + 1;
   // Memoised so the record-once effect below does not see a new array every
   // render — it is guarded by a ref, but the dependency churn is noise.
   const awards = useMemo(
-    () => (me ? computeAwards(me, questionTotal) : []),
-    [me, questionTotal],
+    () => (me ? computeAwards(me, totalPlayed) : []),
+    [me, totalPlayed],
   );
   const teamStandings = config?.teamMode ? computeTeamStandings(leaderboard) : [];
 
   useEffect(() => {
     if (recorded.current || !me || !config) return;
     recorded.current = true;
-    recordGame(
+    const isNewRecord = recordGame(
       {
         category: config.category,
         difficulty: config.difficulty,
@@ -485,11 +491,12 @@ function FinishedView({ onQuit }: { onQuit: () => void }) {
         won: me.rank === 1,
       },
       me.correct,
-      questionTotal,
+      totalPlayed,
       me.bestStreak,
       awards,
     );
-  }, [me, config, leaderboard.length, questionTotal, recordGame, awards]);
+    if (isNewRecord) void audioManager.play('dattebayo');
+  }, [me, config, leaderboard.length, totalPlayed, recordGame, awards]);
 
   return (
     <View style={{ flex: 1 }}>

@@ -2275,7 +2275,8 @@
       "Fairy Tail"
     ],
     "correctIndex": 2,
-    "theme": "naruto"
+    "theme": "naruto",
+    "audio": "openingNarutoBlueBird"
   },
   {
     "id": "ope-003",
@@ -2289,7 +2290,8 @@
       "Dragon Ball"
     ],
     "correctIndex": 0,
-    "theme": "onepiece"
+    "theme": "onepiece",
+    "audio": "openingOnepieceWeAre"
   },
   {
     "id": "ope-004",
@@ -2331,6 +2333,7 @@
       "Naruto"
     ],
     "correctIndex": 0,
+    "audio": "openingDragonballChaLaHeadChaLa",
     "theme": "default"
   },
   {
@@ -2373,7 +2376,8 @@
       "One Piece"
     ],
     "correctIndex": 2,
-    "theme": "default"
+    "theme": "default",
+    "audio": "openingNarutoSilhouette"
   },
   {
     "id": "ope-010",
@@ -2415,7 +2419,8 @@
       "Aqua Timez"
     ],
     "correctIndex": 2,
-    "theme": "deathnote"
+    "theme": "deathnote",
+    "audio": "openingDeathnoteTheWorld"
   },
   {
     "id": "ope-013",
@@ -2457,7 +2462,8 @@
       "Naruto Shippuden"
     ],
     "correctIndex": 3,
-    "theme": "default"
+    "theme": "default",
+    "audio": "openingNarutoSign"
   },
   {
     "id": "ope-016",
@@ -3736,7 +3742,8 @@
     ],
     "correctIndex": 3,
     "theme": "onepiece",
-    "explanation": "'We Are!' interprété par Hiroshi Kitadani est le premier opening de One Piece, diffusé depuis le lancement de l'anime en octobre 1999."
+    "explanation": "'We Are!' interprété par Hiroshi Kitadani est le premier opening de One Piece, diffusé depuis le lancement de l'anime en octobre 1999.",
+    "audio": "openingOnepieceWeAre"
   },
   {
     "id": "ope-026",
@@ -3823,7 +3830,8 @@
       "Bleach"
     ],
     "correctIndex": 2,
-    "theme": "naruto"
+    "theme": "naruto",
+    "audio": "openingNarutoGo"
   },
   {
     "id": "ope-032",
@@ -4005,7 +4013,8 @@
       "Dragon Ball Super"
     ],
     "correctIndex": 1,
-    "theme": "dragonball"
+    "theme": "dragonball",
+    "audio": "openingDragonballDanDan"
   },
   {
     "id": "ope-045",
@@ -4173,7 +4182,8 @@
       "Maximum the Hormone"
     ],
     "correctIndex": 3,
-    "theme": "deathnote"
+    "theme": "deathnote",
+    "audio": "openingDeathnoteWhatsUpPeople"
   },
   {
     "id": "ope-057",
@@ -4386,7 +4396,8 @@
     ],
     "correctIndex": 1,
     "theme": "dragonball",
-    "explanation": "Hironobu Kageyama chante les deux openings japonais de DBZ : 'Cha-La Head-Cha-La' (éps. 1-199) et 'We Gotta Power' (éps. 200-291). Il est la voix emblématique de la saga Z."
+    "explanation": "Hironobu Kageyama chante les deux openings japonais de DBZ : 'Cha-La Head-Cha-La' (éps. 1-199) et 'We Gotta Power' (éps. 200-291). Il est la voix emblématique de la saga Z.",
+    "audio": "openingDragonballWeGottaPower"
   },
   {
     "id": "ope-072",
@@ -4497,7 +4508,6 @@
     "id": "man-141",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "onepunchman",
     "prompt": "Dans One Punch Man, combien de coups suffit à Saitama pour vaincre ses ennemis ?",
     "options": [
       "Un seul",
@@ -4511,7 +4521,6 @@
     "id": "man-142",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "onepunchman",
     "prompt": "Comment s'appelle le cyborg disciple de Saitama dans One Punch Man ?",
     "options": [
       "Garou",
@@ -4525,7 +4534,6 @@
     "id": "man-143",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "onepunchman",
     "prompt": "Dans One Punch Man, qui est classée rang 2 parmi les héros de classe S, surnommée 'Tornado de la Terreur' ?",
     "options": [
       "Tatsumaki",
@@ -4539,7 +4547,6 @@
     "id": "man-144",
     "category": "manga",
     "difficulty": "hard",
-    "theme": "onepunchman",
     "prompt": "Dans One Punch Man, quel héros de classe S est surnommé 'Roi des Héros' malgré une réputation d'imposteur ?",
     "options": [
       "Bang",
@@ -4553,7 +4560,6 @@
     "id": "man-145",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "rezero",
     "prompt": "Dans Re:Zero, quel est le pouvoir de Subaru Natsuki ?",
     "options": [
       "Retour par la Mort",
@@ -4567,7 +4573,6 @@
     "id": "man-146",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "rezero",
     "prompt": "Dans Re:Zero, quelle héroïne à cheveux argentés Subaru souhaite protéger ?",
     "options": [
       "Ram",
@@ -4581,7 +4586,6 @@
     "id": "man-147",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "fma",
     "prompt": "Dans Fullmetal Alchemist, quelle est la règle fondamentale de l'alchimie ?",
     "options": [
       "La science des alchimistes",
@@ -4595,7 +4599,6 @@
     "id": "man-148",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "fma",
     "prompt": "Dans Fullmetal Alchemist Brotherhood, qui est le véritable antagoniste final ?",
     "options": [
       "Homunculus Pride",
@@ -4609,7 +4612,6 @@
     "id": "man-149",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "mha",
     "prompt": "Dans My Hero Academia, quel est l'Alter d'Eraser Head (Aizawa) ?",
     "options": [
       "Erasure (annuler les Alters)",
@@ -4623,7 +4625,6 @@
     "id": "man-150",
     "category": "manga",
     "difficulty": "hard",
-    "theme": "mha",
     "prompt": "Dans My Hero Academia, quelle est la particularité de l'Alter de Shoto Todoroki ?",
     "options": [
       "Téléportation",
@@ -4637,7 +4638,6 @@
     "id": "man-151",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "overlord",
     "prompt": "Dans Overlord, quel est le nom du protagoniste squelette, Seigneur Suprême de Nazarick ?",
     "options": [
       "Albedo",
@@ -4651,7 +4651,6 @@
     "id": "man-152",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "overlord",
     "prompt": "Dans Overlord, de quel MMORPG Ainz est-il coincé dans ce monde fantastique ?",
     "options": [
       "YGGDRASIL",
@@ -4665,7 +4664,6 @@
     "id": "man-153",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "haikyuu",
     "prompt": "Dans Haikyuu !!, quel sport est au cœur de la série ?",
     "options": [
       "Tennis de table",
@@ -4679,7 +4677,6 @@
     "id": "man-154",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "haikyuu",
     "prompt": "Dans Haikyuu !!, à quelle école appartient l'équipe principale avec Hinata et Kageyama ?",
     "options": [
       "Lycée Nekoma",
@@ -4693,7 +4690,6 @@
     "id": "man-155",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "evangelion",
     "prompt": "Dans Neon Genesis Evangelion, contre quoi les robots géants Evangelion combattent-ils ?",
     "options": [
       "Les Démons",
@@ -4707,7 +4703,6 @@
     "id": "man-156",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "evangelion",
     "prompt": "Dans Evangelion, comment s'appelle le père de Shinji, directeur de NERV ?",
     "options": [
       "Kozo Fuyutsuki",
@@ -4721,7 +4716,6 @@
     "id": "man-157",
     "category": "manga",
     "difficulty": "hard",
-    "theme": "evangelion",
     "prompt": "Dans Neon Genesis Evangelion, comment s'appelle le projet secret de SEELE visant à fusionner toute l'humanité ?",
     "options": [
       "Le Projet de Complémentarité Humaine",
@@ -4735,7 +4729,6 @@
     "id": "man-158",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "cowboybebop",
     "prompt": "Dans Cowboy Bebop, quel est le métier de l'équipage du vaisseau Bebop ?",
     "options": [
       "Policiers galactiques",
@@ -4749,7 +4742,6 @@
     "id": "man-159",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "cowboybebop",
     "prompt": "Dans Cowboy Bebop, comment s'appelle le héros principal, ex-membre du syndicat criminel Red Dragon ?",
     "options": [
       "Vicious",
@@ -4763,7 +4755,6 @@
     "id": "man-160",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "mobpsycho",
     "prompt": "Dans Mob Psycho 100, quel est le vrai prénom de 'Mob' ?",
     "options": [
       "Shigeo",
@@ -4777,7 +4768,6 @@
     "id": "man-161",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "mobpsycho",
     "prompt": "Dans Mob Psycho 100, qui est l'escroc/mentor de Mob se prétendant être un puissant esper ?",
     "options": [
       "Dimple",
@@ -4791,7 +4781,6 @@
     "id": "man-162",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "sao",
     "prompt": "Dans Sword Art Online, comment s'appelle la petite amie de Kirito ?",
     "options": [
       "Sinon",
@@ -4805,7 +4794,6 @@
     "id": "man-163",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "sao",
     "prompt": "Dans SAO, quel est le nom du premier jeu dans lequel les joueurs sont piégés ?",
     "options": [
       "Sword Art Online",
@@ -4819,7 +4807,6 @@
     "id": "man-164",
     "category": "manga",
     "difficulty": "easy",
-    "theme": "fairytail",
     "prompt": "Dans Fairy Tail, quel est le pouvoir de Natsu Dragneel ?",
     "options": [
       "La gravité",
@@ -4833,7 +4820,6 @@
     "id": "man-165",
     "category": "manga",
     "difficulty": "medium",
-    "theme": "fairytail",
     "prompt": "Dans Fairy Tail, comment s'appelle la partenaire céleste de Lucy Heartfilia ?",
     "options": [
       "Aquarius",
@@ -4847,7 +4833,6 @@
     "id": "man-166",
     "category": "manga",
     "difficulty": "hard",
-    "theme": "fairytail",
     "prompt": "Dans Fairy Tail, quel dragon a élevé Natsu et lui a enseigné la magie du feu ?",
     "options": [
       "Metalicana",
@@ -5267,7 +5252,6 @@
     "id": "man-196",
     "category": "manga",
     "difficulty": "extreme",
-    "theme": "onepunchman",
     "prompt": "Dans One Punch Man, quel est le vrai nom de Blast, le héros de classe S rang 1 ?",
     "options": [
       "Son nom n'est pas révélé dans le manga principal",
@@ -5282,7 +5266,6 @@
     "id": "man-197",
     "category": "manga",
     "difficulty": "extreme",
-    "theme": "rezero",
     "prompt": "Dans Re:Zero, comment s'appelle la 'Sorcière de l'Envie' dont l'odeur imprègne Subaru ?",
     "options": [
       "Satella",
@@ -5297,7 +5280,6 @@
     "id": "man-198",
     "category": "manga",
     "difficulty": "extreme",
-    "theme": "evangelion",
     "prompt": "Dans Evangelion, quel est le numéro de l'unité EVA pilotée par Rei Ayanami ?",
     "options": [
       "EVA-02",
@@ -5312,7 +5294,6 @@
     "id": "man-199",
     "category": "manga",
     "difficulty": "extreme",
-    "theme": "fma",
     "prompt": "Dans Fullmetal Alchemist Brotherhood, quel est le nom de la création de Father, un homonculus à son image mais pur ?",
     "options": [
       "Wrath",
@@ -5327,7 +5308,6 @@
     "id": "man-200",
     "category": "manga",
     "difficulty": "extreme",
-    "theme": "haikyuu",
     "prompt": "Dans Haikyuu !!, quel est le surnom donné à Kageyama Tobio en raison de sa domination sur le terrain ?",
     "options": [
       "Le Roi du Terrain",
@@ -8071,5 +8051,449 @@
     ],
     "correctIndex": 2,
     "explanation": "Kick Back reprend un sample de Morning Musume et devient le premier disque de diamant de Yonezu."
+  },
+  {
+    "id": "chi-121",
+    "category": "childhood",
+    "difficulty": "extreme",
+    "theme": "childhood",
+    "prompt": "Dans Sailor Moon, quelle guerrière intérieure rejoint le groupe en dernier ?",
+    "options": [
+      "Sailor Mercure",
+      "Sailor Mars",
+      "Sailor Vénus",
+      "Sailor Jupiter"
+    ],
+    "correctIndex": 2,
+    "explanation": "Minako agissait seule en Sailor V avant de rejoindre le groupe : la dernière révélée, bien que déjà transformée depuis longtemps."
+  },
+  {
+    "id": "chi-122",
+    "category": "childhood",
+    "difficulty": "extreme",
+    "theme": "childhood",
+    "prompt": "Dans Card Captor Sakura, combien de Cartes de Clow Sakura doit-elle capturer ?",
+    "options": [
+      "52",
+      "60",
+      "40",
+      "78"
+    ],
+    "correctIndex": 0,
+    "explanation": "Le nombre reprend un jeu de cartes classique : les Cartes de Clow ont été créées par le puissant magicien Clow Reed."
+  },
+  {
+    "id": "chi-123",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Digimon Adventure, quel est le Digimon partenaire de Sora ?",
+    "options": [
+      "Palmon",
+      "Gomamon",
+      "Patamon",
+      "Biyomon"
+    ],
+    "correctIndex": 3,
+    "explanation": "Biyomon évolue en Birdramon puis Garudamon, une évolution activée par l'affection de Sora pour ses amis."
+  },
+  {
+    "id": "chi-124",
+    "category": "childhood",
+    "difficulty": "extreme",
+    "theme": "childhood",
+    "prompt": "Dans Tarzan (Disney), quelle gorille adopte Tarzan bébé ?",
+    "options": [
+      "Terk",
+      "Kala",
+      "Kerchak",
+      "Sabor"
+    ],
+    "correctIndex": 1,
+    "explanation": "Kerchak, son compagnon, refuse longtemps Tarzan ; Terk est son ami d'enfance, Sabor la léoparde qui tue ses parents."
+  },
+  {
+    "id": "chi-125",
+    "category": "childhood",
+    "difficulty": "extreme",
+    "theme": "childhood",
+    "prompt": "Dans Pocahontas (Disney), quel est le nom du raton laveur qui l'accompagne ?",
+    "options": [
+      "Meeko",
+      "Flit",
+      "Percy",
+      "Abu"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flit est son colibri, Percy le carlin de Ratcliffe, et Abu le singe d'Aladdin — trois faux-amis d'autres Disney."
+  },
+  {
+    "id": "chi-126",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Hercule (Disney), qui raconte l'histoire en chantant tout au long du film ?",
+    "options": [
+      "Les Moires",
+      "Les Amazones",
+      "Les Sirènes",
+      "Les Muses"
+    ],
+    "correctIndex": 3,
+    "explanation": "Les Muses narrent l'histoire dans un style gospel, un choix musical qui tranche avec les autres Disney mythologiques."
+  },
+  {
+    "id": "chi-127",
+    "category": "childhood",
+    "difficulty": "extreme",
+    "theme": "childhood",
+    "prompt": "Combien d’épisodes compte la série Il était une fois... la Vie ?",
+    "options": [
+      "13",
+      "26",
+      "39",
+      "52"
+    ],
+    "correctIndex": 1,
+    "explanation": "Diffusée dès 1987 sur Canal+ puis FR3, la série ne compte qu'une seule saison de 26 épisodes de 25 minutes."
+  },
+  {
+    "id": "chi-128",
+    "category": "childhood",
+    "difficulty": "extreme",
+    "theme": "childhood",
+    "prompt": "Dans Beyblade, quelle toupie (bit-beast) appartient à Tyson, le héros ?",
+    "options": [
+      "Dranzer",
+      "Driger",
+      "Dragoon",
+      "Draciel"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dranzer appartient à Kai, Driger à Rei et Draciel à Max — les quatre toupies légendaires des Bladebreakers."
+  },
+  {
+    "id": "chi-129",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans Aladdin (Disney), quel est le nom du perroquet complice de Jafar ?",
+    "options": [
+      "Iago",
+      "Zazu",
+      "Bartok",
+      "Scuttle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zazu est le calao du Roi Lion, Bartok l'oiseau d'Anastasia et Scuttle la mouette de La Petite Sirène."
+  },
+  {
+    "id": "chi-130",
+    "category": "childhood",
+    "difficulty": "hard",
+    "theme": "childhood",
+    "prompt": "Dans La Petite Sirène, quel crabe sert de conseiller au roi Triton ?",
+    "options": [
+      "Timon",
+      "Polochon",
+      "Sébastien",
+      "Zazu"
+    ],
+    "correctIndex": 2,
+    "explanation": "Polochon (Flounder) est le poisson ami d'Ariel dans le même film ; Zazu et Timon appartiennent au Roi Lion."
+  },
+  {
+    "id": "mov-131",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "movies",
+    "prompt": "Dans Le Parrain, quel est le patronyme de naissance de Vito Corleone ?",
+    "options": [
+      "Andolini",
+      "Barzini",
+      "Tattaglia",
+      "Clemenza"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vito garde par erreur le nom de son village d'origine, Corleone, inscrit par un douanier d'Ellis Island à la place d'Andolini."
+  },
+  {
+    "id": "mov-132",
+    "category": "movies",
+    "difficulty": "hard",
+    "theme": "movies",
+    "prompt": "Dans Le Seigneur des Anneaux, quel est le nom de l'épée reforgée d'Aragorn ?",
+    "options": [
+      "Glamdring",
+      "Andúril",
+      "Sting",
+      "Orcrist"
+    ],
+    "correctIndex": 1,
+    "explanation": "Andúril est reforgée à partir des fragments de Narsil, l'épée qui avait jadis tranché l'Anneau de la main de Sauron."
+  },
+  {
+    "id": "mov-133",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "movies",
+    "prompt": "Dans Le Seigneur des Anneaux, combien d'Anneaux furent forgés pour les Nains ?",
+    "options": [
+      "3",
+      "9",
+      "13",
+      "7"
+    ],
+    "correctIndex": 3,
+    "explanation": "3 anneaux pour les Elfes, 7 pour les Nains, 9 pour les Hommes et 1 pour Sauron — le compte du poème d'ouverture."
+  },
+  {
+    "id": "mov-134",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "movies",
+    "prompt": "Dans Retour vers le Futur, à quelle vitesse la DeLorean doit-elle rouler ?",
+    "options": [
+      "66 mph",
+      "77 mph",
+      "88 mph",
+      "99 mph"
+    ],
+    "correctIndex": 2,
+    "explanation": "88 miles par heure, soit environ 141 km/h, déclenche le convecteur temporel une fois le flux à 1,21 gigawatt."
+  },
+  {
+    "id": "mov-135",
+    "category": "movies",
+    "difficulty": "hard",
+    "theme": "movies",
+    "prompt": "Dans Jurassic Park (1993), sur quelle île le parc est-il construit ?",
+    "options": [
+      "Isla Nublar",
+      "Isla Sorna",
+      "Isla Muerta",
+      "Isla Nina"
+    ],
+    "correctIndex": 0,
+    "explanation": "Isla Sorna, le « Site B », apparaît dans Le Monde Perdu — les dinosaures y sont élevés loin des visiteurs du premier film."
+  },
+  {
+    "id": "mov-136",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "movies",
+    "prompt": "Dans Gladiator (2000), quel empereur romain Maximus sert-il au début ?",
+    "options": [
+      "Commode",
+      "Marc Aurèle",
+      "Trajan",
+      "Hadrien"
+    ],
+    "correctIndex": 1,
+    "explanation": "Marc Aurèle veut céder le pouvoir à Maximus plutôt qu'à son fils Commode, qui le fait assassiner par jalousie."
+  },
+  {
+    "id": "mov-137",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "movies",
+    "prompt": "Dans Titanic (1997), à quelle heure le paquebot heurte-t-il l'iceberg ?",
+    "options": [
+      "22h20",
+      "00h15",
+      "01h00",
+      "23h40"
+    ],
+    "correctIndex": 3,
+    "explanation": "Le film respecte l'horaire réel du naufrage, survenu dans la nuit du 14 au 15 avril 1912."
+  },
+  {
+    "id": "mov-138",
+    "category": "movies",
+    "difficulty": "hard",
+    "theme": "movies",
+    "prompt": "Dans Matrix, quel est le véritable nom de Neo dans le monde réel ?",
+    "options": [
+      "John Anderson",
+      "Andrew Thomas",
+      "Thomas Anderson",
+      "Thomas Reeves"
+    ],
+    "correctIndex": 2,
+    "explanation": "'Neo' est l'anagramme de 'One' ('l'Élu') — son identité de simple programmeur reste Thomas A. Anderson."
+  },
+  {
+    "id": "mov-139",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "movies",
+    "prompt": "Dans Breaking Bad, quel pseudonyme Walter White choisit-il comme dealer ?",
+    "options": [
+      "Einstein",
+      "Heisenberg",
+      "Schrödinger",
+      "Oppenheimer"
+    ],
+    "correctIndex": 1,
+    "explanation": "Heisenberg référence le physicien du principe d'incertitude, clin d'œil au passé de professeur de chimie de Walter."
+  },
+  {
+    "id": "mov-140",
+    "category": "movies",
+    "difficulty": "extreme",
+    "theme": "movies",
+    "prompt": "Combien de prétendants revendiquent le Trône de Fer après la mort de Robert ?",
+    "options": [
+      "3",
+      "4",
+      "6",
+      "5"
+    ],
+    "correctIndex": 3,
+    "explanation": "Joffrey, Stannis, Renly, Robb Stark et Balon Greyjoy : la saison 2 tire son nom de cette Guerre des Cinq Rois."
+  },
+  {
+    "id": "ope-087",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "naruto",
+    "prompt": "'ROCKS' de Hound Dog est le tout premier opening de quel anime ninja ?",
+    "options": [
+      "Naruto",
+      "Bleach",
+      "One Piece",
+      "Dragon Ball Z"
+    ],
+    "correctIndex": 0,
+    "audio": "openingNarutoRocks",
+    "explanation": "Diffusé dès l'épisode 1, ce titre cède sa place à 'Far Away' dès l'épisode 26 — un règne très court pour un opening."
+  },
+  {
+    "id": "ope-088",
+    "category": "openings",
+    "difficulty": "extreme",
+    "theme": "naruto",
+    "prompt": "'Hotaru no Hikari' d'Ikimonogakari est le 5e opening de quelle série shonen ?",
+    "options": [
+      "Bleach",
+      "Naruto Shippuden",
+      "Fairy Tail",
+      "Fullmetal Alchemist"
+    ],
+    "correctIndex": 1,
+    "audio": "openingNarutoHotaruNoHikari",
+    "explanation": "Diffusé à partir de l'épisode 103, ce titre signifie « Lumière de luciole » et succède à 'Closer' dans la série."
+  },
+  {
+    "id": "ope-089",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "dragonball",
+    "prompt": "'Chozetsu Dynamic' de Kazuya Yoshii ouvre quelle série animée ?",
+    "options": [
+      "Dragon Ball Z",
+      "Dragon Ball GT",
+      "Dragon Ball Super",
+      "One Punch Man"
+    ],
+    "correctIndex": 2,
+    "audio": "openingDragonballChozetsuDynamic",
+    "explanation": "Premier opening de la série, diffusé de l'épisode 1 à 76, avant d'être remplacé par 'Limit-Break x Survivor'."
+  },
+  {
+    "id": "ope-090",
+    "category": "openings",
+    "difficulty": "extreme",
+    "theme": "dragonball",
+    "prompt": "'Makafushigi Adventure' est l'opening original de 1986 de quelle série culte ?",
+    "options": [
+      "Saint Seiya",
+      "Dr Slump",
+      "City Hunter",
+      "Dragon Ball"
+    ],
+    "correctIndex": 3,
+    "audio": "openingDragonballMakafushigiAdventure",
+    "explanation": "Premier single de Hiroki Takahashi, alors âgé de 20 ans, cet opening accompagne le tout premier épisode de la série."
+  },
+  {
+    "id": "ope-091",
+    "category": "openings",
+    "difficulty": "extreme",
+    "theme": "onepiece",
+    "prompt": "'Hope' de Namie Amuro est le 20e opening de quel anime ?",
+    "options": [
+      "One Piece",
+      "Bleach",
+      "Naruto Shippuden",
+      "Fairy Tail"
+    ],
+    "correctIndex": 0,
+    "audio": "openingOnepieceHope",
+    "explanation": "Namie Amuro, immense star de la J-pop, interprète cet opening avant de mettre un terme à sa carrière musicale en 2018."
+  },
+  {
+    "id": "ope-092",
+    "category": "openings",
+    "difficulty": "extreme",
+    "theme": "onepiece",
+    "prompt": "'OVER THE TOP' de Hiroshi Kitadani est le 22e opening de quel anime ?",
+    "options": [
+      "Fairy Tail",
+      "One Piece",
+      "Black Clover",
+      "Hunter x Hunter"
+    ],
+    "correctIndex": 1,
+    "audio": "openingOnepieceOverTheTop",
+    "explanation": "Kitadani avait déjà chanté 'We Are!', le tout premier opening de la série, plus de vingt ans plus tôt."
+  },
+  {
+    "id": "ope-093",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "onepiece",
+    "prompt": "'Share the World' du groupe Tohoshinki est le 11e opening de quel anime ?",
+    "options": [
+      "Naruto Shippuden",
+      "Bleach",
+      "One Piece",
+      "Fairy Tail"
+    ],
+    "correctIndex": 2,
+    "audio": "openingOnepieceShareTheWorld",
+    "explanation": "Interprété par le boys band sud-coréen Tohoshinki (TVXQ), c'est l'un des openings les plus repris en concert."
+  },
+  {
+    "id": "ope-094",
+    "category": "openings",
+    "difficulty": "hard",
+    "theme": "default",
+    "prompt": "'Otonoke' du duo Creepy Nuts est l'opening de quel anime sorti en 2024 ?",
+    "options": [
+      "Kaiju No. 8",
+      "Blue Lock",
+      "Mashle",
+      "Dan Da Dan"
+    ],
+    "correctIndex": 3,
+    "audio": "openingDanDaDan",
+    "explanation": "Sorti en octobre 2024, le titre atteint la 1re place du Billboard Japan Hot 100 la semaine de sa diffusion."
+  },
+  {
+    "id": "ope-095",
+    "category": "openings",
+    "difficulty": "extreme",
+    "theme": "default",
+    "prompt": "Quelle série de football animée doit son générique français à Bernard Minet ?",
+    "options": [
+      "L'École des Champions",
+      "Olive et Tom",
+      "Foot 2 Rue",
+      "Galactik Football"
+    ],
+    "correctIndex": 0,
+    "audio": "openingEcoleDesChampions",
+    "explanation": "Diffusée dès 1991, la série suit Benjamin Lefranc — Bernard Minet signe l'un de ses nombreux génériques pour le Club Dorothée."
   }
 ]

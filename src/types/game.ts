@@ -16,8 +16,8 @@ export type GamePhase =
 export interface GameConfig {
   category: QuestionCategory;
   difficulty: Difficulty;
-  /** Number of questions in the match. */
-  questionCount: number;
+  /** Number of lives each player starts with. Questions are unlimited. */
+  lives: number;
   /** Whether the salon is locked to new joiners. */
   locked: boolean;
   /** Allow late joiners as spectators. */
@@ -35,7 +35,7 @@ export interface GameConfig {
 export const DEFAULT_GAME_CONFIG: GameConfig = {
   category: 'mix',
   difficulty: 'medium',
-  questionCount: 10,
+  lives: 3,
   locked: false,
   allowSpectators: true,
   gagesEnabled: true,

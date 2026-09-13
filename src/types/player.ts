@@ -19,6 +19,8 @@ export interface Player {
   bestStreak: number;
   /** Number of correct answers this game. */
   correct: number;
+  /** Remaining lives this match. */
+  lives: number;
   /** Round-trip latency in ms (heartbeat). */
   ping: number;
   connected: boolean;
@@ -39,6 +41,7 @@ export interface PublicPlayer {
   team: number;
   score: number;
   streak: number;
+  lives: number;
   ping: number;
   connected: boolean;
 }
@@ -84,6 +87,7 @@ export function toPublicPlayer(p: Player): PublicPlayer {
     team: p.team,
     score: p.score,
     streak: p.streak,
+    lives: p.lives,
     ping: p.ping,
     connected: p.connected,
   };

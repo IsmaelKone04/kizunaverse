@@ -6,3 +6,4 @@ export * from './hostStore';
 export * from './clientStore';
 export * from './reportsStore';
 export * from './soloStore';
+export * from './explanationOverridesStore';

@@ -11,7 +11,7 @@ import {
   Txt,
 } from '@/components';
 import { useApplyTheme, useTheme } from '@/hooks';
-import { availableFor, categoryCounts } from '@/data/questions';
+import { categoryCounts } from '@/data/questions';
 import { themeForCategory } from '@/themes';
 import { useHost } from '@/store';
 import {
@@ -34,7 +34,7 @@ const DIFFICULTY_OPTIONS = (Object.keys(DIFFICULTY_LABELS) as Difficulty[]).map(
   color: DIFFICULTY_CONFIG[value].color,
 }));
 
-const COUNT_OPTIONS = [5, 10, 15, 20].map((n) => ({ value: String(n), label: `${n}` }));
+const LIVES_OPTIONS = [1, 2, 3, 5].map((n) => ({ value: String(n), label: String(n) }));
 
 export function HostSetupScreen() {
   const router = useRouter();
@@ -45,7 +45,6 @@ export function HostSetupScreen() {
 
   useApplyTheme(themeForCategory(config.category).key);
   const counts = categoryCounts();
-  const available = availableFor(config.category, new Set(seenQuestionIds));
 
   const onStart = async () => {
     setStarting(true);
@@ -100,22 +99,16 @@ export function HostSetupScreen() {
 
         <Card style={styles.section}>
           <Txt variant="label" tone="muted">
-            NOMBRE DE QUESTIONS
+            VIES PAR JOUEUR ❤️
           </Txt>
           <Segmented
-            options={COUNT_OPTIONS}
-            value={String(config.questionCount)}
-            onChange={(v) => setConfig({ questionCount: Number(v) })}
+            options={LIVES_OPTIONS}
+            value={String(config.lives)}
+            onChange={(v) => setConfig({ lives: Number(v) })}
           />
-          {/* 76 questions in "extrême" across four categories: a 20-question
-              match on one category nearly drains the pool. Say so before the
-              round starts rather than repeating questions during it. */}
-          {available < config.questionCount ? (
-            <Txt variant="caption" tone="warning">
-              Seulement {available} question(s) encore inédite(s) dans cette catégorie.
-              Certaines déjà posées reviendront, ou choisissez une manche plus courte.
-            </Txt>
-          ) : null}
+          <Txt variant="caption" tone="muted">
+            Questions illimitées — la partie s'arrête quand tous les joueurs ont perdu leurs vies.
+          </Txt>
         </Card>
 
         <Card style={styles.section}>

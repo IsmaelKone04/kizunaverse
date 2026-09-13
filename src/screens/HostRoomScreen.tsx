@@ -27,7 +27,7 @@ import {
   VsOverlay,
 } from '@/components';
 import { computeTeamStandings, shortName } from '@/utils';
-import { useAmbient, useApplyTheme, useTheme } from '@/hooks';
+import { useAmbient, useApplyTheme, useLandscapeMode, useTheme } from '@/hooks';
 import { MIN_PLAYERS_TO_START } from '@/constants';
 import { themeForQuestion } from '@/themes';
 import { useHost, useReports } from '@/store';
@@ -59,6 +59,9 @@ export function HostRoomScreen() {
   } = useHost();
 
   useApplyTheme(themeForQuestion(fullQuestion).key);
+  // The only screen allowed to turn: propped up next to a TV, it should
+  // follow the phone onto its side instead of staying pinned to portrait.
+  const { isLandscape } = useLandscapeMode();
 
   const phase = snapshot?.phase ?? 'lobby';
 
@@ -126,6 +129,7 @@ export function HostRoomScreen() {
           onSkip={skip}
           onGage={() => launchGage()}
           onPause={togglePause}
+          large={isLandscape}
         />
       )}
     </Screen>
@@ -241,6 +245,7 @@ function McGameView({
   onSkip,
   onGage,
   onPause,
+  large,
 }: {
   fullQuestion: Question | null;
   gage: { text: string; targetPlayerId: string } | null;
@@ -249,6 +254,8 @@ function McGameView({
   onSkip: () => void;
   onGage: () => void;
   onPause: () => void;
+  /** Landscape MC screen: bigger type, answers laid out as a grid. */
+  large?: boolean;
 }) {
   const theme = useTheme();
   const { snapshot, reactions, lastReveal, autoMc } = useHost();
@@ -304,8 +311,8 @@ function McGameView({
         <QuestionView
           question={fullQuestion}
           index={snapshot.questionIndex}
-          total={snapshot.questionTotal}
           compact={!isReveal}
+          large={large}
         />
 
         <View style={styles.answerHint}>
@@ -324,16 +331,18 @@ function McGameView({
           />
         </View>
 
-        <View style={styles.options}>
+        <View style={[styles.options, large && styles.optionsGrid]}>
           {fullQuestion.options.map((opt, i) => (
-            <AnswerOption
-              key={i}
-              index={i}
-              text={opt}
-              state={i === fullQuestion.correctIndex ? 'correct' : 'idle'}
-              share={share(i)}
-              disabled
-            />
+            <View key={i} style={large ? styles.optionCell : undefined}>
+              <AnswerOption
+                index={i}
+                text={opt}
+                state={i === fullQuestion.correctIndex ? 'correct' : 'idle'}
+                share={share(i)}
+                disabled
+                large={large}
+              />
+            </View>
           ))}
         </View>
 
@@ -534,6 +543,10 @@ const styles = StyleSheet.create({
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   autoRow: { flexDirection: 'row', alignItems: 'center', gap: SPACING.md },
   options: { gap: SPACING.sm },
+  // Landscape/TV: four stacked rows waste the extra width. A 2x2 grid reads
+  // better at arm's length from across a room.
+  optionsGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' },
+  optionCell: { width: '49%', marginBottom: SPACING.sm },
   answerHint: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   controls: { flexDirection: 'row', gap: SPACING.sm, alignItems: 'center' },
   flex: { flex: 1 },

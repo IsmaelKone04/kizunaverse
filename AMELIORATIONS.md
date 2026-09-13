@@ -5,11 +5,11 @@ les 8 écrans, les 18 composants, les stores, les thèmes, la couche réseau et
 `app.json`. Le point de vue est celui d'un jeu de soirée : plusieurs personnes,
 un salon, du bruit, des téléphones tenus à bout de bras.
 
-**État au 05/08/2026 : 56 des 60 points sont faits**, en quatorze lots commités
+**État au 06/08/2026 : 57 des 60 points sont faits**, en quinze lots commités
 entre `0c36777` et la tête de `main`. **E2** (musique d'ambiance) et **J4**
-(icône et écran de démarrage) sont tombés le 04/08. Les quatre restants sont
-regroupés en tête : aucun n'est bloqué techniquement, tous demandent soit un
-asset, soit une décision.
+(icône et écran de démarrage) sont tombés le 04/08, **E1** (blind test audio)
+le 06/08. Les trois restants sont regroupés en tête : aucun n'est bloqué
+techniquement, tous demandent soit un asset, soit une décision.
 
 **Hors liste**, deux chantiers se sont ajoutés depuis l'analyse initiale : le
 **mode solo** et la **refonte de la banque de questions**. Ils ne figuraient pas
@@ -31,45 +31,43 @@ d'adresse IP et la mise en page fixe attendent un test réel depuis le
 
 ---
 
-## Ce qui reste — quatre points, à arbitrer
+## Ce qui reste — trois points
 
 Aucun n'est un problème de code : ils attendent une décision, une capture
 d'écran ou du contenu rédigé.
 
-- [ ] **E1 — Le blind test : code mort ou promesse à tenir ?**
-  Correction de ma première analyse : j'avais écrit que la promesse « n'est pas
-  tenue ». En réalité **aucune question ne porte de champ `audio`**
-  (`grep "audio:" src/data/` → 0 résultat), donc la mention « ♪ Blind test »
-  ne s'affiche jamais. Ce n'est pas une déception pour le joueur, c'est du code
-  mort : le champ existe dans le type, dans le protocole et dans `QuestionView`,
-  sans rien derrière. Les 86 questions « Openings & Génériques » sont
-  textuelles et fonctionnent très bien comme telles.
-  → **Deux options :** retirer le champ `audio` et sa mention (30 minutes,
-  propre) ; ou enregistrer des extraits et implémenter la lecture — en tenant
-  compte des droits sur les bandes originales, ce qui est le vrai obstacle.
-  **Avancé depuis :** l'arborescence est prête (`c1b12ed`) —
-  `assets-sources/openings/` pour les fichiers entiers déposés à la main,
-  `src/assets/sounds/openings/` pour les extraits de 12 s embarqués, convention
-  de nommage documentée. **Il manque les fichiers**, et le découpeur
-  (`scripts/cut-openings.mjs`, à écrire — pas de ffmpeg sur la machine).
-  *Décision attendue.*
-
-- [ ] **G5 — Pas de vue « grand écran ».**
-  Le téléphone de l'hôte branché sur une télévision est le cas d'usage naturel
-  d'un quiz de soirée, mais l'application est verrouillée en portrait.
-  → Mode paysage sur l'écran MC, typographie agrandie, réponses en grille.
-  *Impact : moyen · Effort : L · [app.json:6](app.json#L6)*
-  **À arbitrer :** c'est le seul chantier restant qui se compte en jours. Il
-  vaut la peine si tu comptes jouer sur une télé ; sinon il ne sert à rien.
+- [ ] **G5 — Vue « grand écran », implémentée le 06/08, pas encore testée.**
+  L'app était verrouillée en portrait au niveau natif (`app.json`). Choix
+  tranché avec toi : la vraie rotation plutôt qu'une bascule manuelle, pour
+  suivre le téléphone quand il est physiquement tourné à côté d'une TV.
+  **Fait :** `app.json` ne verrouille plus rien (`"orientation": "default"`) ;
+  `_layout.tsx` verrouille le portrait une fois au démarrage pour tout
+  l'appli ; seul `HostRoomScreen` le déverrouille tant qu'il est monté
+  (`useLandscapeMode`, nouveau hook) et reverrouille en le quittant. En
+  paysage, `McGameView` bascule les 4 réponses en grille 2×2 et grossit la
+  police de l'énoncé et des réponses (`QuestionView`/`AnswerOption`, prop
+  `large`).
+  **Dépendance native ajoutée :** `expo-screen-orientation`. Contrairement au
+  reste du projet (G4, E3), c'était inévitable ici — aucune API JS pure ne
+  gère la rotation. **Un nouveau build EAS est donc obligatoire avant de
+  pouvoir tester quoi que ce soit** : ni le dev client ni l'APK preview
+  actuels ne contiennent ce module.
+  *Reste à valider une fois le build refait :* la rotation suit-elle
+  vraiment le téléphone, la grille 2×2 tient-elle avec un énoncé long en
+  extrême, et les autres écrans (lobby, classement) restent-ils lisibles
+  s'ils tournent aussi ?
 
 - [ ] **H2 (moitié contenu) — Le pool « extrême » reste le plus mince.**
-  Passé de 76 à **94 questions** en difficulté extrême le 05/08 (voir « La
-  banque de questions » en fin de document), sur une banque totale de 567. C'est
-  mieux, mais une partie de 20 questions en extrême sur une seule catégorie
-  entame encore une bonne part du pool. **Écrire les questions reste à ta
-  main** — le prompt de génération est désormais outillé
-  ([docs/prompt-questions.md](docs/prompt-questions.md)), l'éditeur documente le
-  format et l'import JSON (**G6**) permet de les rédiger sur ordinateur.
+  Passé de 76 à 94 puis à **114 questions** en difficulté extrême le 06/08
+  (voir « La banque de questions » en fin de document), sur une banque totale
+  de **587**. Le déséquilibre entre catégories s'est resserré : `childhood`
+  passe de 10 à **16** questions extrêmes et `movies` de 15 à **22**, en
+  suivant le prompt documenté ([docs/prompt-questions.md](docs/prompt-questions.md)) —
+  4 franchises maximum, `correctIndex` réparti pile à 25 % sur le lot, chaque
+  fait revérifié pour éviter tout doublon avec la banque existante. `manga`
+  (52) et `openings` (17) restaient déjà les mieux fournis, donc pas touchés
+  cette fois. Une partie de 20 questions en extrême sur une seule catégorie
+  entame donc moins vite le pool qu'avant, mais l'écart n'est pas comblé.
 
 - [ ] **J1 — Captures d'écran manquantes.**
   Le dépôt n'en contient aucune, ce qui bloque à la fois sa publication et la
@@ -227,7 +225,28 @@ d'écran ou du contenu rédigé.
 
 ## E. Son et musique
 
-- [ ] **E1 — Le blind test.** → voir « Ce qui reste » en tête de document.
+- [x] **E1 — Le blind test.** ✅ *06/08/2026*
+  **Correction de ma propre analyse, deux fois de suite.** Le document disait
+  encore « aucune question ne porte de champ `audio` » — c'était vrai le
+  03/08, mais le lot `19bd26f` (avant cette session) avait déjà câblé la
+  fonctionnalité : découpe MPEG sans ffmpeg (`scripts/cut-openings.mjs`),
+  24 extraits de 12 s embarqués, lecteur dans `QuestionView`. Ce n'était donc
+  plus du code mort, juste un texte périmé.
+  **Fait aujourd'hui :** sur les 24 extraits déjà découpés et bundlés, **9
+  dormaient sans question qui les déclenche** — de l'espace APK payé pour
+  rien. Chaque titre a été identifié par recherche externe (artiste, numéro
+  d'opening, série) avant rédaction, avec une correction au passage :
+  'École des Champions' n'est **pas** un autre nom d'Olive et Tom mais une
+  série concurrente distincte, diffusée à la même époque — un piège qui
+  aurait donné une question fausse. 11 → **20 questions** utilisent
+  maintenant un vrai extrait audio.
+  **6 extraits restent non câblés** (`openingNarutoOpening1`, `openingConan`,
+  `openingMashle`, `openingGegegeNoKitaro`, `openingNickyLarson`,
+  `openingBunnyGirlSenpaiEnding`) : leur nom de fichier ne précise pas quel
+  titre exact a été découpé, et personne ne peut ici écouter le fichier pour
+  vérifier — plutôt ne pas les utiliser que risquer un appariement audio/texte
+  faux. *À la main :* renommer ces fichiers avec le vrai titre une fois
+  vérifié à l'oreille, puis écrire la question.
 
 - [x] **E2 — Aucune musique.** ✅
   **Fait :** la clé `ambient` existait dans `SoundKey` sans que rien ne la joue.
@@ -485,7 +504,7 @@ réponses.
 
 ## Hors liste — la banque de questions
 
-**500 → 567 questions** le 05/08/2026. Le point de départ est une remarque
+**500 → 567 → 587 questions**, le 05/08/2026 puis le 06/08/2026. Le point de départ est une remarque
 d'usage : *« certaines questions sont trop faciles, les réponses sont dans la
 question »*. Elle était fondée, et deux fois plutôt qu'une.
 
@@ -514,14 +533,32 @@ versionné dans [docs/prompt-questions.md](docs/prompt-questions.md).
 | | Facile | Moyen | Difficile | Extrême | **Total** |
 |---|---|---|---|---|---|
 | Mangas / Animés | 61 | 62 | 56 | 52 | **231** |
-| Films & Séries | 49 | 42 | 24 | 15 | **130** |
-| Séries d'enfance | 44 | 42 | 24 | 10 | **120** |
+| Films & Séries | 49 | 42 | 27 | 22 | **140** |
+| Séries d'enfance | 44 | 42 | 28 | 16 | **130** |
 | Openings | 8 | 30 | 31 | 17 | **86** |
-| **Total** | **162** | **176** | **135** | **94** | **567** |
+| **Total** | **162** | **176** | **142** | **107** | **587** |
 
-Le déséquilibre est net : les séries d'enfance et les films n'ont que 10 et 15
-questions en extrême, contre 52 pour les mangas. Une partie « extrême » sur ces
-catégories dérivera très vite vers le niveau difficile.
+Le déséquilibre reste net, mais s'est resserré : les séries d'enfance et les
+films sont passés de 10 et 15 à 16 et 22 questions en extrême, contre 52 pour
+les mangas. Une partie « extrême » sur ces catégories dérive donc un peu moins
+vite vers le niveau difficile qu'avant, sans que l'écart soit comblé.
+
+**Lot du 06/08/2026 — 20 questions, `hard`/`extreme`, `childhood` et `movies`
+uniquement.** Ciblé sur les deux catégories les plus fines en extrême plutôt
+que sur `manga`, déjà bien fourni. Franchises couvertes (2 questions maximum
+chacune, sur les 4 autorisées par le prompt) : Sailor Moon, Card Captor
+Sakura, Digimon, Tarzan, Pocahontas, Hercule, *Il était une fois... la Vie*,
+Beyblade, Aladdin et La Petite Sirène côté `childhood` ; *Le Parrain*, *Le
+Seigneur des Anneaux* (×2), *Retour vers le Futur*, *Jurassic Park*,
+*Gladiator*, *Titanic*, *Matrix*, *Breaking Bad* et *Game of Thrones* côté
+`movies`. Chaque fait a été confronté à la banque existante pour écarter les
+doublons (deux collisions trouvées et corrigées avant intégration : le
+collier du *Titanic* et la pilule rouge de *Matrix*, déjà posées ailleurs à
+des difficultés plus faibles) et les faits les moins certains — patronyme de
+naissance de Vito Corleone, nombre d'épisodes d'*Il était une fois... la
+Vie*, correspondance toupies/personnages dans *Beyblade*, ordre d'apparition
+des Sailor Guerrières — ont été vérifiés par recherche externe avant
+rédaction. `correctIndex` est réparti exactement 5/5/5/5 sur le lot.
 
 **Ce qui reste sur la banque :**
 
@@ -529,11 +566,10 @@ catégories dérivera très vite vers le niveau difficile.
   s'affiche à la révélation ; sans lui, l'écran n'apprend rien. C'est le seul
   chantier de contenu sans risque factuel : on ne touche ni aux énoncés ni aux
   réponses.
-- **31 questions portent une clé de thème qui n'existe pas** (`onepunchman`,
-  `evangelion`, `rezero`, `fma`, `haikyuu`, `fairytail`, `mha`, `overlord`,
-  `mobpsycho`, `sao`, `cowboybebop`). `getTheme` retombe silencieusement sur le
-  thème par défaut : ces questions s'affichent donc sans identité visuelle. Soit
-  on crée les palettes, soit on rattache ces questions à un thème existant.
+- ~~31 questions portent une clé de thème qui n'existe pas~~ **fait** — les 31
+  questions (`onepunchman`, `evangelion`, `rezero`, `fma`, `haikyuu`,
+  `fairytail`, `mha`, `overlord`, `mobpsycho`, `sao`, `cowboybebop`) ont été
+  rattachées à des thèmes existants.
 
 ---
 
@@ -566,7 +602,13 @@ raison de plus pour que tout le monde réinstalle le même build.
 
 ## Prochaine étape
 
-**Tester sur deux téléphones avant d'écrire une ligne de plus.** Quatorze lots se
+**Un nouveau build EAS est obligatoire avant tout le reste.** G5 a ajouté une
+dépendance native (`expo-screen-orientation`) et changé `app.json` — ni le dev
+client ni l'APK preview actuels ne peuvent l'exécuter, build ou pas. Ça tombe
+bien : le contenu (H2, E1) et les autres correctifs accumulés depuis le
+dernier build en profiteront aussi.
+
+**Tester sur deux téléphones avant d'écrire une ligne de plus.** Quinze lots se
 sont empilés sur un correctif réseau qui n'a jamais tourné en vrai. Dans
 l'ordre :
 
@@ -577,16 +619,19 @@ l'ordre :
    bien la minuterie ?
 5. `node scripts/loadtest.mjs <ip> --players 11` pendant qu'un vrai téléphone
    joue : le salon tient-il à douze ?
+6. **G5 :** sur l'écran MC, tourner le téléphone bascule-t-il vraiment en
+   paysage ? La grille 2×2 tient-elle avec un énoncé long en extrême ? Les
+   autres écrans (lobby, classement) restent-ils lisibles s'ils tournent aussi ?
 
 **Le mode solo se teste seul, et sert de mise en jambe** — il ne dépend d'aucun
 réseau, donc un seul téléphone suffit :
 
-6. Une partie en Mix : le chrono change-t-il bien d'une question à l'autre, et
+7. Une partie en Mix : le chrono change-t-il bien d'une question à l'autre, et
    la barre correspond-elle au temps réellement laissé ?
-7. Les trois cœurs se perdent-ils dans l'ordre — mauvaise réponse **et** temps
+8. Les trois cœurs se perdent-ils dans l'ordre — mauvaise réponse **et** temps
    écoulé — et la partie s'arrête-t-elle bien au troisième ?
-8. Vingt questions d'affilée : les nouvelles font-elles réfléchir, et la bonne
+9. Vingt questions d'affilée : les nouvelles font-elles réfléchir, et la bonne
    réponse tombe-t-elle bien un peu partout et plus toujours en première ligne ?
-9. La partie apparaît-elle dans les statistiques du profil, une seule fois ?
-10. Les 20 s du niveau extrême suffisent-elles pour lire et réfléchir ? C'est la
+10. La partie apparaît-elle dans les statistiques du profil, une seule fois ?
+11. Les 20 s du niveau extrême suffisent-elles pour lire et réfléchir ? C'est la
     seule question à laquelle je ne peux pas répondre en mesurant.

@@ -24,7 +24,7 @@ export function MatchSummary({ config }: { config: GameConfig }) {
         active
         color={DIFFICULTY_CONFIG[config.difficulty].color}
       />
-      <Chip label={`${config.questionCount} questions`} />
+      <Chip label={`${config.lives} vie${config.lives > 1 ? 's' : ''} ❤️`} />
       <Chip label={`${DIFFICULTY_CONFIG[config.difficulty].durationSec}s par question`} />
       {modes.map((m) => (
         <Chip key={m} label={m} />

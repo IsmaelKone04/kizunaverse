@@ -1,5 +1,5 @@
 import { MotiView } from 'moti';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { useRouter } from 'expo-router';
 import {
@@ -7,8 +7,10 @@ import {
   Button,
   Card,
   Confetti,
+  Field,
   Header,
   Hearts,
+  IconButton,
   QuestionView,
   Screen,
   Segmented,
@@ -20,7 +22,7 @@ import { fadeInUp, popIn } from '@/animations';
 import { allQuestions, categoryCounts } from '@/data/questions';
 import { useAmbient, useApplyTheme, useTheme } from '@/hooks';
 import { audioManager, haptics } from '@/services';
-import { MAX_LIVES, useProfile, useSolo } from '@/store';
+import { MAX_LIVES, resolveExplanation, useExplanationOverrides, useProfile, useSolo } from '@/store';
 import { computeAwards } from '@/utils';
 import { themeForCategory, themeForQuestion } from '@/themes';
 import { SPACING } from '@/themes';
@@ -131,7 +133,7 @@ export function SoloScreen() {
       (a) => a.id !== 'champion' && a.id !== 'finalist',
     );
 
-    recordGame(
+    const isNewRecord = recordGame(
       {
         category: solo.config.category,
         difficulty: solo.config.difficulty,
@@ -145,11 +147,23 @@ export function SoloScreen() {
       solo.bestStreak,
       awards,
     );
+    if (isNewRecord) void audioManager.play('dattebayo');
   }, [solo.phase]);
 
   // Same rule as the store: the bar measures the question's own difficulty.
   const durationMs =
     DIFFICULTY_CONFIG[currentQ?.difficulty ?? solo.config.difficulty].durationSec * 1000;
+
+  const explanationOverrides = useExplanationOverrides((s) => s.overrides);
+  const setExplanationOverride = useExplanationOverrides((s) => s.set);
+  const effectiveExplanation = resolveExplanation(currentQ, explanationOverrides);
+  const [editingExplanation, setEditingExplanation] = useState(false);
+  const [explanationDraft, setExplanationDraft] = useState('');
+
+  // A fresh question starts with the editor collapsed, whatever was left open.
+  useEffect(() => {
+    setEditingExplanation(false);
+  }, [solo.index]);
 
   const abandonAlert = () =>
     Alert.alert(
@@ -340,14 +354,62 @@ export function SoloScreen() {
             </Card>
           </MotiView>
 
-          {currentQ.explanation ? (
-            <Card alt style={styles.section}>
+          <Card alt style={styles.section}>
+            <View style={styles.explanationHeader}>
               <Txt variant="label" tone="muted">
                 EXPLICATION
               </Txt>
-              <Txt variant="body">{currentQ.explanation}</Txt>
-            </Card>
-          ) : null}
+              {!editingExplanation ? (
+                <IconButton
+                  icon={effectiveExplanation ? 'create-outline' : 'add-circle-outline'}
+                  label={effectiveExplanation ? "Modifier l'explication" : 'Ajouter une explication'}
+                  size={18}
+                  color={theme.colors.primary}
+                  onPress={() => {
+                    setExplanationDraft(effectiveExplanation ?? '');
+                    setEditingExplanation(true);
+                  }}
+                />
+              ) : null}
+            </View>
+            {editingExplanation ? (
+              <>
+                <Field
+                  value={explanationDraft}
+                  onChangeText={setExplanationDraft}
+                  placeholder="Écris ta propre explication…"
+                  multiline
+                  numberOfLines={3}
+                  maxLength={200}
+                />
+                <View style={styles.formButtons}>
+                  <Button
+                    label="Annuler"
+                    variant="ghost"
+                    size="sm"
+                    onPress={() => setEditingExplanation(false)}
+                    style={styles.flex}
+                  />
+                  <Button
+                    label="Enregistrer"
+                    icon="checkmark"
+                    size="sm"
+                    onPress={() => {
+                      setExplanationOverride(currentQ.id, explanationDraft);
+                      setEditingExplanation(false);
+                    }}
+                    style={styles.flex}
+                  />
+                </View>
+              </>
+            ) : effectiveExplanation ? (
+              <Txt variant="body">{effectiveExplanation}</Txt>
+            ) : (
+              <Txt variant="caption" tone="muted">
+                Pas encore d'explication pour cette question — ajoute la tienne.
+              </Txt>
+            )}
+          </Card>
 
           <View style={styles.options}>
             {currentQ.options.map((opt, i) => {
@@ -474,6 +536,9 @@ const styles = StyleSheet.create({
   },
   resultCard: { gap: SPACING.sm, alignItems: 'center', padding: SPACING.lg },
   options: { gap: SPACING.sm },
+  explanationHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  formButtons: { flexDirection: 'row', gap: SPACING.sm },
+  flex: { flex: 1 },
   // Finished phase
   finishedHero: { alignItems: 'center', gap: SPACING.md },
   medal: { fontSize: 56 },

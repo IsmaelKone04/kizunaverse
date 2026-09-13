@@ -15,6 +15,9 @@ import type {
 } from '@/types';
 import { DIFFICULTY_CONFIG, PROTOCOL_VERSION, toPublicPlayer, toPublicQuestion } from '@/types';
 import { clamp, generateSessionCode, makeSessionInfo, scoreAnswer, uid } from '@/utils';
+// Direct file import (not the `@/store` barrel) to avoid a cycle: the barrel
+// pulls in hostStore/clientStore, which import this module.
+import { resolveExplanation, useExplanationOverrides } from '@/store/explanationOverridesStore';
 import { DedupTracker, decodeMessage, encodeMessage } from './protocol';
 import { findFreePort, getHostAdvertiseIp } from './discovery';
 import { createWebSocketServer, type WSConnection, type WSServerHandle } from './ws-server';
@@ -104,10 +107,13 @@ export class GameHost {
   async start(config: GameConfig): Promise<SessionInfo> {
     this.listeners.onStatus('starting');
 
-    // Refuse to open a salon we cannot advertise: 0.0.0.0 means no usable
-    // interface was found, and players would be handed an address that cannot
-    // work. Better a clear message than a lobby nobody can join.
-    const ip = await getHostAdvertiseIp();
+    // Android hotspot interfaces sometimes need a moment to become available
+    // after the hotspot toggle — retry up to 3 times before giving up.
+    let ip = '0.0.0.0';
+    for (let attempt = 0; attempt < 3 && ip === '0.0.0.0'; attempt++) {
+      if (attempt > 0) await new Promise<void>((r) => setTimeout(r, 1500));
+      ip = await getHostAdvertiseIp();
+    }
     if (ip === '0.0.0.0') {
       throw new Error(
         'Aucune adresse réseau utilisable. Activez le partage de connexion (hotspot) de ce téléphone, puis relancez le salon.',
@@ -312,6 +318,7 @@ export class GameHost {
         streak: 0,
         bestStreak: 0,
         correct: 0,
+        lives: this.config?.lives ?? 0,
         ping: 0,
         connected: true,
         lastSeen: Date.now(),
@@ -377,11 +384,11 @@ export class GameHost {
   startMatch(): void {
     if (!this.config) return;
     if (this.phase !== 'lobby' && this.phase !== 'finished') return;
-    // Build a fresh match set.
+    // Draw a large pool; the actual end condition is lives, not question count.
     this.match = selectQuestions({
       category: this.config.category,
       difficulty: this.config.difficulty,
-      count: this.config.questionCount,
+      count: 50,
       exclude: this.seenQuestionIds,
     });
     if (this.match.length === 0) return;
@@ -391,6 +398,7 @@ export class GameHost {
       p.streak = 0;
       p.bestStreak = 0;
       p.correct = 0;
+      p.lives = this.config.lives;
       // Readiness is per-match: it is what players toggle in the lobby, and
       // again on the end screen to say they are up for another round.
       p.isReady = false;
@@ -424,6 +432,16 @@ export class GameHost {
     if (!this.config) return;
     this.clearQuestionTimer();
     this.clearAutoTimer();
+
+    // Lives mode: end when every non-spectator player is out of lives.
+    const anyLivesLeft = [...this.players.values()].some(
+      (p) => !p.isSpectator && p.lives > 0,
+    );
+    if (!anyLivesLeft) {
+      this.goFinished();
+      return;
+    }
+
     this.questionIndex++;
     if (this.questionIndex >= this.match.length) {
       this.goFinished();
@@ -494,6 +512,7 @@ export class GameHost {
         p.correct += 1;
       } else {
         p.streak = 0;
+        p.lives = Math.max(0, p.lives - 1);
       }
       results.push({
         playerId: p.id,
@@ -513,7 +532,7 @@ export class GameHost {
       type: 'reveal',
       questionId: q.id,
       correctIndex: q.correctIndex,
-      explanation: q.explanation,
+      explanation: resolveExplanation(q, useExplanationOverrides.getState().overrides),
       results,
       leaderboard: this.buildLeaderboard(),
     });
@@ -822,7 +841,7 @@ export class GameHost {
       type: 'reveal',
       questionId: q.id,
       correctIndex: q.correctIndex,
-      explanation: q.explanation,
+      explanation: resolveExplanation(q, useExplanationOverrides.getState().overrides),
       results,
       leaderboard: this.buildLeaderboard(),
       suddenDeath: true,
@@ -976,7 +995,7 @@ export class GameHost {
       players: this.publicPlayers(),
       question: showQuestion && q ? toPublicQuestion(q) : null,
       questionIndex: this.questionIndex,
-      questionTotal: this.match.length,
+      questionTotal: 0,
       deadline: this.paused ? null : this.deadline,
       serverNow: Date.now(),
       leaderboard: this.buildLeaderboard(),
@@ -1026,7 +1045,7 @@ function defaultConfigSnapshot(): GameConfig {
   return {
     category: 'mix',
     difficulty: 'medium',
-    questionCount: 10,
+    lives: 3,
     locked: false,
     allowSpectators: true,
     gagesEnabled: true,

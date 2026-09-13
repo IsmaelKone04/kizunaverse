@@ -10,6 +10,7 @@ export interface CareerStats {
   correctAnswers: number;
   bestStreak: number;
   totalScore: number;
+  bestScore: number;
 }
 
 export interface GameHistoryEntry {
@@ -39,13 +40,14 @@ interface ProfileState {
   awards: EarnedAward[];
   hydrated: boolean;
   hydrate: () => Promise<void>;
+  /** Returns true when the player sets a new personal best score. */
   recordGame: (
     entry: Omit<GameHistoryEntry, 'id' | 'date'>,
     correct: number,
     answered: number,
     streak: number,
     awards?: Award[],
-  ) => void;
+  ) => boolean;
   reset: () => void;
 }
 
@@ -56,6 +58,7 @@ const EMPTY_STATS: CareerStats = {
   correctAnswers: 0,
   bestStreak: 0,
   totalScore: 0,
+  bestScore: 0,
 };
 
 export const useProfile = create<ProfileState>()((set, get) => ({
@@ -73,6 +76,7 @@ export const useProfile = create<ProfileState>()((set, get) => ({
 
   recordGame: (entry, correct, answered, streak, earned = []) => {
     const prev = get();
+    const isNewRecord = entry.score > 0 && entry.score > prev.stats.bestScore;
     const stats: CareerStats = {
       gamesPlayed: prev.stats.gamesPlayed + 1,
       gamesWon: prev.stats.gamesWon + (entry.won ? 1 : 0),
@@ -80,6 +84,7 @@ export const useProfile = create<ProfileState>()((set, get) => ({
       correctAnswers: prev.stats.correctAnswers + correct,
       bestStreak: Math.max(prev.stats.bestStreak, streak),
       totalScore: prev.stats.totalScore + entry.score,
+      bestScore: Math.max(prev.stats.bestScore, entry.score),
     };
     const historyEntry: GameHistoryEntry = {
       ...entry,
@@ -107,6 +112,7 @@ export const useProfile = create<ProfileState>()((set, get) => ({
     void storage.set(STORAGE_KEYS.profile, stats);
     void storage.set(STORAGE_KEYS.history, history);
     void storage.set(STORAGE_KEYS.awards, awards);
+    return isNewRecord;
   },
 
   reset: () => {

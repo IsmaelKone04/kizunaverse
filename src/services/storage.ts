@@ -42,4 +42,6 @@ export const STORAGE_KEYS = {
   awards: 'awards',
   /** Questions the MC flagged as wrong or contested during a party. */
   reports: 'reports',
+  /** Player-written explanations, keyed by question id, overriding/filling the bank's own. */
+  explanationOverrides: 'explanationOverrides',
 } as const;

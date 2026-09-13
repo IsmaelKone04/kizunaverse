@@ -1,6 +1,9 @@
 import { MotiView } from 'moti';
-import { StyleSheet, View } from 'react-native';
+import { useEffect } from 'react';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { fadeInUp } from '@/animations';
+import { audioManager } from '@/services';
+import type { SoundKey } from '@/assets/sounds';
 import { CATEGORY_LABELS, DIFFICULTY_CONFIG, DIFFICULTY_LABELS } from '@/types';
 import type { PublicQuestion } from '@/types';
 import { SPACING } from '@/themes';
@@ -18,16 +21,26 @@ interface QuestionViewProps {
    * answers off-screen.
    */
   compact?: boolean;
+  /** MC screen turned landscape for a TV: read from across the room. */
+  large?: boolean;
 }
 
 /** A long prompt gets a smaller type size so its block stays about as tall. */
-function promptSize(prompt: string): number {
-  if (prompt.length > 110) return 18;
-  if (prompt.length > 70) return 20;
-  return 24;
+function promptSize(prompt: string, large?: boolean): number {
+  const base = prompt.length > 110 ? 18 : prompt.length > 70 ? 20 : 24;
+  return large ? Math.round(base * 1.3) : base;
 }
 
-export function QuestionView({ question, index, total, compact }: QuestionViewProps) {
+function playClip(key: string): void {
+  void audioManager.play(key as SoundKey);
+}
+
+export function QuestionView({ question, index, total, compact, large }: QuestionViewProps) {
+  // Auto-play the blind-test clip once when this question comes on screen.
+  useEffect(() => {
+    if (question.audio) playClip(question.audio);
+  }, [question.id, question.audio]);
+
   return (
     <MotiView {...fadeInUp} style={compact ? styles.shrink : undefined}>
       <Card glow style={compact ? styles.cardCompact : styles.card}>
@@ -44,19 +57,31 @@ export function QuestionView({ question, index, total, compact }: QuestionViewPr
               { backgroundColor: DIFFICULTY_CONFIG[question.difficulty].color },
             ]}
           />
-          <Txt variant="caption" tone="muted" numberOfLines={1} style={styles.metaText}>
+          <Txt
+            variant="caption"
+            tone="muted"
+            numberOfLines={1}
+            style={[styles.metaText, large ? { fontSize: 16 } : null]}
+          >
             {DIFFICULTY_LABELS[question.difficulty]} · {CATEGORY_LABELS[question.category]}
           </Txt>
         </View>
         {question.audio ? (
-          <Txt variant="caption" tone="accent">
-            ♪ Blind test — écoutez l’extrait
-          </Txt>
+          <Pressable
+            onPress={() => playClip(question.audio!)}
+            accessibilityRole="button"
+            accessibilityLabel="Réécouter l'extrait audio"
+            hitSlop={SPACING.sm}
+          >
+            <Txt variant="caption" tone="accent" style={large ? { fontSize: 16 } : null}>
+              ♪ Blind test — appuyez pour réécouter l’extrait
+            </Txt>
+          </Pressable>
         ) : null}
         <Txt
           variant="title"
           numberOfLines={compact ? 4 : undefined}
-          style={{ fontSize: compact ? promptSize(question.prompt) : 24 }}
+          style={{ fontSize: compact ? promptSize(question.prompt, large) : large ? 32 : 24 }}
         >
           {question.prompt}
         </Txt>

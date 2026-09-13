@@ -1,15 +1,13 @@
 import { Audio } from 'expo-av';
-import { SOUND_ASSETS, type SoundKey } from '@/assets/sounds';
+import { NARUTO_AMBIENT_KEYS, SOUND_ASSETS, type SoundKey } from '@/assets/sounds';
 
 /**
  * AudioManager preloads the locally-registered sound assets and plays them by
  * key. It is intentionally fail-safe: if a sound isn't registered (no file
  * bundled) or playback fails, calls are silent no-ops. All audio is local.
  */
-/**
- * The ambient bed sits well under the effects: at parity it masks the tick and
- * the reveal, which are the two sounds that actually carry information.
- */
+
+/** Naruto ambient tracks play at a lower volume so they don't mask UI cues. */
 const AMBIENT_MIX = 0.3;
 
 class AudioManager {
@@ -17,6 +15,8 @@ class AudioManager {
   private enabled = true;
   private musicEnabled = true;
   private ambientWanted = false;
+  /** Which naruto theme is currently the ambient track (null = not chosen yet). */
+  private currentAmbientKey: SoundKey | null = null;
   private volume = 0.9;
   private loaded = false;
   private loading: Promise<void> | null = null;
@@ -37,7 +37,7 @@ class AudioManager {
       await Promise.all(
         entries.map(async ([key, mod]) => {
           if (mod == null) return;
-          const isAmbient = key === 'ambient';
+          const isAmbient = (NARUTO_AMBIENT_KEYS as string[]).includes(key);
           try {
             const { sound } = await Audio.Sound.createAsync(mod, {
               volume: isAmbient ? this.volume * AMBIENT_MIX : this.volume,
@@ -67,9 +67,17 @@ class AudioManager {
     void this.syncAmbient();
   }
 
-  /** Ambient bed for the menus and the lobby. Idempotent. */
+  /** Start the naruto ambient bed. Picks a random theme once per session. */
   async startAmbient(): Promise<void> {
     this.ambientWanted = true;
+    // Pick a theme if none selected yet for this session.
+    if (!this.currentAmbientKey) {
+      const available = NARUTO_AMBIENT_KEYS.filter((k) => this.sounds.has(k));
+      if (available.length > 0) {
+        this.currentAmbientKey =
+          available[Math.floor(Math.random() * available.length)] ?? available[0] ?? null;
+      }
+    }
     await this.syncAmbient();
   }
 
@@ -79,12 +87,15 @@ class AudioManager {
   }
 
   private async syncAmbient(): Promise<void> {
-    const sound = this.sounds.get('ambient');
-    if (!sound) return; // not bundled, or not loaded yet
     const shouldPlay = this.ambientWanted && this.enabled && this.musicEnabled;
+    const key = this.currentAmbientKey;
+    if (!key) return;
+    const sound = this.sounds.get(key);
+    if (!sound) return;
     try {
+      // Use pause/resume to preserve playback position across screen transitions.
       if (shouldPlay) await sound.playAsync();
-      else await sound.stopAsync();
+      else await sound.pauseAsync();
     } catch {
       // ignore playback errors
     }
@@ -97,15 +108,15 @@ class AudioManager {
   setVolume(volume: number): void {
     this.volume = Math.max(0, Math.min(1, volume));
     for (const [key, sound] of this.sounds) {
-      const level = key === 'ambient' ? this.volume * AMBIENT_MIX : this.volume;
+      const isAmbient = (NARUTO_AMBIENT_KEYS as string[]).includes(key);
+      const level = isAmbient ? this.volume * AMBIENT_MIX : this.volume;
       void sound.setVolumeAsync(level).catch(() => undefined);
     }
   }
 
   async play(key: SoundKey): Promise<void> {
     if (!this.enabled) return;
-    // The bed is a loop, not a cue: replaying it would restart it every call.
-    if (key === 'ambient') return this.startAmbient();
+    if ((NARUTO_AMBIENT_KEYS as string[]).includes(key)) return this.startAmbient();
     const sound = this.sounds.get(key);
     if (!sound) return; // not bundled — silent
     try {
@@ -117,6 +128,7 @@ class AudioManager {
 
   async dispose(): Promise<void> {
     this.ambientWanted = false;
+    this.currentAmbientKey = null;
     for (const sound of this.sounds.values()) {
       try {
         await sound.unloadAsync();

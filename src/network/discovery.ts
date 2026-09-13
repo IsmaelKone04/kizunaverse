@@ -100,25 +100,31 @@ function tcpProbe(host: string, port: number, timeoutMs: number): Promise<boolea
 
 /**
  * Scan the local /24 subnet for a KizunaVerse host (spec §16 — découverte LAN
- * auto). On a phone hotspot the host is usually the gateway (x.x.x.1), which
- * we probe first, then sweep a limited range with bounded concurrency.
+ * auto). Known hotspot gateways are probed first (covers Android hotspot hosts
+ * even when `getLocalIp` returns the wrong interface), then the local /24.
  * Returns the first reachable host:port, or null.
  */
 export async function scanForHost(
   onProgress?: (percent: number) => void,
 ): Promise<{ ip: string; port: number } | null> {
+  const ports = PORT_CANDIDATES.slice(0, 2); // 8080, 8081
+
+  // 1) Well-known hotspot gateways first: the client's getLocalIp() may return
+  // the mobile-data interface, not the hotspot interface, on some Android
+  // versions — probing gateways directly bypasses that.
+  for (const gw of HOTSPOT_GATEWAYS) {
+    for (const port of ports) {
+      if (await tcpProbe(gw, port, 600)) return { ip: gw, port };
+    }
+  }
+
+  // 2) Fall back to sweeping the local /24 subnet.
   const ip = await getLocalIp();
   const prefix = subnetPrefix(ip);
   if (!prefix) return null;
   const ownLast = Number(ip.split('.')[3]);
-  const ports = PORT_CANDIDATES.slice(0, 2); // 8080, 8081
 
-  // 1) Gateway-likely address first (fast path for hotspots).
-  for (const port of ports) {
-    if (await tcpProbe(`${prefix}1`, port, 600)) return { ip: `${prefix}1`, port };
-  }
-
-  // 2) Sweep a limited range with bounded concurrency.
+  // 3) Sweep a limited range with bounded concurrency.
   const lastOctets = Array.from({ length: 40 }, (_, i) => i + 2).filter((n) => n !== ownLast);
   const targets: { host: string; port: number }[] = [];
   for (const n of lastOctets) for (const port of ports) targets.push({ host: `${prefix}${n}`, port });
